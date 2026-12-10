@@ -115,13 +115,14 @@ Ask Claude to diagnose text with kouetsu, for example "Diagnose this spec with k
 |---|---|---|
 | `[blindspot]` | Content | The reader would have to guess, or needs knowledge the text assumes |
 | `[inconsistent]` | Content | Two places in the text say different things |
+| `[misread]` | Content | The text gives the reader an answer, but not the one the writer meant |
 | `[actor]` | Clarity | The sentence hides who does what |
 | `[vague]` | Clarity | The reader cannot tell what a word or number refers to |
 | `[empty]` | Clarity | Deleting the sentence would lose nothing |
 | `[buried]` | Clarity | A failure, risk, or request sits where the reader will miss it |
 | `[pattern:name]` | Surface | A stock pattern from the lists |
 
-To find blindspots, Claude lists 5 to 10 questions the reader would bring to the text and answers each from the text alone.
+To find blindspots, Claude lists 5 to 10 questions the reader would bring to the text and answers each from the text alone. Before that, it restates the point of the text, and what the reader would do next, in its own words. A wrong restatement or answer means the text can be misread, but only someone who knows the intent can tell it is wrong. So Claude shows them to you and asks which ones are wrong, and tags those sentences `[misread]`.
 
 A shortened example. The input:
 
@@ -137,12 +138,12 @@ The diagnosis:
 
 ### Separate review for long text
 
-Writers miss their own contradictions, and they cannot see what the text leaves out because they already know it. So for long text, a second reader checks the finished text. That reader gets only the text and a one-line description of the intended reader, and reports `[inconsistent]` and `[blindspot]` items. Claude then fixes them.
+Writers miss their own contradictions, and they cannot see what the text leaves out because they already know it. So for long text, a second reader checks the finished text. That reader gets only the text and a one-line description of the intended reader. It reports `[inconsistent]` and `[blindspot]` items, its restatement of the point, and its answers to the reader's questions. Claude compares the restatement and answers with what it meant to say, tags the sentences behind any mismatch `[misread]`, and fixes everything the review found. Then a new reader, who has not seen the earlier version, checks the revised text.
 
 - In Claude Code, Claude runs the second reader as a subagent.
 - Where Claude cannot start a subagent, which depends on the environment, it gives you a prompt to paste into a new conversation, and you bring the findings back.
 
-This costs one more pass over the text: the second reader reads it once and writes a report. If no separate review ran, Claude says so when it hands the text over.
+Each round costs one more pass over the text: the reader reads it once and writes a report. Rounds stop when one finds nothing new, or after three, and Claude reports what the last round still found. If no separate review ran, Claude says so when it hands the text over.
 
 ### Pattern counts
 

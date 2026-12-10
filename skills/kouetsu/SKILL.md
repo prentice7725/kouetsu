@@ -124,7 +124,7 @@ When passing the result to a person or another agent, add:
 - the points where the reader must decide, and what they need to decide
 - the boundary between material the user gave you and what you added (especially if the user will publish under their own name)
 - the list of remaining `[needs confirmation]` marks
-- for long text, whether a separate reviewer checked consistency and gaps
+- for long text, whether a separate reviewer checked consistency and gaps, how many rounds ran, and what the last round still found
 - for revisions, what the before/after comparison found: items you restored, changes you made on purpose, and patterns you left in place
 
 Text you hand off stays in docs, chat, and repos and becomes source material for the next text. Wrong or empty sentences get copied from there.
@@ -143,7 +143,10 @@ Text you hand off stays in docs, chat, and repos and becomes source material for
    - Write patterns as literal alternatives (`適切な|適宜`, `되어지|보여지`). Character ranges such as `[가-힣]` or `[一-龥]` fail or miscount depending on the locale.
    - A pattern's exceptions are listed with it in the reference file. Hits that fall under an exception do not count. A form the genre or the reader's organization requires (a mandated report format, a commit convention the repository uses) is not a pattern.
    - Fix a pattern that appears more than twice, starting from the cause. In long text, judge by where hits cluster rather than by the total: fix a paragraph or section where they bunch up, and leave a single scattered hit alone unless it hides a layer 1 or 2 defect.
-7. Check consistency and test with a reader. Compare every decision, defined term, and list of people against the body. Each must say the same thing wherever it appears. For long text, do not rely on your own reread: writers miss their own contradictions, and they cannot see what the text leaves out because they already know it. Hand a separate reviewer the finished text and your one-line answer to the layer-1 Reader question, and nothing else. The reviewer is a subagent. When you cannot start one, give the user a ready-to-paste prompt that contains the reviewer instructions, the reader line, and the text, and ask them to run it in a new conversation and bring back the findings. Ask it to run "Diagnosis only" and report every `[inconsistent]` pair and every `[blindspot]`. Fix what it reports. If no separate reviewer ran, say in the hand-off that only the writer checked consistency and gaps.
+7. Check consistency and test with a reader. Compare every decision, defined term, and list of people against the body. Each must say the same thing wherever it appears. For long text, do not rely on your own reread: writers miss their own contradictions, and they cannot see what the text leaves out because they already know it. Hand a separate reviewer the finished text and your one-line answer to the layer-1 Reader question, and nothing else. The reviewer is a subagent. When you cannot start one, give the user a ready-to-paste prompt that contains the reviewer instructions, the reader line, and the text, and ask them to run it in a new conversation and bring back the findings. Ask it to run "Diagnosis only" and report every `[inconsistent]` pair and every `[blindspot]`, together with its restatements and its answers to the reader's questions.
+   - Compare the restatements and answers with your layer-1 answers: the restated point with your Point, the next action with your Promise, and each answer with what you meant. Where they differ, tag the sentences the answer rests on `[misread]`. The reviewer is not wrong; the text allowed that reading. Rewrite those sentences rather than adding an explanation somewhere else.
+   - Fix what it reports. Then give the revised text to a new reviewer, not the same one: the first has already read the earlier version and knows what you meant. Stop when a round finds nothing new, or after three rounds, and list what remains in the hand-off.
+   - If no separate reviewer ran, say in the hand-off that only the writer checked consistency and gaps.
 8. Reread from the top: does a reader who stops after two sentences know the point?
 
 **Revising existing text**
@@ -166,9 +169,13 @@ Text you hand off stays in docs, chat, and repos and becomes source material for
 
 - Number the sentences before tagging: `[S1]`, `[S2]`, and so on. Write the numbered text out before tagging. Refer to sentences by number, and take the total from the last number, not from an estimate.
 - Report by layer, layer 1 first. For a genre covered by `references/genres.md`, check its items and tag a missing one `[blindspot]`.
-- Tag sentences: `[actor]` `[vague]` `[empty]` `[buried]` `[pattern:name]`. Use `[buried]` when a failure, risk, or request sits where the reader will miss it.
+- Tag sentences: `[actor]` `[vague]` `[empty]` `[buried]` `[pattern:name]`, and `[misread]` when the writer or author confirms that a restatement or answer is wrong. Use `[buried]` when a failure, risk, or request sits where the reader will miss it.
 - Tag mismatches between sections as `[inconsistent]` and name both places. Check four things: decisions against the body, defined terms against their uses, lists of people against each other, and cross-references (section numbers, IDs) against their targets.
-- Test the text as its reader. Take the reader the writer named, or infer one from the text. List 5 to 10 questions that reader would bring to the text, and answer each from the text alone. Tag `[blindspot]` wherever the answer is missing, or the reader would have to guess, or the text assumes knowledge the reader does not have. Say which question exposed it.
+- Test the text as its reader. Take the reader the writer named, or infer one from the text.
+  - First restate, in your own words and without quoting: the point of the whole text in one sentence, the point of each section in one sentence for long text, and what the reader would do next after reading. Write what the text says, not what it should say.
+  - Then list 5 to 10 questions that reader would bring to the text, and answer each from the text alone, citing the sentence numbers the answer rests on. Write the answer you actually reached, even when you are unsure; do not bend it toward what the writer probably meant.
+  - Restatements and answers are how the writer finds `[misread]`: places where the text gives an answer, but the wrong one. Only someone who knows the intent can see that. When you are not the writer, report them as they are; when the author is present, show them and ask which ones are wrong.
+  - Tag `[blindspot]` wherever the answer is missing, or the reader would have to guess, or the text assumes knowledge the reader does not have. Say which question exposed it.
 - Report defective sentences over total sentences, using the numbering.
 - Do not judge whether the text "looks AI-written". This skill measures reader cost, not origin.
 
