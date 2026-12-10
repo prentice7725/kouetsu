@@ -102,6 +102,8 @@ Claude decides which kind a text is. You can override it: tell Claude to treat a
 
 Ask Claude to revise existing text with kouetsu, for example "Revise this report with kouetsu." Claude keeps the facts, certainty level, register, and the author's voice, and changes only the sentences that fail a check. It does not fill in an actor, number, or source that the original lacks. For long text, it asks you. For short text, it marks the gap as `[needs confirmation: what]`.
 
+After revising, Claude lists the numbers, names, links, quotations, negations, and hedges in both versions and checks that each one survived. It also counts whether removing one pattern added another, and it revises in one pass instead of polishing again and again. When it hands the text over, it reports what it restored and which patterns it left in place.
+
 ### Diagnose
 
 Ask Claude to diagnose text with kouetsu, for example "Diagnose this spec with kouetsu." Claude does not rewrite anything. It numbers the sentences (`[S1]`, `[S2]`, …), tags each problem, reports the problems by layer, and gives the share of defective sentences.
@@ -141,7 +143,7 @@ This costs one more pass over the text: the second reader reads it once and writ
 
 ### Pattern counts
 
-Models miscount when they count by eye. So Claude counts each pattern, bold label, and heading with a search tool, such as Grep in Claude Code or `grep -c` in the Claude app's code execution environment. A high count is a reason to look, not a verdict.
+Models miscount when they count by eye. So Claude counts each pattern, bold label, and heading with a search tool, such as Grep in Claude Code or `grep` in the Claude app's code execution environment. It does not count code, quotations, or examples that only mention a pattern, and it skips the exceptions listed with each pattern, such as forms the genre requires. In long text, it looks at where hits cluster rather than at the total. A high count is a reason to look, not a verdict.
 
 ## Applying it all the time
 

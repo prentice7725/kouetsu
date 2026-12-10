@@ -15,6 +15,6 @@ Not a banned-word list. Fix these when they repeat, and only after fixing the ca
 - **Negative parallelism**: "단순한 X가 아니라 Y입니다", "X를 넘어 Y로" → state Y.
 - **Commas after connective endings**: "~하며,", "~하고,", "~인데," in every clause → drop commas that only mimic English pause rhythm; keep them only to prevent misreading in long clauses.
 - **Redundant English parentheticals (with loanword guard)**: "성능(Performance)", "확장성(Scalability)" → keep English only for actual identifiers, APIs, or terms readers search in English. Keep everyday technical loanwords ("파이프라인", "리뷰", "컴포넌트", "디플로이") rather than replacing them with stiff Sino-Korean words.
-- **Overused noun-ending report style**: lines cut off with "~함", "~임" lose the actor and the relations between items. If the reader lacks context, write full sentences.
+- **Overused noun-ending report style**: lines cut off with "~함", "~임" lose the actor and the relations between items. If the reader lacks context, write full sentences. Exception: 개조식 that the genre or organization requires (공문, 보고서 양식, 회의록) is not a pattern, and neither is the closing "끝." of a 공문; fix only the lines where the relation between items is lost.
 - **Particle chains and double particles**: "~의 ~의 ~", "~에로의", "~으로부터의", or stacked "~에서의 ~의" → unpack with a verb.
 - **Register drift**: do not mix "~합니다", "~해요", and "~이다" in one document, and preserve the author's register during revision.

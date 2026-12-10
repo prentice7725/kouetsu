@@ -2,7 +2,7 @@
 
 Not a banned-word list. Fix these when they repeat, and only after fixing the cause (content and clarity).
 
-- **Nominalization with 「〜を行う」**: 「検証の実施を行いました」→「検証しました」. Rewrite chains like 「〜における〜の〜」 with a subject and a verb.
+- **Nominalization with 「〜を行う」**: 「検証の実施を行いました」→「検証しました」. Rewrite chains like 「〜における〜の〜」 with a subject and a verb. Exception: 「を行う」 after a katakana or Latin-script noun (「デプロイを行う」「ビルドを行う」) and 「処理を行う」 are ordinary usage; do not count them.
 - **「〜することができます」**: if it is a verified fact rather than a possibility or unverified proposal, state it directly in the document's register (「〜します／〜できます」 or 「〜する／〜できる」).
 - **Metaphorical and anthropomorphized verbs**: 「静かに壊れる」「時間を溶かす」「地味に効く」「解像度が上がる」「黙ってスキップする」 → state what actually happens in plain Japanese without inventing details the source does not state. Keep neutral inanimate subjects for observable system behavior (「スクリプトがファイルを出力する」), but remove intent or emotion given to tools or concepts (「ガイドラインが規律を要求する」).
 - **Compulsive explicit subjects and pronouns**: repeated 「私たちは」「それは」「これは」 → omit when the actor is already clear from the previous sentence; if 「これは」 or 「それは」 points to something ambiguous, replace it with the actual noun instead. Name the actor again only when it changes or responsibility would otherwise blur.
