@@ -143,7 +143,7 @@ Writers miss their own contradictions, and they cannot see what the text leaves 
 - In Claude Code, Claude runs the second reader as a subagent.
 - Where Claude cannot start a subagent, which depends on the environment, it gives you a prompt to paste into a new conversation, and you bring the findings back.
 
-Each round costs one more pass over the text: the reader reads it once and writes a report. Rounds stop when one finds nothing new, or after three, and Claude reports what the last round still found. A gap already marked `[needs confirmation: what]` does not count as new, because only the person who can answer it can close it. When most of a round's findings are such gaps, Claude stops and brings them to you instead. If no separate review ran, Claude says so when it hands the text over.
+Each round costs one more pass over the text: the reader reads it once and writes a report. Rounds stop when one finds nothing new, or after three, and Claude reports what the last round still found. A gap already marked `[needs confirmation: what]` does not count as new, because only the person who can answer it can close it. Rounds stop once nothing is left that rewriting can fix, and Claude brings the marked gaps to you without waiting for the rounds to end. If no separate review ran, Claude says so when it hands the text over.
 
 ### Pattern counts
 
