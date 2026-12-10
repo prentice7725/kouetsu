@@ -34,6 +34,8 @@ Before writing, answer five questions in one line each.
 - **Evidence**: which claims need a source, data, or a run result? Do you have it?
 - **Addition**: what does this add beyond what the reader knows or could search for?
 
+For commit messages, pull request descriptions, incident postmortems, and design docs or RFCs, also read `references/genres.md`. It lists what the reader of each genre comes for.
+
 ### When an answer is missing
 
 Sort each gap first: is it yours to decide, or the reader's to answer?
@@ -67,6 +69,7 @@ Ask three questions of every sentence.
 - Avoid passives with no actor. "The cache was changed to be invalidated" → "`save()` invalidates the cache right after writing"
 - Do not use abstract nouns as subjects, or give tools and concepts intent or emotion ("the guideline demands discipline"). The subject is the real actor: a person, team, function, or system performing an observable action.
 - Leave the sentence alone when the actor truly does not matter or the order is deliberate emphasis. In languages that naturally drop repeated subjects (such as Korean and Japanese), omit an actor that is already unambiguous from the previous sentence; name it again only when the actor changes or responsibility would otherwise blur.
+- In a blameless postmortem, name actors by role or system ("the on-call engineer", "the deploy pipeline"), not by person.
 - Name only actors the source states. If the source does not say who acts, do not infer one, even when the guess is plausible. Ask, or mark it `[needs confirmation]`.
 
 ### Does the reader know what every term refers to?
@@ -162,7 +165,7 @@ Text you hand off stays in docs, chat, and repos and becomes source material for
 **Diagnosis only**
 
 - Number the sentences before tagging: `[S1]`, `[S2]`, and so on. Write the numbered text out before tagging. Refer to sentences by number, and take the total from the last number, not from an estimate.
-- Report by layer, layer 1 first.
+- Report by layer, layer 1 first. For a genre covered by `references/genres.md`, check its items and tag a missing one `[blindspot]`.
 - Tag sentences: `[actor]` `[vague]` `[empty]` `[buried]` `[pattern:name]`. Use `[buried]` when a failure, risk, or request sits where the reader will miss it.
 - Tag mismatches between sections as `[inconsistent]` and name both places. Check four things: decisions against the body, defined terms against their uses, lists of people against each other, and cross-references (section numbers, IDs) against their targets.
 - Test the text as its reader. Take the reader the writer named, or infer one from the text. List 5 to 10 questions that reader would bring to the text, and answer each from the text alone. Tag `[blindspot]` wherever the answer is missing, or the reader would have to guess, or the text assumes knowledge the reader does not have. Say which question exposed it.

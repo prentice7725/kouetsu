@@ -22,6 +22,8 @@ kouetsu는 남이 읽을 글을 위한 Claude 플러그인입니다. 이름은 �
 
 어느 언어의 글에도 쓸 수 있습니다. 한국어·일본어·영어는 `references/`에 언어별 패턴 목록이 따로 있습니다. 그 밖의 언어에서는 첫 두 층과 모든 언어에 공통인 패턴 표(`SKILL.md`에 있음)가 그대로 적용되지만, 언어별 목록은 없습니다.
 
+커밋 메시지, PR 설명, 장애 회고, 설계서·RFC에는 `references/genres.md`에 장르별 점검표가 따로 있습니다. 커밋을 한 이유나 회고 후속 조치의 담당자처럼 그 장르의 독자가 찾는 내용을 적어 두었고, Claude는 그중 빠진 것이 없는지 확인합니다. 저장소나 조직에 이미 쓰는 양식이 있으면 그 양식이 우선합니다.
+
 ## 설치
 
 kouetsu는 스킬 하나를 담은 Claude 플러그인입니다. Claude Code와 Claude 앱에서 동작합니다. Markdown과 JSON 파일로만 이루어져 있고, 코드를 실행하는 부분은 없습니다.
@@ -65,7 +67,8 @@ kouetsu/
 │       └── references/
 │           ├── ko.md         # 한국어 패턴
 │           ├── ja.md         # 일본어 패턴
-│           └── en.md         # 영어 패턴
+│           ├── en.md         # 영어 패턴
+│           └── genres.md     # 장르별 점검표
 ├── README.md, README.ko.md, README.ja.md
 └── LICENSE
 ```

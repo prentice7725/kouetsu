@@ -22,6 +22,8 @@ It does not review code, and it does not apply to fiction, poetry, or one-line a
 
 It works on text in any language. Korean, Japanese, and English also have their own pattern lists in `references/`. For other languages, the first two layers and the table of patterns common to all languages (in `SKILL.md`) still apply, but there is no language-specific list.
 
+Commit messages, PR descriptions, incident postmortems, and design docs or RFCs also have a checklist in `references/genres.md`. It lists what the reader of each genre comes for, such as the reason for a commit or the owner of each postmortem action item, and Claude checks that none of it is missing. A template your repository or organization already uses takes precedence.
+
 ## Install
 
 kouetsu is a Claude plugin that contains one skill. It works in Claude Code and in the Claude app. It contains only Markdown and JSON, and nothing in it runs code.
@@ -63,7 +65,8 @@ kouetsu/
 │       └── references/
 │           ├── ko.md         # Korean patterns
 │           ├── ja.md         # Japanese patterns
-│           └── en.md         # English patterns
+│           ├── en.md         # English patterns
+│           └── genres.md     # what each genre's reader needs
 ├── README.md, README.ko.md, README.ja.md
 └── LICENSE
 ```
