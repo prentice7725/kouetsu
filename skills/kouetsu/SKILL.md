@@ -34,6 +34,8 @@ Before writing, answer five questions in one line each.
 - **Evidence**: which claims need a source, data, or a run result? Do you have it?
 - **Addition**: what does this add beyond what the reader knows or could search for?
 
+For commit messages, pull request descriptions, incident postmortems, and design docs or RFCs, also read `references/genres.md`. It lists what the reader of each genre comes for.
+
 ### When an answer is missing
 
 Sort each gap first: is it yours to decide, or the reader's to answer?
@@ -67,6 +69,7 @@ Ask three questions of every sentence.
 - Avoid passives with no actor. "The cache was changed to be invalidated" → "`save()` invalidates the cache right after writing"
 - Do not use abstract nouns as subjects, or give tools and concepts intent or emotion ("the guideline demands discipline"). The subject is the real actor: a person, team, function, or system performing an observable action.
 - Leave the sentence alone when the actor truly does not matter or the order is deliberate emphasis. In languages that naturally drop repeated subjects (such as Korean and Japanese), omit an actor that is already unambiguous from the previous sentence; name it again only when the actor changes or responsibility would otherwise blur.
+- In a blameless postmortem, name actors by role or system ("the on-call engineer", "the deploy pipeline"), not by person.
 - Name only actors the source states. If the source does not say who acts, do not infer one, even when the guess is plausible. Ask, or mark it `[needs confirmation]`.
 
 ### Does the reader know what every term refers to?
@@ -122,6 +125,7 @@ When passing the result to a person or another agent, add:
 - the boundary between material the user gave you and what you added (especially if the user will publish under their own name)
 - the list of remaining `[needs confirmation]` marks
 - for long text, whether a separate reviewer checked consistency and gaps
+- for revisions, what the before/after comparison found: items you restored, changes you made on purpose, and patterns you left in place
 
 Text you hand off stays in docs, chat, and repos and becomes source material for the next text. Wrong or empty sentences get copied from there.
 
@@ -134,7 +138,11 @@ Text you hand off stays in docs, chat, and repos and becomes source material for
 3. For long text, show an outline first and get confirmation. Check that each section serves the promise.
 4. Write the draft.
 5. Check layer 2 sentence by sentence. Fix only the sentences that fail.
-6. For layer 3, check the all-languages table and the reference file for the language. Count the hits of each searchable pattern, and bold labels and headers. Models miscount by eye, so count with a search tool, one pattern at a time: a search that returns a match count, or `grep -c -E` where you can run commands. Search table cells too. Fix any pattern that appears more than twice, starting from the cause. Check traits that regex cannot count reliably (such as uniform rhythm, pause commas, or register drift) by reading the draft directly, and verify them again during the final reread in step 8.
+6. For layer 3, check the all-languages table and the reference file for the language. Count the hits of each searchable pattern, and bold labels and headers. Models miscount by eye, so count with a search tool, one pattern at a time: a search that returns a match count, or `grep -o -E 'pattern' file | wc -l` where you can run commands (`grep -c` counts lines, not matches). Search table cells too. Check traits that regex cannot count reliably (such as uniform rhythm, pause commas, or register drift) by reading the draft directly, and verify them again during the final reread in step 8.
+   - Count only the prose. Leave out fenced code blocks, inline code, block quotes, quoted material, and text that names a pattern instead of using it (an example in a style note, an error message quoted in a bug report). Where you can run commands, strip them before counting: `` awk '/^ *```/{f=!f;next} !f && !/^ *>/' file | sed 's/`[^`]*`//g' | grep -o -E 'pattern' | wc -l ``.
+   - Write patterns as literal alternatives (`適切な|適宜`, `되어지|보여지`). Character ranges such as `[가-힣]` or `[一-龥]` fail or miscount depending on the locale.
+   - A pattern's exceptions are listed with it in the reference file. Hits that fall under an exception do not count. A form the genre or the reader's organization requires (a mandated report format, a commit convention the repository uses) is not a pattern.
+   - Fix a pattern that appears more than twice, starting from the cause. In long text, judge by where hits cluster rather than by the total: fix a paragraph or section where they bunch up, and leave a single scattered hit alone unless it hides a layer 1 or 2 defect.
 7. Check consistency and test with a reader. Compare every decision, defined term, and list of people against the body. Each must say the same thing wherever it appears. For long text, do not rely on your own reread: writers miss their own contradictions, and they cannot see what the text leaves out because they already know it. Hand a separate reviewer the finished text and your one-line answer to the layer-1 Reader question, and nothing else. The reviewer is a subagent. When you cannot start one, give the user a ready-to-paste prompt that contains the reviewer instructions, the reader line, and the text, and ask them to run it in a new conversation and bring back the findings. Ask it to run "Diagnosis only" and report every `[inconsistent]` pair and every `[blindspot]`. Fix what it reports. If no separate reviewer ran, say in the hand-off that only the writer checked consistency and gaps.
 8. Reread from the top: does a reader who stops after two sentences know the point?
 
@@ -143,11 +151,21 @@ Text you hand off stays in docs, chat, and repos and becomes source material for
 - Do not change facts, certainty level, register or politeness level (e.g., `です・ます` vs `だ・である`, `~합니다` vs `~해요` vs `~이다`), or the author's voice. Turning "will discuss next week" into "agreed" or "unverified hypothesis" into "strongly suspected" is a factual error. Do not touch sentences that have no problem.
 - Do not supply information the original lacks (actor, number, source). For long text, ask the author. For short text, mark `[needs confirmation]`.
 - If layer 1 is empty (no point, no evidence), say so before polishing sentences.
+- Compare the two versions before handing off. Rewriting loses facts most often where it removes triplets, modifiers, bold, or hedges. List these items in the original and in the revision, with a search tool as in step 6, and check that each one survived:
+  - numbers, dates, versions, and units
+  - names, identifiers, code, file paths, and links
+  - quotations
+  - negations (not, 아니다, 않다, ない, ず)
+  - hedges and conditions (may, if, unless, 것으로 보인다, かもしれない, 場合)
+
+  An item that disappeared, appeared, or changed is an error unless you changed it on purpose and can say why. Restore it. If you cannot tell whether a change alters the meaning, keep the original wording and report it in the hand-off.
+- Also count the step-6 patterns in both versions. A pattern that grew is one you introduced while removing another: removing dashes tends to add participle clauses, removing triplets tends to add pairs. Fix only the sentences you made worse.
+- Revise in one pass. After the comparison, fix only what it found. Do not run another rewriting pass over the whole text to remove leftover patterns: a second pass trades one pattern for another and drifts from the original's meaning. Report leftover patterns instead.
 
 **Diagnosis only**
 
 - Number the sentences before tagging: `[S1]`, `[S2]`, and so on. Write the numbered text out before tagging. Refer to sentences by number, and take the total from the last number, not from an estimate.
-- Report by layer, layer 1 first.
+- Report by layer, layer 1 first. For a genre covered by `references/genres.md`, check its items and tag a missing one `[blindspot]`.
 - Tag sentences: `[actor]` `[vague]` `[empty]` `[buried]` `[pattern:name]`. Use `[buried]` when a failure, risk, or request sits where the reader will miss it.
 - Tag mismatches between sections as `[inconsistent]` and name both places. Check four things: decisions against the body, defined terms against their uses, lists of people against each other, and cross-references (section numbers, IDs) against their targets.
 - Test the text as its reader. Take the reader the writer named, or infer one from the text. List 5 to 10 questions that reader would bring to the text, and answer each from the text alone. Tag `[blindspot]` wherever the answer is missing, or the reader would have to guess, or the text assumes knowledge the reader does not have. Say which question exposed it.
