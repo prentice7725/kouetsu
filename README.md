@@ -138,12 +138,14 @@ The diagnosis:
 
 ### Separate review for long text
 
-Writers miss their own contradictions, and they cannot see what the text leaves out because they already know it. So for long text, a second reader checks the finished text. That reader gets only the text and a one-line description of the intended reader. It reports `[inconsistent]` and `[blindspot]` items, its restatement of the point, and its answers to the reader's questions. Claude compares the restatement and answers with what it meant to say, tags the sentences behind any mismatch `[misread]`, and fixes everything the review found. Then a new reader, who has not seen the earlier version, checks the revised text.
+Writers miss their own contradictions, and they cannot see what the text leaves out because they already know it. So for long text, a second reader checks the finished text. That reader gets only the text and a one-line description of the intended reader. It reports `[inconsistent]` and `[blindspot]` items, its restatement of the point, and its answers to the reader's questions.
+
+Claude compares the restatement and answers with what it meant to say, and tags the sentences behind any mismatch `[misread]`. That includes a sentence the reader says points the wrong way, even when the reader worked out the intended meaning. A judgment the reader drew from correct facts, such as "the response was slow", is not a misread; Claude treats it as a question the text may need to answer. Claude then fixes everything the review found. As in a revision, it keeps the facts and register and compares the two versions, and it adds content only from the material you gave it.
 
 - In Claude Code, Claude runs the second reader as a subagent.
-- Where Claude cannot start a subagent, which depends on the environment, it gives you a prompt to paste into a new conversation, and you bring the findings back.
+- Where Claude cannot start a subagent, which depends on the environment, it gives you a prompt to paste into a new conversation, and you bring the findings back. A new conversation cannot open the plugin's files, so the prompt contains the rules the reader needs, not file paths.
 
-Each round costs one more pass over the text: the reader reads it once and writes a report. Rounds stop when one finds nothing new, or after three, and Claude reports what the last round still found. A gap already marked `[needs confirmation: what]` does not count as new, because only the person who can answer it can close it. Rounds stop once nothing is left that rewriting can fix, and Claude brings the marked gaps to you without waiting for the rounds to end. If no separate review ran, Claude says so when it hands the text over.
+After the fixes, a new reader who has not seen the earlier version checks the revised text. Each round costs one more pass over the text. Rounds stop when nothing is left that rewriting can fix, or after three, and Claude reports what the last round still found. A gap already marked `[needs confirmation: what]` does not keep the rounds going, because only the person who can answer it can close it. Claude brings those gaps to you without waiting for the rounds to end. If no separate review ran, Claude says so when it hands the text over.
 
 ### Pattern counts
 
