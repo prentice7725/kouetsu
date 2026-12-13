@@ -16,13 +16,13 @@ The skill checks three layers in order, because fixing a lower layer does nothin
 
 ## When it runs
 
-Claude loads the skill when you ask it to draft, rewrite, or review prose for other people, even if you do not name the skill. Examples are PR descriptions, commit messages, READMEs, design docs, specs, postmortems, reports, proposals, emails, and team updates. Claude decides on its own whether a request is that kind of task, so it can miss one. To be sure, name it: "with kouetsu".
+Claude loads the skill when you ask it to draft, rewrite, or review prose for other people, even if you do not name the skill. Examples are PR descriptions, commit messages, READMEs, design docs, specs, postmortems, runbooks, error messages, tool descriptions, reports, proposals, emails, and team updates. Claude decides on its own whether a request is that kind of task, so it can miss one. To be sure, name it: "with kouetsu".
 
 It does not review code, and it does not apply to fiction, poetry, or one-line answers.
 
 It works on text in any language. Korean, Japanese, and English also have their own pattern lists in `references/`. For other languages, the first two layers and the table of patterns common to all languages (in `SKILL.md`) still apply, but there is no language-specific list.
 
-Commit messages, PR descriptions, incident postmortems, and design docs or RFCs also have a checklist in `references/genres.md`. It lists what the reader of each genre comes for, such as the reason for a commit or the owner of each postmortem action item, and Claude checks that none of it is missing. A template your repository or organization already uses takes precedence.
+Commit messages, PR descriptions, incident postmortems, design docs or RFCs, and procedures and instructions also have a checklist in `references/genres.md`. It lists what the reader of each genre comes for, such as the reason for a commit or the owner of each postmortem action item, and Claude checks that none of it is missing. Procedures and instructions cover text that a person or a model carries out without being able to ask what a sentence means: runbooks, setup steps, error messages, tool descriptions, and instructions for agents. Their checklist borrows the rules of ASD-STE100 (Simplified Technical English) that fit this skill, such as one action per step and warnings before the step they apply to. A template your repository or organization already uses takes precedence.
 
 ## Install
 
@@ -183,3 +183,4 @@ MIT. See [LICENSE](LICENSE).
 - [I'm becoming AI blind](https://cymerys.com/w/im-becoming-ai-blind) (cymerys): how readers learn to skip
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): signs point to a problem and are not the problem
 - [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) (Anthropic): testing a document with a reader who has no context
+- [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) and [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (Dustin Yuchen Teng): rules for text the reader cannot ask about

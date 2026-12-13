@@ -61,12 +61,31 @@ Reader: reviewers deciding whether to approve, and later engineers asking why th
 - Open questions, each with who decides and what is blocked until then. Label your own decisions as decisions, as in layer 1.
 - Status (draft, in review, accepted, superseded) and the date of the last change.
 
+## Procedures and instructions
+
+Covers runbooks, setup and migration steps, error messages, tool and function descriptions, and instructions written for another agent. Reader: a person or a model that carries out the text without being able to ask the writer what a sentence means. A wrong reading here costs a wrong action, not only time.
+
+- Before the first step, say what the reader will have when they finish and what must already be true (access, versions, a backup).
+- One action per step. "Open the file and check line 3, then restart the service" is three steps. Korean and Japanese sentences do not split into words cleanly, so in those languages this rule replaces the length cap below.
+- Number the steps when there are three or more, or when order matters. Keep a condition with its action, condition first: "If the check fails, stop and roll back."
+- Put a warning, or an action that cannot be undone, on its own line before the step it applies to. A warning after the step is `[buried]`: the reader has already done it.
+- In English, keep a step to about 20 words and a descriptive sentence to about 25. A longer sentence is a reason to look for a second action, not a reason to cut: keep a condition, a scope, or a number even when the sentence runs long.
+- Use one verb for one action throughout (always "check", not "check", "verify", and "confirm" in turn), and one name for each command, file, field, or screen element, spelled exactly as the reader will see it.
+- Define a domain term where it first appears, or link to its definition.
+- Where the outcome is not obvious, say what the reader sees when a step succeeds and what to do when it does not.
+- Keep hedges that describe real uncertainty. An error message that says "may have failed" because the system does not know must not become "failed".
+- An error message says what happened, the cause if it is known, and what the reader can do next.
+- A tool description or an instruction for an agent says what the tool or task does, what it needs, what it returns, and what it does not do. The reader has no context beyond the text.
+- Several actions in one step. Search the steps only: `, then | and then |after that|그다음| 뒤 | 뒤에 |하고 나서|てから|た後|その後`
+
 ## Sources
 
-The items above paraphrase these guides; none is quoted.
+The items above paraphrase these guides; none is quoted. The procedures section adapts only the rules of ASD-STE100 that fit this skill, and none of its approved dictionary, which ASD does not allow others to republish.
 
 - Chris Beams, "How to Write a Git Commit Message": https://cbea.ms/git-commit/
 - Conventional Commits 1.0.0: https://www.conventionalcommits.org/
 - Google Engineering Practices, "Writing good CL descriptions": https://google.github.io/eng-practices/review/developer/cl-descriptions.html
 - Google SRE book, chapter 15, "Postmortem Culture: Learning from Failure": https://sre.google/sre-book/postmortem-culture/
 - Malte Ubl, "Design Docs at Google": https://www.industrialempathy.com/posts/design-docs-at-google/
+- ASD-STE100 Simplified Technical English: https://www.asd-ste100.org/
+- Dustin Yuchen Teng, asd-ste100-skill (MIT): https://github.com/danyuchn/asd-ste100-skill

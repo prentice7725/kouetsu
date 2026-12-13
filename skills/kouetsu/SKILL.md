@@ -1,6 +1,6 @@
 ---
 name: kouetsu
-description: Use this skill whenever you draft, rewrite, or review prose that other people will read, even if the user does not name it - PR descriptions, commit messages, READMEs, design docs, specs, RFCs, incident postmortems, reports, proposals, emails, team updates, and articles. Not for code, fiction, or one-line answers. Checks content ownership, sentence clarity, and skip-triggering stock patterns, in that order, so the reader does not pay for effort the writer saved. Includes Korean, Japanese, and English patterns.
+description: Use this skill whenever you draft, rewrite, or review prose that other people will read, even if the user does not name it - PR descriptions, commit messages, READMEs, design docs, specs, RFCs, incident postmortems, runbooks, error messages, tool descriptions, reports, proposals, emails, team updates, and articles. Not for code, fiction, or one-line answers. Checks content ownership, sentence clarity, and skip-triggering stock patterns, in that order, so the reader does not pay for effort the writer saved. Includes Korean, Japanese, and English patterns.
 ---
 
 # kouetsu
@@ -19,7 +19,7 @@ So check three layers in order. Fixing a lower layer is pointless while the one 
 
 ## Scope
 
-- Applies to text people read: docs, reports, messages, email, articles, summaries, answers, and text around code such as commit messages, PR descriptions, and READMEs.
+- Applies to text people read: docs, reports, messages, email, articles, summaries, answers, and text around code such as commit messages, PR descriptions, and READMEs. Also applies to text a person or a model acts on without being able to ask: runbooks, error messages, tool descriptions, and instructions for agents.
 - Does not review code itself (structure, quality, commented-out code).
 - Does not apply to fiction or poetry.
 - Apply in the language of the text. For layer 3, read the reference file for that language.
@@ -34,7 +34,7 @@ Before writing, answer five questions in one line each.
 - **Evidence**: which claims need a source, data, or a run result? Do you have it?
 - **Addition**: what does this add beyond what the reader knows or could search for?
 
-For commit messages, pull request descriptions, incident postmortems, and design docs or RFCs, also read `references/genres.md`. It lists what the reader of each genre comes for.
+For commit messages, pull request descriptions, incident postmortems, design docs or RFCs, and procedures and instructions (runbooks, setup steps, error messages, tool descriptions, instructions for agents), also read `references/genres.md`. It lists what the reader of each genre comes for.
 
 ### When an answer is missing
 
