@@ -68,7 +68,8 @@ Covers runbooks, setup and migration steps, error messages, tool and function de
 - Before the first step, say what the reader will have when they finish and what must already be true (access, versions, a backup).
 - One action per step. "Open the file and check line 3, then restart the service" is three steps. Korean and Japanese sentences do not split into words cleanly, so in those languages this rule replaces the length cap below.
 - Number the steps when there are three or more, or when order matters. Keep a condition with its action, condition first: "If the check fails, stop and roll back."
-- Put a warning, or an action that cannot be undone, on its own line before the step it applies to. A warning after the step is `[buried]`: the reader has already done it.
+- Put a warning, or an action that cannot be undone, on its own line before the step it applies to. A warning after the step is `[buried]`: the reader has already done it. In a numbered list, make the warning the first line of that step, so the list keeps its numbering.
+- A condition with no content ("as needed", "if appropriate", 「必要に応じて」, "필요에 따라") does not tell the reader when to act. State the actual condition, or mark it as a gap.
 - In English, keep a step to about 20 words and a descriptive sentence to about 25. A longer sentence is a reason to look for a second action, not a reason to cut: keep a condition, a scope, or a number even when the sentence runs long.
 - Use one verb for one action throughout (always "check", not "check", "verify", and "confirm" in turn), and one name for each command, file, field, or screen element, spelled exactly as the reader will see it.
 - Define a domain term where it first appears, or link to its definition.
@@ -76,7 +77,7 @@ Covers runbooks, setup and migration steps, error messages, tool and function de
 - Keep hedges that describe real uncertainty. An error message that says "may have failed" because the system does not know must not become "failed".
 - An error message says what happened, the cause if it is known, and what the reader can do next.
 - A tool description or an instruction for an agent says what the tool or task does, what it needs, what it returns, and what it does not do. The reader has no context beyond the text.
-- Several actions in one step. Search the steps only: `, then | and then |after that|그다음| 뒤 | 뒤에 |하고 나서|てから|た後|その後`
+- Several actions in one step. Search the numbered steps only, one hit per step: `` grep -E '^ *[0-9]+\.' file | grep -c -E ', then | and then |after that|고,? |며,? | 뒤 | 뒤에 | 후 |하고 나서|그다음|し、|い、|たら|てから|た後|その後' ``. Korean and Japanese chain actions with a connective ending ("접속하고", "점검하며") or a verb's continuative form and a comma (「実行し、」「行い、」), which a word list cannot catch, so the pattern is broad and a hit is a reason to read the step, not a finding. A condition followed by one action ("완료되면 X를 실행합니다", 「完了したら X を実行します」) is one step.
 
 ## Sources
 
