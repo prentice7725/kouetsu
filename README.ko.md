@@ -16,13 +16,13 @@ kouetsu는 남이 읽을 글을 위한 Claude 플러그인입니다. 이름은 �
 
 ## 언제 불리는가
 
-남이 읽을 글을 쓰거나, 고쳐 쓰거나, 검토해 달라고 하면 Claude가 이 스킬을 불러옵니다. 스킬 이름을 말하지 않아도 됩니다. PR 설명, 커밋 메시지, README, 설계서, 사양서, 장애 회고, 보고서, 제안서, 메일, 팀 공지가 그 예입니다. 요청이 이런 작업인지는 Claude가 스스로 판단하므로 놓칠 수도 있습니다. 확실히 하려면 "kouetsu로"라고 이름을 붙이세요.
+남이 읽을 글을 쓰거나, 고쳐 쓰거나, 검토해 달라고 하면 Claude가 이 스킬을 불러옵니다. 스킬 이름을 말하지 않아도 됩니다. PR 설명, 커밋 메시지, README, 설계서, 사양서, 장애 회고, 런북, 오류 메시지, 도구 설명, 보고서, 제안서, 메일, 팀 공지가 그 예입니다. 요청이 이런 작업인지는 Claude가 스스로 판단하므로 놓칠 수도 있습니다. 확실히 하려면 "kouetsu로"라고 이름을 붙이세요.
 
 코드는 검토하지 않고, 소설·시·한 줄 답변에는 적용하지 않습니다.
 
 어느 언어의 글에도 쓸 수 있습니다. 한국어·일본어·영어는 `references/`에 언어별 패턴 목록이 따로 있습니다. 그 밖의 언어에서는 첫 두 층과 모든 언어에 공통인 패턴 표(`SKILL.md`에 있음)가 그대로 적용되지만, 언어별 목록은 없습니다.
 
-커밋 메시지, PR 설명, 장애 회고, 설계서·RFC에는 `references/genres.md`에 장르별 점검표가 따로 있습니다. 커밋을 한 이유나 회고 후속 조치의 담당자처럼 그 장르의 독자가 찾는 내용을 적어 두었고, Claude는 그중 빠진 것이 없는지 확인합니다. 저장소나 조직에 이미 쓰는 양식이 있으면 그 양식이 우선합니다.
+커밋 메시지, PR 설명, 장애 회고, 설계서·RFC, 절차와 지시문에는 `references/genres.md`에 장르별 점검표가 따로 있습니다. 커밋을 한 이유나 회고 후속 조치의 담당자처럼 그 장르의 독자가 찾는 내용을 적어 두었고, Claude는 그중 빠진 것이 없는지 확인합니다. 절차와 지시문은 사람이나 모델이 문장의 뜻을 되물을 수 없이 그대로 따라 하는 글입니다. 런북, 설치 단계, 오류 메시지, 도구 설명, 에이전트에게 주는 지시문이 여기에 듭니다. 이 점검표는 ASD-STE100(Simplified Technical English)에서 이 스킬에 맞는 규칙만 가져왔습니다. 한 단계에 동작 하나, 경고는 해당 단계 앞에 두기 같은 것들입니다. 저장소나 조직에 이미 쓰는 양식이 있으면 그 양식이 우선합니다.
 
 ## 설치
 
@@ -185,3 +185,4 @@ MIT. [LICENSE](LICENSE)를 보세요.
 - [I'm becoming AI blind](https://cymerys.com/w/im-becoming-ai-blind) (cymerys): 독자가 글을 건너뛰게 되는 과정
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 징후는 문제 자체가 아니라는 관점
 - [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) (Anthropic): 맥락 없는 독자로 문서를 시험하는 방법
+- [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/), [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (Dustin Yuchen Teng): 독자가 되물을 수 없는 글을 위한 규칙

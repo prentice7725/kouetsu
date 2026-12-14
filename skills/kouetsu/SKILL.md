@@ -1,6 +1,6 @@
 ---
 name: kouetsu
-description: Use this skill whenever you draft, rewrite, or review prose that other people will read, even if the user does not name it - PR descriptions, commit messages, READMEs, design docs, specs, RFCs, incident postmortems, reports, proposals, emails, team updates, and articles. Not for code, fiction, or one-line answers. Checks content ownership, sentence clarity, and skip-triggering stock patterns, in that order, so the reader does not pay for effort the writer saved. Includes Korean, Japanese, and English patterns.
+description: Use this skill whenever you draft, rewrite, or review prose that other people will read, even if the user does not name it - PR descriptions, commit messages, READMEs, design docs, specs, RFCs, incident postmortems, runbooks, error messages, tool descriptions, reports, proposals, emails, team updates, and articles. Not for code, fiction, or one-line answers. Checks content ownership, sentence clarity, and skip-triggering stock patterns, in that order, so the reader does not pay for effort the writer saved. Includes Korean, Japanese, and English patterns.
 ---
 
 # kouetsu
@@ -19,7 +19,7 @@ So check three layers in order. Fixing a lower layer is pointless while the one 
 
 ## Scope
 
-- Applies to text people read: docs, reports, messages, email, articles, summaries, answers, and text around code such as commit messages, PR descriptions, and READMEs.
+- Applies to text people read: docs, reports, messages, email, articles, summaries, answers, and text around code such as commit messages, PR descriptions, and READMEs. Also applies to text a person or a model acts on without being able to ask: runbooks, error messages, tool descriptions, and instructions for agents.
 - Does not review code itself (structure, quality, commented-out code).
 - Does not apply to fiction or poetry.
 - Apply in the language of the text. For layer 3, read the reference file for that language.
@@ -34,7 +34,7 @@ Before writing, answer five questions in one line each.
 - **Evidence**: which claims need a source, data, or a run result? Do you have it?
 - **Addition**: what does this add beyond what the reader knows or could search for?
 
-For commit messages, pull request descriptions, incident postmortems, and design docs or RFCs, also read `references/genres.md`. It lists what the reader of each genre comes for.
+For commit messages, pull request descriptions, incident postmortems, design docs or RFCs, and procedures and instructions (runbooks, setup steps, error messages, tool descriptions, instructions for agents), also read `references/genres.md`. It lists what the reader of each genre comes for.
 
 ### When an answer is missing
 
@@ -48,7 +48,7 @@ Sort each gap first: is it yours to decide, or the reader's to answer?
 How to ask depends on the size of the text.
 
 - **Long text** (documents, articles, reports, proposals, design docs: several paragraphs that the reader spends time on): ask the user before writing. One or two questions at a time, starting with the one that shapes the text most.
-- **Short text** (messages, email, commits, short answers, one- or two-paragraph summaries): write without asking. Do not invent the missing part. Mark it as `[needs confirmation: what]`, written in the language of the text, and list the marks in one line at the end.
+- **Short text** (messages, email, commits, short answers, one- or two-paragraph summaries): write without asking. Do not invent the missing part. Mark it as `[needs confirmation: what]`, written in the language of the text (`[확인 필요: …]` in Korean, `[要確認: …]` in Japanese), and list the marks in one line at the end of your reply, outside the text. Text that will be used as written (a runbook, a commit message, a tool description) must not carry the list or your editor's notes: the reader would take them as part of it. Put your decisions in the hand-off too.
 - For every question or mark, say who can answer and what stays blocked until they do. Give a date only when the source has a schedule to derive it from.
 
 ### Rules
@@ -139,7 +139,7 @@ Text you hand off stays in docs, chat, and repos and becomes source material for
 4. Write the draft.
 5. Check layer 2 sentence by sentence. Fix only the sentences that fail.
 6. For layer 3, check the all-languages table and the reference file for the language. Count the hits of each searchable pattern, and bold labels and headers. Models miscount by eye, so count with a search tool, one pattern at a time: a search that returns a match count, or `grep -o -E 'pattern' file | wc -l` where you can run commands (`grep -c` counts lines, not matches). Search table cells too. Check traits that regex cannot count reliably (such as uniform rhythm, pause commas, or register drift) by reading the draft directly, and verify them again during the final reread in step 8.
-   - Count only the prose. Leave out fenced code blocks, inline code, block quotes, quoted material, and text that names a pattern instead of using it (an example in a style note, an error message quoted in a bug report). Where you can run commands, strip them before counting: `` awk '/^ *```/{f=!f;next} !f && !/^ *>/' file | sed 's/`[^`]*`//g' | grep -o -E 'pattern' | wc -l ``.
+   - Count only the prose. Leave out fenced code blocks, inline code, block quotes, quoted material, and text that names a pattern instead of using it (an example in a style note, an error message quoted in a bug report). Where you can run commands, strip them before counting: `` awk '/^ *```/{f=!f;next} !f && !/^ *>/' file | sed -e 's/`[^`]*`//g' -e 's/\[[^]]*: [^]]*\]//g' | grep -o -E 'pattern' | wc -l ``. The second `sed` expression removes your own `[needs confirmation: …]` marks, which would otherwise inflate the count of a word such as "확인" or 「確認」.
    - Write patterns as literal alternatives (`適切な|適宜`, `되어지|보여지`). Character ranges such as `[가-힣]` or `[一-龥]` fail or miscount depending on the locale.
    - A pattern's exceptions are listed with it in the reference file. Hits that fall under an exception do not count. A form the genre or the reader's organization requires (a mandated report format, a commit convention the repository uses) is not a pattern.
    - Fix a pattern that appears more than twice, starting from the cause. In long text, judge by where hits cluster rather than by the total: fix a paragraph or section where they bunch up, and leave a single scattered hit alone unless it hides a layer 1 or 2 defect.
