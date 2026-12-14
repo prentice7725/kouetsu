@@ -26,7 +26,7 @@ Commit messages, PR descriptions, incident postmortems, design docs or RFCs, and
 
 ## Install
 
-kouetsu is a Claude plugin that contains one skill. It works in Claude Code and in the Claude app. It contains only Markdown and JSON, and nothing in it runs code.
+kouetsu is a Claude plugin that contains one skill. It works in Claude Code and in the Claude app, and the same files also install in OpenAI's Codex and ChatGPT, which read the same `SKILL.md` format. It contains only Markdown and JSON, and nothing in it runs code.
 
 ### Claude Code
 
@@ -47,6 +47,27 @@ This means Claude on the web and in the desktop app. Skills are available on the
 
 - Under Customize > Plugins > Add > Add marketplace, enter `https://github.com/prentice7725/kouetsu`. The app follows this repository, so you get updates.
 - Download the repository as a ZIP (Code > Download ZIP on GitHub) and upload it under Customize > Plugins > Add > Upload plugin. The app keeps that copy, so upload a new ZIP after this repository changes.
+
+### Codex
+
+Codex reads this repository's Claude plugin files as they are. Run these two commands in a terminal:
+
+```
+codex plugin marketplace add prentice7725/kouetsu
+codex plugin add kouetsu@prentice7725
+```
+
+To update, run `codex plugin marketplace upgrade prentice7725`, then start a new session. Tested with Codex CLI 0.177: both commands install the plugin, and Codex lists the skill as `kouetsu:kouetsu`. Codex is not Claude, but the skill's steps do not depend on the model. Where the skill says "subagent" for the separate review, Codex uses its own subagents if it has them, and otherwise hands you a reviewer prompt to paste.
+
+### ChatGPT
+
+ChatGPT accepts skills as uploaded ZIP files. Zip the `skills/kouetsu` folder so that the ZIP holds one `kouetsu` folder with `SKILL.md` inside, then upload it from the Skills section of the sidebar (Add or Create > Upload from your computer; OpenAI has renamed this menu before). In Business and Enterprise workspaces, an admin must allow skill uploads.
+
+```
+cd skills && zip -r kouetsu.zip kouetsu
+```
+
+ChatGPT keeps the uploaded copy, so upload a new ZIP after this repository changes. This path follows OpenAI's help articles and has not been tested here. Where ChatGPT cannot run commands, it counts patterns by reading, which is less reliable.
 
 ### Only the skill (Claude Code)
 
@@ -153,7 +174,7 @@ Models miscount when they count by eye. So Claude counts each pattern, bold labe
 
 ## Applying it all the time
 
-The skill loads only when Claude decides the task is writing or reviewing prose. To cover text that appears in every turn, such as Claude Code's work reports, put the core rules where Claude always reads them: `CLAUDE.md` in Claude Code, or a project's instructions in the Claude app.
+The skill loads only when Claude decides the task is writing or reviewing prose. To cover text that appears in every turn, such as Claude Code's work reports, put the core rules where the model always reads them: `CLAUDE.md` in Claude Code, a project's instructions in the Claude app, or `AGENTS.md` in Codex.
 
 ```markdown
 ## Writing

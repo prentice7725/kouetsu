@@ -26,7 +26,7 @@ kouetsu は、他人が読む文章のための Claude プラグインです。�
 
 ## インストール
 
-kouetsu は、スキルを一つ含む Claude プラグインです。Claude Code と Claude アプリで動きます。Markdown と JSON のファイルだけでできていて、コードを実行する部分はありません。
+kouetsu は、スキルを一つ含む Claude プラグインです。Claude Code と Claude アプリで動き、同じ `SKILL.md` 形式を読む OpenAI の Codex と ChatGPT にも同じファイルでインストールできます。Markdown と JSON のファイルだけでできていて、コードを実行する部分はありません。
 
 ### Claude Code
 
@@ -49,6 +49,27 @@ Web とデスクトップアプリの Claude のことです。スキルは Free
 - GitHub の Code > Download ZIP でリポジトリをダウンロードし、Customize > Plugins > Add > Upload plugin からアップロードします。アプリはそのコピーを持つので、リポジトリが更新されたら新しい ZIP をアップロードし直してください。
 
 メニュー名は英語の画面に合わせています。
+
+### Codex
+
+Codex は、このリポジトリの Claude プラグインのファイルをそのまま読みます。ターミナルで次の二つのコマンドを実行します。
+
+```
+codex plugin marketplace add prentice7725/kouetsu
+codex plugin add kouetsu@prentice7725
+```
+
+更新するときは `codex plugin marketplace upgrade prentice7725` を実行し、新しいセッションを始めます。Codex CLI 0.177 で、二つのコマンドでインストールでき、スキルが `kouetsu:kouetsu` として一覧に載ることを確認しました。Codex は Claude ではありませんが、スキルの手順はモデルに依存しません。別レビューでスキルが言うサブエージェントは、Codex にあればそれを使い、なければ貼り付け用のレビュー依頼文を渡します。
+
+### ChatGPT
+
+ChatGPT はスキルを ZIP ファイルのアップロードで受け付けます。ZIP の中が `SKILL.md` を含む `kouetsu` フォルダ一つになるように `skills/kouetsu` フォルダを圧縮し、サイドバーの Skills からアップロードします（Add または Create > Upload from your computer。OpenAI はこのメニュー名を変えたことがあります）。Business と Enterprise のワークスペースでは、管理者がスキルのアップロードを許可している必要があります。
+
+```
+cd skills && zip -r kouetsu.zip kouetsu
+```
+
+ChatGPT はアップロードされたコピーを保管するので、リポジトリが変わったら新しい ZIP をアップロードし直します。この手順は OpenAI のヘルプ記事に沿ったもので、ここでは試していません。ChatGPT がコマンドを実行できない環境では、パターンを目で数えるので正確さが落ちます。
 
 ### スキルだけを使う（Claude Code）
 
@@ -155,7 +176,7 @@ Claude は言い直しと答えを自分の意図と照らし合わせ、食い�
 
 ## 常に適用したい場合
 
-スキルは、Claude が文章を書く・レビューする作業だと判断したときだけ読み込まれます。Claude Code の作業報告のように毎回出る文章にも適用するには、Claude が必ず読む場所に要点を書いておきます。Claude Code では `CLAUDE.md`、Claude アプリではプロジェクトの指示です。
+スキルは、Claude が文章を書く・レビューする作業だと判断したときだけ読み込まれます。Claude Code の作業報告のように毎回出る文章にも適用するには、Claude が必ず読む場所に要点を書いておきます。Claude Code では `CLAUDE.md`、Claude アプリではプロジェクトの指示、Codex では `AGENTS.md` です。
 
 ```markdown
 ## Writing

@@ -26,7 +26,7 @@ kouetsu는 남이 읽을 글을 위한 Claude 플러그인입니다. 이름은 �
 
 ## 설치
 
-kouetsu는 스킬 하나를 담은 Claude 플러그인입니다. Claude Code와 Claude 앱에서 동작합니다. Markdown과 JSON 파일로만 이루어져 있고, 코드를 실행하는 부분은 없습니다.
+kouetsu는 스킬 하나를 담은 Claude 플러그인입니다. Claude Code와 Claude 앱에서 동작하고, 같은 `SKILL.md` 형식을 읽는 OpenAI의 Codex와 ChatGPT에도 같은 파일로 설치할 수 있습니다. Markdown과 JSON 파일로만 이루어져 있고, 코드를 실행하는 부분은 없습니다.
 
 ### Claude Code
 
@@ -49,6 +49,27 @@ Claude Code에서 다음 두 명령을 실행합니다.
 - GitHub에서 Code > Download ZIP으로 저장소를 받아, Customize > Plugins > Add > Upload plugin에서 올립니다. 앱은 그 사본을 보관하므로, 저장소가 바뀌면 새 ZIP을 다시 올려야 합니다.
 
 메뉴 이름은 영어 화면 기준입니다.
+
+### Codex
+
+Codex는 이 저장소의 Claude 플러그인 파일을 그대로 읽습니다. 터미널에서 다음 두 명령을 실행합니다.
+
+```
+codex plugin marketplace add prentice7725/kouetsu
+codex plugin add kouetsu@prentice7725
+```
+
+업데이트하려면 `codex plugin marketplace upgrade prentice7725`를 실행하고 새 세션을 시작합니다. Codex CLI 0.177에서 두 명령으로 설치되고, 스킬이 `kouetsu:kouetsu`로 목록에 오르는 것을 확인했습니다. Codex는 Claude가 아니지만 스킬의 절차는 모델에 기대지 않습니다. 별도 검토에서 스킬이 말하는 서브에이전트는 Codex에 있으면 그것을 쓰고, 없으면 붙여 넣을 검토 프롬프트를 건넵니다.
+
+### ChatGPT
+
+ChatGPT는 스킬을 ZIP 파일로 올려 받습니다. ZIP 안에 `SKILL.md`가 든 `kouetsu` 폴더 하나만 있도록 `skills/kouetsu` 폴더를 압축해, 사이드바의 Skills에서 올립니다(Add 또는 Create > Upload from your computer. OpenAI가 이 메뉴 이름을 바꾼 적이 있습니다). Business와 Enterprise 워크스페이스에서는 관리자가 스킬 업로드를 허용해야 합니다.
+
+```
+cd skills && zip -r kouetsu.zip kouetsu
+```
+
+ChatGPT는 올린 사본을 보관하므로, 저장소가 바뀌면 새 ZIP을 다시 올려야 합니다. 이 방법은 OpenAI 도움말을 따른 것이고 직접 시험하지는 않았습니다. ChatGPT가 명령을 실행할 수 없는 환경에서는 패턴을 눈으로 세므로 정확도가 떨어집니다.
 
 ### 스킬만 쓰기 (Claude Code)
 
@@ -155,7 +176,7 @@ Claude는 다시 적은 요지와 답을 자기가 뜻한 내용과 대조해, �
 
 ## 항상 적용하려면
 
-스킬은 Claude가 글을 쓰거나 검토하는 작업이라고 판단할 때만 불려 옵니다. Claude Code의 작업 보고처럼 매번 나오는 글에도 적용하려면, Claude가 항상 읽는 곳에 핵심 규칙을 적어 둡니다. Claude Code에서는 `CLAUDE.md`, Claude 앱에서는 프로젝트 지침입니다.
+스킬은 Claude가 글을 쓰거나 검토하는 작업이라고 판단할 때만 불려 옵니다. Claude Code의 작업 보고처럼 매번 나오는 글에도 적용하려면, Claude가 항상 읽는 곳에 핵심 규칙을 적어 둡니다. Claude Code에서는 `CLAUDE.md`, Claude 앱에서는 프로젝트 지침, Codex에서는 `AGENTS.md`입니다.
 
 ```markdown
 ## Writing
