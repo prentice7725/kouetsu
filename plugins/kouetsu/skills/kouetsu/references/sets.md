@@ -88,12 +88,12 @@ Do not report deliberate repetition, such as the same command in a README and a 
 - Count `[blindspot]` findings and open `[needs confirmation]` questions separately. An item marked `[needs confirmation]` is compared and not inconsistent.
 - Reading a document is not comparing its items. Report the number of documents read and the number of items compared as separate figures. Name the documents you did not read. For each kind of item, say whether you compared all of it, part of it (which part), or none.
 - After the findings, list in one line each the differences you left untagged as different scope, different document status, or different quantity. The reader can then check those calls, and a near miss between two different quantities stays visible.
-- Each finding names its locations, so the reader can check it directly. The report is a list of findings, not long text: do not show the user an outline first, and do not give the report to a separate reviewer, even though the main workflow (`SKILL.md`, "Writing new text", steps 3 and 7) asks for both on long text.
+- Each finding names its locations, so the reader can check it directly. The report is a list of findings, not long text: do not show the user an outline first, and do not give the report to a separate reviewer, even though the main workflow (the skill's main file, "Writing new text", steps 3 and 7) asks for both on long text.
 
 ## 5. Fix only when asked
 
 - Change the documents that disagree with the authority, not the authority. When the authority is unknown, ask before you change either side. When you cannot ask, change neither side, and report both values and the open authority question.
 - A value that may be a deliberate override is not settled by the authority: a runbook that sets a production value different from the spec's default may be right for production. Ask before you change it. When you cannot ask, leave it, and report both values and the question.
 - Fix one item in every document at once, so the set does not pass through a new inconsistent state.
-- Keep each document's register and voice. Change only the sentences that carry the item. Then rebuild the inventory for the items you changed, and check that every location now agrees. That check replaces the separate reviewer that the main workflow (`SKILL.md`, "Writing new text", step 7) asks for.
+- Keep each document's register and voice. Change only the sentences that carry the item. Then rebuild the inventory for the items you changed, and check that every location now agrees. That check replaces the separate reviewer that the main workflow (the skill's main file, "Writing new text", step 7) asks for.
 - A gap the documents cannot fill stays a gap. Do not invent the missing content. Report it in the hand-off with who can fill it, not as a mark inside a document that people will use as written.
