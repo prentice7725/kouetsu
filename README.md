@@ -87,7 +87,8 @@ kouetsu/
 │           ├── ko.md         # Korean patterns
 │           ├── ja.md         # Japanese patterns
 │           ├── en.md         # English patterns
-│           └── genres.md     # what each genre's reader needs
+│           ├── genres.md     # what each genre's reader needs
+│           └── sets.md       # checking documents against each other
 ├── README.md, README.ko.md, README.ja.md
 └── LICENSE
 ```
@@ -128,6 +129,8 @@ Ask Claude to revise existing text with kouetsu, for example "Revise this report
 
 After revising, Claude lists the numbers, names, links, quotations, negations, and hedges in both versions and checks that each one survived. It also counts whether removing one pattern added another, and it revises in one pass instead of polishing again and again. When it hands the text over, it reports what it restored and which patterns it left in place.
 
+For a document in a shared editor such as Google Docs, Notion, or Confluence, Claude returns its changes as suggestions or comments when the connector allows it, and overwrites the text only when you ask. Reading the document needs that service's connector; kouetsu does not add one.
+
 ### Diagnose
 
 Ask Claude to diagnose text with kouetsu, for example "Diagnose this spec with kouetsu." Claude does not rewrite anything. It numbers the sentences (`[S1]`, `[S2]`, …), tags each problem, reports the problems by layer, and gives the share of defective sentences.
@@ -167,6 +170,16 @@ Claude compares the restatement and answers with what it meant to say, and tags 
 - Where Claude cannot start a subagent, which depends on the environment, it gives you a prompt to paste into a new conversation, and you bring the findings back. A new conversation cannot open the plugin's files, so the prompt contains the rules the reader needs, not file paths.
 
 After the fixes, a new reader who has not seen the earlier version checks the revised text. Each round costs one more pass over the text. Rounds stop when nothing is left that rewriting can fix, or after three, and Claude reports what the last round still found. A gap already marked `[needs confirmation: what]` does not keep the rounds going, because only the person who can answer it can close it. Claude brings those gaps to you without waiting for the rounds to end. If no separate review ran, Claude says so when it hands the text over.
+
+### Checking documents against each other
+
+Ask Claude to check several documents together, for example "Check that the docs in this folder agree, with kouetsu," or name a document and its translations. A document can pass every check on its own and still contradict its neighbor, and the reader then cannot tell which one to follow.
+
+1. Claude asks which document is the authority for which facts, such as the spec for behavior or the original for its translations. Until you answer, it does not choose a side.
+2. It writes down, for each document, the terms, numbers, identifiers, statuses, decisions, owners, and links, each with its location. Commands such as `grep` and `diff` collect the mechanical items.
+3. It compares the documents item by item and reports each disagreement with every location and value: the same thing with different values or names, the same name for different things, a feature deprecated in one document and recommended in another, broken links and anchors, and gaps. For translations it also reads negations and conditions sentence by sentence, because a reversed meaning keeps every number and identifier.
+
+The report says where the documents disagree, not which one is right. If you ask for fixes, Claude changes the documents that disagree with the authority, one item in every document at once.
 
 ### Pattern counts
 

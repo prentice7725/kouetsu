@@ -160,7 +160,7 @@ Text you hand off stays in docs, chat, and repos and becomes source material for
   - numbers, dates, versions, and units
   - names, identifiers, code, file paths, and links
   - quotations
-  - negations (not, 아니다, 않다, ない, ず)
+  - negations (not, 아니다, 않다, 없다, ない, ません, ず)
   - hedges and conditions (may, if, unless, 것으로 보인다, かもしれない, 場合)
 
   An item that disappeared, appeared, or changed is an error unless you changed it on purpose and can say why. Restore it. If you cannot tell whether a change alters the meaning, keep the original wording and report it in the hand-off.
