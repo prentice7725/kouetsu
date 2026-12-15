@@ -7,7 +7,8 @@ This check finds disagreements and gaps between documents. It does not tell you 
 ## 1. Set the scope and the authority
 
 - List the documents with their reader, purpose, and date or version.
-- Ask which document is the authority for each kind of fact: the spec for behavior, the changelog for versions, the original for its translations. This is the owner's policy, so ask; do not decide it. Until you have an answer, or when you cannot ask, report disagreements without choosing a side and mark the open authority question `[needs confirmation]`.
+- For each document, also record its status (approved, draft, proposal, superseded, historical record) and what it applies to (a phase, a release, a platform, an audience). Take both from what the document or the set's index states, and note where it says so. Do not infer them from a file name, a folder, or a date. In most sets no document states a status or a scope, because the set describes one thing at one time: treat those documents as current and as applying to the same thing. When some documents in the set state a status or a scope and another states none, that document is a finding, because its reader cannot tell which of them it belongs with. Tag `[blindspot]`.
+- Find out which document is the authority for each kind of fact: the spec for behavior, the changelog for versions, the original for its translations. When the set states its own policy, in an index, a README, or a line such as "supersedes the prototype spec", use that policy and cite where it says so. Ask the owner only about what the set leaves open. Authority is the owner's policy, so do not decide it. Until you have an answer, or when you cannot ask, report disagreements without choosing a side and mark the open authority question `[needs confirmation]`.
 - Code, configuration, or a command you ran is evidence. When you check a value there, say what you checked and where. A document that agrees with the code is not thereby the authority for other facts.
 
 ## 2. Build an inventory per document
@@ -22,6 +23,15 @@ Do not compare from memory. With more than two or three documents, you will not 
 - people, roles, and owners
 - links and cross-references to other documents and to sections
 
+A number can be compared only with a number that measures the same thing. In each number's entry, also write what the sentence around it states:
+
+- what is measured, and of what: the rally time of a routed unit, not "8%"
+- per what: per person, per campaign, per second, once on entry
+- under which condition: the phase, the configuration, the test setup
+- for a threshold, whether the boundary value is included: "0.85 or above" and "above 0.85" differ at 0.85
+
+Leave a part blank when the document does not state it. Do not fill it in from another document.
+
 For the mechanical items, search with a tool that prints each match with its line number instead of reading, and read the hits in context. The patterns are extended regular expressions:
 
 - identifiers: text in backticks, pattern `` `[^`]+` ``
@@ -33,6 +43,14 @@ For a large set, hand each subagent a few documents and the list above, and have
 ## 3. Compare by item, not by document
 
 Group the inventory entries that refer to the same thing, then check each group.
+
+Before you tag a difference in a group, check that its entries describe the same thing in the same scope.
+
+- **Different scope**: documents that apply to different things (step 1) can state different values without disagreeing, such as the behavior of the current release and the design of the next one, or a prototype and its port. Do not tag the difference.
+- **Different quantity**: two numbers under one label can measure different things, such as a penalty applied once on entry and a penalty per second, an average per person and an average per campaign, or a radius for one unit type and a radius for another. Do not tag the difference. Tag `[inconsistent]` under "same name, different thing" only when the documents use the one label as if it were one value.
+- **Same quantity, different form**: convert before you compare, and show the conversion. A speed 8% higher shortens the time by about 7.4%, so "8% faster" and "8% less time" disagree.
+- **Boundary**: two documents that give the same threshold but differ on whether the boundary value is included disagree at that value. Tag `[inconsistent]`.
+- **Cannot tell**: one entry states a scope, a condition, or a boundary, and the other leaves it blank, so you cannot tell whether the two values are meant to agree. Do not tag `[inconsistent]`. Mark `[needs confirmation]`, and report both values with the question that would settle it. When both entries leave it blank, nothing tells them apart: compare them as the same thing.
 
 - **Same thing, different value**: a timeout of 30 seconds in one document and 60 in another, or a flag spelled two ways. Tag `[inconsistent]` and name every location with its value.
 - **Same thing, different name**: "replica" in the spec, "secondary" in the runbook. The reader cannot tell whether they are the same thing. Tag `[inconsistent]`.
@@ -54,7 +72,8 @@ Do not report deliberate repetition, such as the same command in a README and a 
 
 - Group the report by item, not by document. For each item, give every location with its value, which side the authority supports if you know it, and what is needed to settle it.
 - Put the items that would make a reader act wrongly first: a wrong command, value, or status in a procedure. Naming differences come after.
-- Give the count of inconsistent items over the items compared, and list the documents and kinds of items you did not check. An item is one thing the documents state: a value, a name, a status, or a link. Count `[blindspot]` gaps separately.
+- Give the count of inconsistent items over the items compared, for each kind of item in the inventory list of step 2. An item is one thing the documents state: a value, a name, a status, or a link. Take every count from the written inventory, not from an estimate. Count `[blindspot]` gaps and open `[needs confirmation]` questions separately.
+- Reading a document is not comparing its items. Report the number of documents read and the number of items compared as separate figures. List the documents you did not check, and for each kind of item say whether you compared all of it, part of it (which part), or none.
 - Each finding names its locations, so the reader can check it directly. The report is a list of findings, not long text: write it without an outline, and it does not need the separate reviewer of step 7.
 
 ## 5. Fix only when asked
