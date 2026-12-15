@@ -41,7 +41,7 @@ Group the inventory entries that refer to the same thing, then check each group.
 - **Broken reference**: a link to a file, section, or ID that does not exist, or whose target says something else. Tag `[inconsistent]` and name the link and the target.
 - **Gap**: something one document relies on that the document responsible for it does not cover, such as a runbook step that uses a setting the configuration guide never lists. Tag `[blindspot]` and name both documents.
 
-For translations, compare each pair with the list in "Revising existing text": numbers, names and identifiers, links, negations, and hedges and conditions. A section, step, sentence, or warning that exists in one language and not in another is a gap.
+For translations, compare each pair with the list in "Revising existing text": numbers, names and identifiers, links, negations, and hedges and conditions. A section, step, sentence, or warning that exists in one language and not in another is a gap. A note that only a translation needs, such as "menu names follow the English screen", is a deliberate addition: report it only when the original would need it too.
 
 - Diffing the sorted identifiers and numbers of two files finds value changes mechanically: `` diff <(grep -o -E '`[^`]+`' a.md | sort -u) <(grep -o -E '`[^`]+`' b.md | sort -u) ``. Expect deliberate differences, such as language links and localized examples, and read each one before you report it.
 - The diff cannot see a reversed meaning: a translation that turns "is not retried" into "is retried" keeps every identifier and number. Compare negations, hedges, and conditions section by section, reading each sentence against its original. Counting negation words per section points to where to read: in Korean `않|아니|없|못`, in Japanese `ない|ません|ず`. These words also occur inside other words (「まず」), so a count is a pointer, not a finding.
@@ -55,7 +55,7 @@ Do not report deliberate repetition, such as the same install command in a READM
 - Group the report by item, not by document. For each item, give every location with its value, which side the authority supports if you know it, and what is needed to settle it.
 - Put the items that would make a reader act wrongly first: a wrong command, value, or status in a procedure. Naming differences come after.
 - Give the count of inconsistent items over the items compared, and list the documents and kinds of items you did not check. An item is one thing the documents state: a value, a name, a status, or a link. Count `[blindspot]` gaps separately.
-- Each finding names its locations, so the reader can check it directly. The report does not need the separate reviewer of step 7.
+- Each finding names its locations, so the reader can check it directly. The report is a list of findings, not long text: write it without an outline, and it does not need the separate reviewer of step 7.
 
 ## 5. Fix only when asked
 
