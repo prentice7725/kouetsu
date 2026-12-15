@@ -22,11 +22,11 @@ Do not compare from memory. With more than two or three documents, you will not 
 - people, roles, and owners
 - links and cross-references to other documents and to sections
 
-Where you can run commands, search instead of reading for the mechanical items, and read the hits in context:
+For the mechanical items, search with a tool that prints each match with its line number instead of reading, and read the hits in context. The patterns are extended regular expressions:
 
-- identifiers: `` grep -n -o -E '`[^`]+`' file ``
-- numbers: `grep -n -o -E '[0-9]+([.,][0-9]+)*' file`, then read the unit next to each hit. Japanese text may also use full-width digits, which this pattern misses. Search them as literal alternatives, `０|１|２|３|４|５|６|７|８|９`, because a range such as `[０-９]` can match every line depending on the locale.
-- links: `grep -n -o -E '\]\([^)]+\)' file`. Check that each relative target exists after removing the `#anchor` part, and that each anchor matches a heading in the target: list the headings with `grep -n -E '^#+ ' target`. On GitHub, an anchor is the heading text in lowercase, with spaces turned into hyphens and punctuation removed; Korean and Japanese characters stay as they are (`## 재시도 규칙` → `#재시도-규칙`). Other renderers use other rules, so say which rule you assumed.
+- identifiers: text in backticks, pattern `` `[^`]+` ``
+- numbers: pattern `[0-9]+([.,][0-9]+)*`, then read the unit next to each hit. Japanese text may also use full-width digits, which this pattern misses. Search them as literal alternatives, `０|１|２|３|４|５|６|７|８|９`, because a range such as `[０-９]` can match every line depending on the locale.
+- links: the link targets in parentheses after a closing bracket. Check that each relative target exists after removing the `#anchor` part, and that each anchor matches a heading in the target: list the headings of the target, the lines that start with `#`. On GitHub, an anchor is the heading text in lowercase, with spaces turned into hyphens and punctuation removed; Korean and Japanese characters stay as they are (`## 재시도 규칙` → `#재시도-규칙`). Other renderers use other rules, so say which rule you assumed.
 
 For a large set, hand each subagent a few documents and the list above, and have it return the inventory with locations. A subagent's inventory is a draft: check a sample of its entries against the documents before you compare.
 
@@ -43,8 +43,8 @@ Group the inventory entries that refer to the same thing, then check each group.
 
 For translations, compare each pair with the list in "Revising existing text": numbers, names and identifiers, links, negations, and hedges and conditions. A section, step, sentence, or warning that exists in one language and not in another is a gap. A note that only a translation needs, such as "menu names follow the English screen", is a deliberate addition: report it only when the original would need it too.
 
-- Diffing the sorted identifiers and numbers of two files finds value changes mechanically: `` diff <(grep -o -E '`[^`]+`' a.md | sort -u) <(grep -o -E '`[^`]+`' b.md | sort -u) ``. Expect deliberate differences, such as language links and localized examples, and read each one before you report it.
-- The diff cannot see a reversed meaning: a translation that turns "is not retried" into "is retried" keeps every identifier and number. Compare negations, hedges, and conditions section by section, reading each sentence against its original. Counting negation words per section points to where to read: in Korean `않|아니|없|못`, in Japanese `ない|ません|ず`. These words also occur inside other words (「まず」), so a count is a pointer, not a finding.
+- Comparing the identifiers and numbers of two files as sorted lists without duplicates finds value changes mechanically. Expect deliberate differences, such as language links and localized examples, and read each one before you report it.
+- This comparison cannot see a reversed meaning: a translation that turns "is not retried" into "is retried" keeps every identifier and number. Compare negations, hedges, and conditions section by section, reading each sentence against its original. Counting negation words per section points to where to read: in Korean `않|아니|없|못`, in Japanese `ない|ません|ず`. These words also occur inside other words (「まず」), so a count is a pointer, not a finding.
 - A name translated on purpose, such as a team or product name in its local form, is not an inconsistency when the organization uses that form. When you cannot tell, mark it `[needs confirmation]` and do not count it.
 - A link that sends readers to another language's version when a version in their language exists costs them a switch of language. Report it after the items above, as a question for the owner.
 
