@@ -39,7 +39,7 @@ Claude Code で次の二つのコマンドを実行します。
 
 更新するときは `/plugin marketplace update prentice7725` を実行し、新しいセッションを始めます。
 
-インストールせずにローカルのコピーで試すときは、クローンしたフォルダの親フォルダで `claude --plugin-dir ./kouetsu` を実行します。
+インストールせずにローカルのコピーで試すときは、クローンしたフォルダの親フォルダで `claude --plugin-dir ./kouetsu/plugins/kouetsu` を実行します。
 
 ### Claude アプリ
 
@@ -63,34 +63,40 @@ codex plugin add kouetsu@prentice7725
 
 ### ChatGPT
 
-ChatGPT はスキルを ZIP ファイルのアップロードで受け付けます。ZIP の中が `SKILL.md` を含む `kouetsu` フォルダ一つになるように `skills/kouetsu` フォルダを圧縮し、サイドバーの Skills からアップロードします（Add または Create > Upload from your computer。OpenAI はこのメニュー名を変えたことがあります）。Business と Enterprise のワークスペースでは、管理者がスキルのアップロードを許可している必要があります。
+ChatGPT はスキルを ZIP ファイルのアップロードで受け付けます。ZIP の中が `SKILL.md` を含む `kouetsu` フォルダ一つになるように `plugins/kouetsu/skills/kouetsu` フォルダを圧縮し、サイドバーの Skills からアップロードします（Add または Create > Upload from your computer。OpenAI はこのメニュー名を変えたことがあります）。Business と Enterprise のワークスペースでは、管理者がスキルのアップロードを許可している必要があります。
 
 ```
-cd skills && zip -r kouetsu.zip kouetsu
+cd plugins/kouetsu/skills && zip -r kouetsu.zip kouetsu
 ```
 
 ChatGPT はアップロードされたコピーを保管するので、リポジトリが変わったら新しい ZIP をアップロードし直します。この手順は OpenAI のヘルプ記事に沿ったもので、ここでは試していません。ChatGPT がコマンドを実行できない環境では、パターンを目で数えるので正確さが落ちます。
 
 ### スキルだけを使う（Claude Code）
 
-Claude Code でプラグインの仕組みを使わずにスキルだけを使うときは、`skills/kouetsu` フォルダを `~/.claude/skills/kouetsu` にコピーします。更新するときは、もう一度コピーします。
+Claude Code でプラグインの仕組みを使わずにスキルだけを使うときは、`plugins/kouetsu/skills/kouetsu` フォルダを `~/.claude/skills/kouetsu` にコピーします。更新するときは、もう一度コピーします。
 
 ### ファイル
 
 ```
 kouetsu/
 ├── .claude-plugin/
-│   ├── plugin.json           # プラグインの情報
-│   └── marketplace.json      # /plugin marketplace add がプラグインを見つけるためのもの
-├── skills/
-│   └── kouetsu/
-│       ├── SKILL.md          # 三つの層と作業手順
-│       └── references/
-│           ├── ko.md         # 韓国語のパターン
-│           ├── ja.md         # 日本語のパターン
-│           ├── en.md         # 英語のパターン
-│           ├── genres.md     # ジャンル別チェックリスト
-│           └── sets.md       # 文書セットの相互チェック
+│   └── marketplace.json          # /plugin marketplace add がプラグインを見つけるためのもの
+├── plugins/
+│   └── kouetsu/                  # プラグインとしてインストールされるものすべて
+│       ├── .claude-plugin/
+│       │   ├── plugin.json       # プラグインの情報
+│       │   └── icon.png
+│       ├── skills/
+│       │   └── kouetsu/
+│       │       ├── SKILL.md      # 三つの層と作業手順
+│       │       └── references/
+│       │           ├── ko.md     # 韓国語のパターン
+│       │           ├── ja.md     # 日本語のパターン
+│       │           ├── en.md     # 英語のパターン
+│       │           ├── genres.md # ジャンル別チェックリスト
+│       │           └── sets.md   # 文書セットの相互チェック
+│       ├── README.md             # インストール手順を含まない短いプラグイン紹介
+│       └── LICENSE
 ├── README.md, README.ko.md, README.ja.md
 └── LICENSE
 ```
@@ -220,3 +226,4 @@ MIT。[LICENSE](LICENSE) を参照してください。
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 兆候は問題を指し示すだけで、問題そのものではないという見方
 - [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) (Anthropic): 文脈を持たない読み手で文書を試す方法
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/)、[asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (Dustin Yuchen Teng): 読み手が聞き返せない文章のためのルール
+- ジャンル別チェックリスト：[How to Write a Git Commit Message](https://cbea.ms/git-commit/)（Chris Beams）、[Conventional Commits 1.0.0](https://www.conventionalcommits.org/)、[Writing good CL descriptions](https://google.github.io/eng-practices/review/developer/cl-descriptions.html)（Google Engineering Practices）、[Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/)（Google SRE 本 15 章）、[Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/)（Malte Ubl）

@@ -39,7 +39,7 @@ Claude Code에서 다음 두 명령을 실행합니다.
 
 업데이트하려면 `/plugin marketplace update prentice7725`를 실행하고 새 세션을 시작합니다.
 
-설치하지 않고 로컬 사본으로 시험하려면, 클론한 폴더의 상위 폴더에서 `claude --plugin-dir ./kouetsu`를 실행합니다.
+설치하지 않고 로컬 사본으로 시험하려면, 클론한 폴더의 상위 폴더에서 `claude --plugin-dir ./kouetsu/plugins/kouetsu`를 실행합니다.
 
 ### Claude 앱
 
@@ -63,34 +63,40 @@ codex plugin add kouetsu@prentice7725
 
 ### ChatGPT
 
-ChatGPT는 스킬을 ZIP 파일로 올려 받습니다. ZIP 안에 `SKILL.md`가 든 `kouetsu` 폴더 하나만 있도록 `skills/kouetsu` 폴더를 압축해, 사이드바의 Skills에서 올립니다(Add 또는 Create > Upload from your computer. OpenAI가 이 메뉴 이름을 바꾼 적이 있습니다). Business와 Enterprise 워크스페이스에서는 관리자가 스킬 업로드를 허용해야 합니다.
+ChatGPT는 스킬을 ZIP 파일로 올려 받습니다. ZIP 안에 `SKILL.md`가 든 `kouetsu` 폴더 하나만 있도록 `plugins/kouetsu/skills/kouetsu` 폴더를 압축해, 사이드바의 Skills에서 올립니다(Add 또는 Create > Upload from your computer. OpenAI가 이 메뉴 이름을 바꾼 적이 있습니다). Business와 Enterprise 워크스페이스에서는 관리자가 스킬 업로드를 허용해야 합니다.
 
 ```
-cd skills && zip -r kouetsu.zip kouetsu
+cd plugins/kouetsu/skills && zip -r kouetsu.zip kouetsu
 ```
 
 ChatGPT는 올린 사본을 보관하므로, 저장소가 바뀌면 새 ZIP을 다시 올려야 합니다. 이 방법은 OpenAI 도움말을 따른 것이고 직접 시험하지는 않았습니다. ChatGPT가 명령을 실행할 수 없는 환경에서는 패턴을 눈으로 세므로 정확도가 떨어집니다.
 
 ### 스킬만 쓰기 (Claude Code)
 
-Claude Code에서 플러그인 없이 스킬만 쓰려면 `skills/kouetsu` 폴더를 `~/.claude/skills/kouetsu`에 복사합니다. 업데이트하려면 다시 복사합니다.
+Claude Code에서 플러그인 없이 스킬만 쓰려면 `plugins/kouetsu/skills/kouetsu` 폴더를 `~/.claude/skills/kouetsu`에 복사합니다. 업데이트하려면 다시 복사합니다.
 
 ### 파일
 
 ```
 kouetsu/
 ├── .claude-plugin/
-│   ├── plugin.json           # 플러그인 정보
-│   └── marketplace.json      # /plugin marketplace add가 플러그인을 찾게 한다
-├── skills/
-│   └── kouetsu/
-│       ├── SKILL.md          # 세 층과 작업 순서
-│       └── references/
-│           ├── ko.md         # 한국어 패턴
-│           ├── ja.md         # 일본어 패턴
-│           ├── en.md         # 영어 패턴
-│           ├── genres.md     # 장르별 점검표
-│           └── sets.md       # 문서 묶음 교차 검수
+│   └── marketplace.json          # /plugin marketplace add가 플러그인을 찾게 한다
+├── plugins/
+│   └── kouetsu/                  # 플러그인으로 설치되는 것 전부
+│       ├── .claude-plugin/
+│       │   ├── plugin.json       # 플러그인 정보
+│       │   └── icon.png
+│       ├── skills/
+│       │   └── kouetsu/
+│       │       ├── SKILL.md      # 세 층과 작업 순서
+│       │       └── references/
+│       │           ├── ko.md     # 한국어 패턴
+│       │           ├── ja.md     # 일본어 패턴
+│       │           ├── en.md     # 영어 패턴
+│       │           ├── genres.md # 장르별 점검표
+│       │           └── sets.md   # 문서 묶음 교차 검수
+│       ├── README.md             # 설치 절차 없는 짧은 플러그인 소개
+│       └── LICENSE
 ├── README.md, README.ko.md, README.ja.md
 └── LICENSE
 ```
@@ -220,3 +226,4 @@ MIT. [LICENSE](LICENSE)를 보세요.
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 징후는 문제를 가리킬 뿐 문제 자체가 아니라는 관점
 - [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) (Anthropic): 맥락 없는 독자로 문서를 시험하는 방법
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/), [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (Dustin Yuchen Teng): 독자가 되물을 수 없는 글을 위한 규칙
+- 장르별 점검표: [How to Write a Git Commit Message](https://cbea.ms/git-commit/) (Chris Beams), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/), [Writing good CL descriptions](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) (Google Engineering Practices), [Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) (Google SRE 책 15장), [Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/) (Malte Ubl)
