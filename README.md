@@ -122,7 +122,7 @@ Before writing, Claude answers five questions from the material you gave it: who
 
 | | Long text | Short text |
 |---|---|---|
-| Size | Five or more paragraphs, lists, or tables (code blocks do not count), or two or more section headings below the title | Anything smaller |
+| Size | Five or more paragraphs, lists, or tables (code blocks do not count; a long list counts once per ten items), or two or more section headings below the title | Anything smaller |
 | Usually | Design docs, specs, proposals, articles | Messages, emails, commits, short answers, summaries |
 | Gaps that depend on you | Claude asks you before drafting, one or two questions at a time | Claude writes without asking and marks each gap as `[needs confirmation: what]`, written in the language of the text, with who can answer and what stays blocked |
 | Outline | Shown to you before the draft | None |
@@ -130,7 +130,7 @@ Before writing, Claude answers five questions from the material you gave it: who
 
 Claude counts the blocks instead of going by genre, so a four-paragraph report is short and a six-paragraph commit message is long. Procedures and instructions that someone carries out without asking, such as runbooks and tool descriptions, get the separate review at any length, because a misread there causes a wrong action. When you revise someone else's long text, the revision gets one review round.
 
-If you cannot answer questions, say so: Claude then writes long text the way it writes short text, marks each gap, and says in the hand-off that it did not ask. You can also override the size: tell Claude to treat a text as short, to skip the questions or the separate review, or to run the review on a short text.
+If you cannot answer questions, or the author who knows the facts is away, say so: Claude then writes long text the way it writes short text, marks each gap, and says in the hand-off that it did not ask. You can also override the size: tell Claude to treat a text as short, to skip the questions or the separate review, or to run the review on a short text.
 
 ### Revise
 
