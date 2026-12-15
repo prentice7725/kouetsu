@@ -25,7 +25,7 @@ Do not compare from memory. With more than two or three documents, you will not 
 Where you can run commands, search instead of reading for the mechanical items, and read the hits in context:
 
 - identifiers: `` grep -n -o -E '`[^`]+`' file ``
-- numbers: `grep -n -o -E '[0-9]+([.,][0-9]+)*' file`, then read the unit next to each hit. Japanese text may also use full-width digits (０１２…), which this pattern misses.
+- numbers: `grep -n -o -E '[0-9]+([.,][0-9]+)*' file`, then read the unit next to each hit. Japanese text may also use full-width digits, which this pattern misses. Search them as literal alternatives, `０|１|２|３|４|５|６|７|８|９`, because a range such as `[０-９]` can match every line depending on the locale.
 - links: `grep -n -o -E '\]\([^)]+\)' file`. Check that each relative target exists after removing the `#anchor` part, and that each anchor matches a heading in the target: list the headings with `grep -n -E '^#+ ' target`. On GitHub, an anchor is the heading text in lowercase, with spaces turned into hyphens and punctuation removed; Korean and Japanese characters stay as they are (`## 재시도 규칙` → `#재시도-규칙`). Other renderers use other rules, so say which rule you assumed.
 
 For a large set, hand each subagent a few documents and the list above, and have it return the inventory with locations. A subagent's inventory is a draft: check a sample of its entries against the documents before you compare.
@@ -60,5 +60,7 @@ Do not report deliberate repetition, such as the same install command in a READM
 ## 5. Fix only when asked
 
 - Change the documents that disagree with the authority, not the authority. When the authority is unknown, ask before you change either side.
+- A value that may be a deliberate override is not settled by the authority: a runbook that sets a production value different from the spec's default may be right for production. Ask before you change it. When you cannot ask, leave it, and report both values and the question.
 - Fix one item in every document at once, so the set does not pass through a new inconsistent state.
-- Keep each document's register and voice. Change only the sentences that carry the item. Then rebuild the inventory for the items you changed, and check that every location now agrees.
+- Keep each document's register and voice. Change only the sentences that carry the item. Then rebuild the inventory for the items you changed, and check that every location now agrees. That check replaces the separate reviewer of step 7.
+- A gap the documents cannot fill stays a gap. Do not invent the missing content. Report it in the hand-off with who can fill it, not as a mark inside a document that people will use as written.
