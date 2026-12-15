@@ -39,7 +39,7 @@ Run these two commands in Claude Code:
 
 To update, run `/plugin marketplace update prentice7725`, then start a new session.
 
-To try a local copy without installing it, run `claude --plugin-dir ./kouetsu` from the folder that contains your clone.
+To try a local copy without installing it, run `claude --plugin-dir ./kouetsu/plugins/kouetsu` from the folder that contains your clone.
 
 ### Claude app
 
@@ -61,34 +61,40 @@ To update, run `codex plugin marketplace upgrade prentice7725`, then start a new
 
 ### ChatGPT
 
-ChatGPT accepts skills as uploaded ZIP files. Zip the `skills/kouetsu` folder so that the ZIP holds one `kouetsu` folder with `SKILL.md` inside, then upload it from the Skills section of the sidebar (Add or Create > Upload from your computer; OpenAI has renamed this menu before). In Business and Enterprise workspaces, an admin must allow skill uploads.
+ChatGPT accepts skills as uploaded ZIP files. Zip the `plugins/kouetsu/skills/kouetsu` folder so that the ZIP holds one `kouetsu` folder with `SKILL.md` inside, then upload it from the Skills section of the sidebar (Add or Create > Upload from your computer; OpenAI has renamed this menu before). In Business and Enterprise workspaces, an admin must allow skill uploads.
 
 ```
-cd skills && zip -r kouetsu.zip kouetsu
+cd plugins/kouetsu/skills && zip -r kouetsu.zip kouetsu
 ```
 
 ChatGPT keeps the uploaded copy, so upload a new ZIP after this repository changes. This path follows OpenAI's help articles and has not been tested here. Where ChatGPT cannot run commands, it counts patterns by reading, which is less reliable.
 
 ### Only the skill (Claude Code)
 
-To use the skill in Claude Code without the plugin system, copy the `skills/kouetsu` folder into `~/.claude/skills/kouetsu`. To update, copy it again.
+To use the skill in Claude Code without the plugin system, copy the `plugins/kouetsu/skills/kouetsu` folder into `~/.claude/skills/kouetsu`. To update, copy it again.
 
 ### Files
 
 ```
 kouetsu/
 ├── .claude-plugin/
-│   ├── plugin.json           # plugin manifest
-│   └── marketplace.json      # lets /plugin marketplace add find the plugin
-├── skills/
-│   └── kouetsu/
-│       ├── SKILL.md          # the three layers and the workflow
-│       └── references/
-│           ├── ko.md         # Korean patterns
-│           ├── ja.md         # Japanese patterns
-│           ├── en.md         # English patterns
-│           ├── genres.md     # what each genre's reader needs
-│           └── sets.md       # checking documents against each other
+│   └── marketplace.json          # lets /plugin marketplace add find the plugin
+├── plugins/
+│   └── kouetsu/                  # everything the plugin installs
+│       ├── .claude-plugin/
+│       │   ├── plugin.json       # plugin manifest
+│       │   └── icon.png
+│       ├── skills/
+│       │   └── kouetsu/
+│       │       ├── SKILL.md      # the three layers and the workflow
+│       │       └── references/
+│       │           ├── ko.md     # Korean patterns
+│       │           ├── ja.md     # Japanese patterns
+│       │           ├── en.md     # English patterns
+│       │           ├── genres.md # what each genre's reader needs
+│       │           └── sets.md   # checking documents against each other
+│       ├── README.md             # short plugin description without setup steps
+│       └── LICENSE
 ├── README.md, README.ko.md, README.ja.md
 └── LICENSE
 ```
@@ -218,3 +224,6 @@ MIT. See [LICENSE](LICENSE).
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): signs point to a problem and are not the problem
 - [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) (Anthropic): testing a document with a reader who has no context
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) and [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (Dustin Yuchen Teng): rules for text the reader cannot ask about
+- Genre checklists: [How to Write a Git Commit Message](https://cbea.ms/git-commit/) (Chris Beams), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/), [Writing good CL descriptions](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) (Google Engineering Practices), [Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) (Google SRE book, chapter 15), [Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/) (Malte Ubl)
+- Korean patterns: 국립국어원 「쉬운 공공언어 쓰기 길잡이」 (2014) and 「한눈에 알아보는 공공언어 바로 쓰기」 (2022), [「영한 번역에 나타난 번역투 문장」](https://www.korean.go.kr/nkview/nklife/2012_1/22_0105.pdf) (김순영, 《새국어생활》 2012), [Korean Localization Style Guide](https://download.microsoft.com/download/5/b/6/5b62389f-4e3b-4c77-bc18-94efba2fa7bb/kor-kor-StyleGuide.pdf) (Microsoft), [내용 작성 가이드](https://developers.kakao.com/docs/latest/ko/documentation-guideline/document-content-open) (Kakao Developers), [기술 문서 작성 원칙](https://tech.kakaoenterprise.com/110) (카카오엔터프라이즈), [im-not-ai](https://github.com/epoko77-ai/im-not-ai) (epoko77-ai), and books by 이수열, 이오덕, and 김정선 (through summaries)
+- Japanese patterns: [「公用文作成の考え方」](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93650001_02.pdf) (文化審議会, 2022), [「敬語の指針」](https://www.bunka.go.jp/seisaku/bunkashingikai/sokai/sokai_6/pdf/keigo_tousin.pdf) (文化審議会, 2007), [textlint-ja](https://github.com/textlint-ja) rules such as [ja-no-redundant-expression](https://github.com/textlint-ja/textlint-rule-ja-no-redundant-expression) and [ja-no-weak-phrase](https://github.com/textlint-ja/textlint-rule-ja-no-weak-phrase), [textlint-rule-preset-ai-writing](https://github.com/textlint-ja/textlint-rule-preset-ai-writing), and 本多勝一『日本語の作文技術』 (through summaries)

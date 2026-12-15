@@ -81,12 +81,12 @@ Covers runbooks, setup and migration steps, error messages, tool and function de
 
 ## Sources
 
-The items above paraphrase these guides; none is quoted. The procedures section adapts only the rules of ASD-STE100 that fit this skill, and none of its approved dictionary, which ASD does not allow others to republish.
+The items above paraphrase these guides; none is quoted. The procedures section adapts only the rules of ASD-STE100 that fit this skill, and none of its approved dictionary, which ASD does not allow others to republish. The repository README lists where to find each one.
 
-- Chris Beams, "How to Write a Git Commit Message": https://cbea.ms/git-commit/
-- Conventional Commits 1.0.0: https://www.conventionalcommits.org/
-- Google Engineering Practices, "Writing good CL descriptions": https://google.github.io/eng-practices/review/developer/cl-descriptions.html
-- Google SRE book, chapter 15, "Postmortem Culture: Learning from Failure": https://sre.google/sre-book/postmortem-culture/
-- Malte Ubl, "Design Docs at Google": https://www.industrialempathy.com/posts/design-docs-at-google/
-- ASD-STE100 Simplified Technical English: https://www.asd-ste100.org/
-- Dustin Yuchen Teng, asd-ste100-skill (MIT): https://github.com/danyuchn/asd-ste100-skill
+- Chris Beams, "How to Write a Git Commit Message"
+- Conventional Commits 1.0.0
+- Google Engineering Practices, "Writing good CL descriptions"
+- Google SRE book, chapter 15, "Postmortem Culture: Learning from Failure"
+- Malte Ubl, "Design Docs at Google"
+- ASD-STE100 Simplified Technical English
+- Dustin Yuchen Teng, asd-ste100-skill (MIT License)

@@ -48,7 +48,7 @@ For translations, compare each pair with the list in "Revising existing text": n
 - A name translated on purpose, such as a team or product name in its local form, is not an inconsistency when the organization uses that form. When you cannot tell, mark it `[needs confirmation]` and do not count it.
 - A link that sends readers to another language's version when a version in their language exists costs them a switch of language. Report it after the items above, as a question for the owner.
 
-Do not report deliberate repetition, such as the same install command in a README and a guide, unless the copies differ. When copies already differ, say that keeping the content in one place and linking to it would prevent the next drift, but leave that choice to the owner.
+Do not report deliberate repetition, such as the same command in a README and a guide, unless the copies differ. When copies already differ, say that keeping the content in one place and linking to it would prevent the next drift, but leave that choice to the owner.
 
 ## 4. Report
 

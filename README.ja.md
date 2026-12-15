@@ -39,7 +39,7 @@ Claude Code で次の二つのコマンドを実行します。
 
 更新するときは `/plugin marketplace update prentice7725` を実行し、新しいセッションを始めます。
 
-インストールせずにローカルのコピーで試すときは、クローンしたフォルダの親フォルダで `claude --plugin-dir ./kouetsu` を実行します。
+インストールせずにローカルのコピーで試すときは、クローンしたフォルダの親フォルダで `claude --plugin-dir ./kouetsu/plugins/kouetsu` を実行します。
 
 ### Claude アプリ
 
@@ -63,34 +63,40 @@ codex plugin add kouetsu@prentice7725
 
 ### ChatGPT
 
-ChatGPT はスキルを ZIP ファイルのアップロードで受け付けます。ZIP の中が `SKILL.md` を含む `kouetsu` フォルダ一つになるように `skills/kouetsu` フォルダを圧縮し、サイドバーの Skills からアップロードします（Add または Create > Upload from your computer。OpenAI はこのメニュー名を変えたことがあります）。Business と Enterprise のワークスペースでは、管理者がスキルのアップロードを許可している必要があります。
+ChatGPT はスキルを ZIP ファイルのアップロードで受け付けます。ZIP の中が `SKILL.md` を含む `kouetsu` フォルダ一つになるように `plugins/kouetsu/skills/kouetsu` フォルダを圧縮し、サイドバーの Skills からアップロードします（Add または Create > Upload from your computer。OpenAI はこのメニュー名を変えたことがあります）。Business と Enterprise のワークスペースでは、管理者がスキルのアップロードを許可している必要があります。
 
 ```
-cd skills && zip -r kouetsu.zip kouetsu
+cd plugins/kouetsu/skills && zip -r kouetsu.zip kouetsu
 ```
 
 ChatGPT はアップロードされたコピーを保管するので、リポジトリが変わったら新しい ZIP をアップロードし直します。この手順は OpenAI のヘルプ記事に沿ったもので、ここでは試していません。ChatGPT がコマンドを実行できない環境では、パターンを目で数えるので正確さが落ちます。
 
 ### スキルだけを使う（Claude Code）
 
-Claude Code でプラグインの仕組みを使わずにスキルだけを使うときは、`skills/kouetsu` フォルダを `~/.claude/skills/kouetsu` にコピーします。更新するときは、もう一度コピーします。
+Claude Code でプラグインの仕組みを使わずにスキルだけを使うときは、`plugins/kouetsu/skills/kouetsu` フォルダを `~/.claude/skills/kouetsu` にコピーします。更新するときは、もう一度コピーします。
 
 ### ファイル
 
 ```
 kouetsu/
 ├── .claude-plugin/
-│   ├── plugin.json           # プラグインの情報
-│   └── marketplace.json      # /plugin marketplace add がプラグインを見つけるためのもの
-├── skills/
-│   └── kouetsu/
-│       ├── SKILL.md          # 三つの層と作業手順
-│       └── references/
-│           ├── ko.md         # 韓国語のパターン
-│           ├── ja.md         # 日本語のパターン
-│           ├── en.md         # 英語のパターン
-│           ├── genres.md     # ジャンル別チェックリスト
-│           └── sets.md       # 文書セットの相互チェック
+│   └── marketplace.json          # /plugin marketplace add がプラグインを見つけるためのもの
+├── plugins/
+│   └── kouetsu/                  # プラグインとしてインストールされるものすべて
+│       ├── .claude-plugin/
+│       │   ├── plugin.json       # プラグインの情報
+│       │   └── icon.png
+│       ├── skills/
+│       │   └── kouetsu/
+│       │       ├── SKILL.md      # 三つの層と作業手順
+│       │       └── references/
+│       │           ├── ko.md     # 韓国語のパターン
+│       │           ├── ja.md     # 日本語のパターン
+│       │           ├── en.md     # 英語のパターン
+│       │           ├── genres.md # ジャンル別チェックリスト
+│       │           └── sets.md   # 文書セットの相互チェック
+│       ├── README.md             # インストール手順を含まない短いプラグイン紹介
+│       └── LICENSE
 ├── README.md, README.ko.md, README.ja.md
 └── LICENSE
 ```
@@ -220,3 +226,6 @@ MIT。[LICENSE](LICENSE) を参照してください。
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 兆候は問題を指し示すだけで、問題そのものではないという見方
 - [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) (Anthropic): 文脈を持たない読み手で文書を試す方法
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/)、[asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (Dustin Yuchen Teng): 読み手が聞き返せない文章のためのルール
+- ジャンル別チェックリスト：[How to Write a Git Commit Message](https://cbea.ms/git-commit/)（Chris Beams）、[Conventional Commits 1.0.0](https://www.conventionalcommits.org/)、[Writing good CL descriptions](https://google.github.io/eng-practices/review/developer/cl-descriptions.html)（Google Engineering Practices）、[Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/)（Google SRE 本 15 章）、[Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/)（Malte Ubl）
+- 韓国語のパターン：国立国語院「쉬운 공공언어 쓰기 길잡이」（2014）と「한눈에 알아보는 공공언어 바로 쓰기」（2022）、[「영한 번역에 나타난 번역투 문장」](https://www.korean.go.kr/nkview/nklife/2012_1/22_0105.pdf) (김순영, 《새국어생활》 2012), [Korean Localization Style Guide](https://download.microsoft.com/download/5/b/6/5b62389f-4e3b-4c77-bc18-94efba2fa7bb/kor-kor-StyleGuide.pdf) (Microsoft), [내용 작성 가이드](https://developers.kakao.com/docs/latest/ko/documentation-guideline/document-content-open) (Kakao Developers), [기술 문서 작성 원칙](https://tech.kakaoenterprise.com/110) (카카오엔터프라이즈), [im-not-ai](https://github.com/epoko77-ai/im-not-ai) (epoko77-ai)、イ・スヨル、イ・オドク、キム・ジョンソンの本（要約を通して）
+- 日本語のパターン：[「公用文作成の考え方」](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93650001_02.pdf) (文化審議会, 2022), [「敬語の指針」](https://www.bunka.go.jp/seisaku/bunkashingikai/sokai/sokai_6/pdf/keigo_tousin.pdf) (文化審議会, 2007), [textlint-ja](https://github.com/textlint-ja) のルール（[ja-no-redundant-expression](https://github.com/textlint-ja/textlint-rule-ja-no-redundant-expression)、[ja-no-weak-phrase](https://github.com/textlint-ja/textlint-rule-ja-no-weak-phrase)）、[textlint-rule-preset-ai-writing](https://github.com/textlint-ja/textlint-rule-preset-ai-writing)、本多勝一『日本語の作文技術』（要約を通して）
