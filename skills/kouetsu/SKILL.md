@@ -1,6 +1,6 @@
 ---
 name: kouetsu
-description: Use this skill whenever you draft, rewrite, or review prose that other people will read, even if the user does not name it - PR descriptions, commit messages, READMEs, design docs, specs, RFCs, incident postmortems, runbooks, error messages, tool descriptions, reports, proposals, emails, team updates, and articles. Not for code, fiction, or one-line answers. Checks content ownership, sentence clarity, and skip-triggering stock patterns, in that order, so the reader does not pay for effort the writer saved. Includes Korean, Japanese, and English patterns.
+description: Use this skill whenever you draft, rewrite, or review prose that other people will read, even if the user does not name it - PR descriptions, commit messages, READMEs, design docs, specs, RFCs, incident postmortems, runbooks, error messages, tool descriptions, reports, proposals, emails, team updates, and articles. Also checks a set of documents against each other, such as a docs folder or a document and its translations. Not for code, fiction, or one-line answers. Checks content ownership, sentence clarity, and skip-triggering stock patterns, in that order, so the reader does not pay for effort the writer saved. Includes Korean, Japanese, and English patterns.
 ---
 
 # kouetsu
@@ -20,6 +20,7 @@ So check three layers in order. Fixing a lower layer is pointless while the one 
 ## Scope
 
 - Applies to text people read: docs, reports, messages, email, articles, summaries, answers, and text around code such as commit messages, PR descriptions, and READMEs. Also applies to text a person or a model acts on without being able to ask: runbooks, error messages, tool descriptions, and instructions for agents.
+- Also applies to a set of documents checked against each other: a docs folder, a spec with its README and runbook, or a document and its translations. Read `references/sets.md`.
 - Does not review code itself (structure, quality, commented-out code).
 - Does not apply to fiction or poetry.
 - Apply in the language of the text. For layer 3, read the reference file for that language.
@@ -159,12 +160,17 @@ Text you hand off stays in docs, chat, and repos and becomes source material for
   - numbers, dates, versions, and units
   - names, identifiers, code, file paths, and links
   - quotations
-  - negations (not, 아니다, 않다, ない, ず)
+  - negations (not, 아니다, 않다, 없다, ない, ません, ず)
   - hedges and conditions (may, if, unless, 것으로 보인다, かもしれない, 場合)
 
   An item that disappeared, appeared, or changed is an error unless you changed it on purpose and can say why. Restore it. If you cannot tell whether a change alters the meaning, keep the original wording and report it in the hand-off.
 - Also count the step-6 patterns in both versions. A pattern that grew is one you introduced while removing another: removing dashes tends to add participle clauses, removing triplets tends to add pairs. Fix only the sentences you made worse.
+- When the document lives in a shared editor (Google Docs, Notion, Confluence) and the tool can add suggestions or comments, return changes that way instead of overwriting the text, unless the user asks you to overwrite it. Other people may be editing the same document, and the author keeps the decision.
 - Revise in one pass. After the comparison, fix only what it found. Do not run another rewriting pass over the whole text to remove leftover patterns: a second pass trades one pattern for another and drifts from the original's meaning. Report leftover patterns instead.
+
+**Checking a set of documents**
+
+- Follow `references/sets.md`. It builds an inventory of each document and compares the documents item by item, so the result says where they disagree, not which one is right.
 
 **Diagnosis only**
 

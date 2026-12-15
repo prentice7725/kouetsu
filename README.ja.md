@@ -26,7 +26,7 @@ kouetsu は、他人が読む文章のための Claude プラグインです。�
 
 ## インストール
 
-kouetsu は、スキルを一つ含む Claude プラグインです。Claude Code と Claude アプリで動きます。Markdown と JSON のファイルだけでできていて、コードを実行する部分はありません。
+kouetsu は、スキルを一つ含む Claude プラグインです。Claude Code と Claude アプリで動き、同じ `SKILL.md` 形式を読む OpenAI の Codex と ChatGPT にも同じファイルでインストールできます。Markdown と JSON のファイルとアイコン画像だけでできていて、コードを実行する部分はありません。
 
 ### Claude Code
 
@@ -50,6 +50,27 @@ Web とデスクトップアプリの Claude のことです。スキルは Free
 
 メニュー名は英語の画面に合わせています。
 
+### Codex
+
+Codex は、このリポジトリの Claude プラグインのファイルをそのまま読みます。ターミナルで次の二つのコマンドを実行します。
+
+```
+codex plugin marketplace add prentice7725/kouetsu
+codex plugin add kouetsu@prentice7725
+```
+
+更新するときは `codex plugin marketplace upgrade prentice7725` を実行し、新しいセッションを始めます。Codex CLI 0.177 で、二つのコマンドでインストールでき、スキルが `kouetsu:kouetsu` として一覧に載ることを確認しました。Codex は Claude ではありませんが、スキルの手順はモデルに依存しません。別レビューでスキルが言うサブエージェントは、Codex にあればそれを使い、なければ貼り付け用のレビュー依頼文を渡します。
+
+### ChatGPT
+
+ChatGPT はスキルを ZIP ファイルのアップロードで受け付けます。ZIP の中が `SKILL.md` を含む `kouetsu` フォルダ一つになるように `skills/kouetsu` フォルダを圧縮し、サイドバーの Skills からアップロードします（Add または Create > Upload from your computer。OpenAI はこのメニュー名を変えたことがあります）。Business と Enterprise のワークスペースでは、管理者がスキルのアップロードを許可している必要があります。
+
+```
+cd skills && zip -r kouetsu.zip kouetsu
+```
+
+ChatGPT はアップロードされたコピーを保管するので、リポジトリが変わったら新しい ZIP をアップロードし直します。この手順は OpenAI のヘルプ記事に沿ったもので、ここでは試していません。ChatGPT がコマンドを実行できない環境では、パターンを目で数えるので正確さが落ちます。
+
 ### スキルだけを使う（Claude Code）
 
 Claude Code でプラグインの仕組みを使わずにスキルだけを使うときは、`skills/kouetsu` フォルダを `~/.claude/skills/kouetsu` にコピーします。更新するときは、もう一度コピーします。
@@ -68,7 +89,8 @@ kouetsu/
 │           ├── ko.md         # 韓国語のパターン
 │           ├── ja.md         # 日本語のパターン
 │           ├── en.md         # 英語のパターン
-│           └── genres.md     # ジャンル別チェックリスト
+│           ├── genres.md     # ジャンル別チェックリスト
+│           └── sets.md       # 文書セットの相互チェック
 ├── README.md, README.ko.md, README.ja.md
 └── LICENSE
 ```
@@ -108,6 +130,8 @@ kouetsu はコネクタを追加せず、ネットワークへの通信もしま
 既存の文章を kouetsu で直すよう頼んでください。例：「この報告書を kouetsu で直して」。Claude は事実関係、確信度、敬体・常体と書き手の文体を保ち、点検に引っかかった文だけを直します。原文にない行為者・数値・出典は補いません。長い文章ならユーザーに質問し、短い文章なら `[要確認: 何を]` で示します。
 
 直した後は、原文と直した文章から数値、名前、リンク、引用、否定、留保の表現を抜き出し、一つずつ残っているかを照合します。あるパターンを消して別のパターンが増えていないかも数え、何度も直し直さずに一回で終えます。渡すときには、元に戻した項目とそのまま残したパターンを伝えます。
+
+Google ドキュメント、Notion、Confluence のように複数人で編集する文書では、コネクタが許す場合は提案やコメントとして直した内容を返し、ユーザーが望むときだけ本文を上書きします。文書を読むにはそのサービスのコネクタが必要で、kouetsu がコネクタを追加することはありません。
 
 ### 診断する
 
@@ -149,13 +173,23 @@ Claude は言い直しと答えを自分の意図と照らし合わせ、食い�
 
 直した後は、以前の版を見ていない新しい読み手が、直した文章をもう一度点検します。一回ごとに、文章をもう一度読んで報告を書く分のコストがかかります。書き直しで直せるものが残らないか、三回回したら止め、最後の回で残ったものを伝えます。すでに `[要確認: 何を]` で示した空白は答えられる人にしか埋められないので、そのために回を重ねることはしません。こうした空白は、回が終わるのを待たずにユーザーに持っていきます。別レビューができなかったときは、Claude が文章を渡すときにそう明記します。
 
+### 文書セットの相互チェック
+
+複数の文書をまとめて点検するよう頼んでください。例：「このフォルダの文書が互いに合っているか kouetsu でチェックして」。原文と翻訳を指定してもかまいません。文書は一つずつならすべての点検を通っても、隣の文書と食い違うことがあります。そうなると読み手は、どちらに従えばよいか分かりません。
+
+1. Claude は、どの文書がどの事実の基準かを尋ねます。たとえば動作は仕様書、翻訳は原文が基準です。答えをもらうまでは、どちらの側にも立ちません。
+2. 文書ごとに、用語、数値、識別子、状態、決定、担当者、リンクを位置とともに書き出します。機械的に拾える項目は `grep` や `diff` などのコマンドで集めます。
+3. 項目ごとに文書を突き合わせ、食い違いごとにすべての位置と値を挙げて報告します。同じものなのに値や名前が違う、同じ名前が別のものを指す、ある文書ではサポート終了なのに別の文書では使うよう書いてある、リンクやアンカーが切れている、内容が抜けている、といったものです。翻訳では否定と条件も文ごとに読みます。意味が逆になっても、数値と識別子はそのまま残るからです。
+
+報告は文書どうしがどこで食い違うかを示すだけで、どちらが正しいかは判定しません。直すよう頼まれたら、基準と食い違う文書を直し、一つの項目をすべての文書で一度に直します。
+
 ### パターンを数える
 
 モデルは目で数えるとよく間違えます。そのため Claude は、パターン、太字、見出しを検索ツールで一つずつ数えます。Claude Code では Grep、Claude アプリではコード実行環境の `grep` などです。コード、引用、パターンを例として挙げただけの部分は数えず、ジャンルが求める形式のようにパターンごとに書かれた例外も除きます。長い文章では、全体の数よりもどこに集中しているかを見ます。多く出たことは見直す理由であって、判定ではありません。
 
 ## 常に適用したい場合
 
-スキルは、Claude が文章を書く・レビューする作業だと判断したときだけ読み込まれます。Claude Code の作業報告のように毎回出る文章にも適用するには、Claude が必ず読む場所に要点を書いておきます。Claude Code では `CLAUDE.md`、Claude アプリではプロジェクトの指示です。
+スキルは、Claude が文章を書く・レビューする作業だと判断したときだけ読み込まれます。Claude Code の作業報告のように毎回出る文章にも適用するには、モデルが必ず読む場所に要点を書いておきます。Claude Code では `CLAUDE.md`、Claude アプリではプロジェクトの指示、Codex では `AGENTS.md` です。
 
 ```markdown
 ## Writing
@@ -165,7 +199,7 @@ Claude は言い直しと答えを自分の意図と照らし合わせ、食い�
 - Delete sentences that carry no information.
 ```
 
-ルールが英語でも、どの言語の出力にも効きます。書き換えてもかまいません。
+ルールが英語でも、どの言語の出力にも効きます。翻訳してもかまいません。
 
 ## 限界
 
@@ -183,6 +217,6 @@ MIT。[LICENSE](LICENSE) を参照してください。
 - [No AI Slop: A Manifesto](https://www.slopmanifesto.com/) (AIE Code Summit 2026): 責任とレビューコスト
 - [How we use AI without making AI slop](https://ahrefs.com/blog/how-we-use-ai-without-making-ai-slop/) (Ahrefs): 下書きの前に決める五つのこと
 - [I'm becoming AI blind](https://cymerys.com/w/im-becoming-ai-blind) (cymerys): 読み手が読み飛ばすようになる過程
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 兆候は問題そのものではないという見方
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 兆候は問題を指し示すだけで、問題そのものではないという見方
 - [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) (Anthropic): 文脈を持たない読み手で文書を試す方法
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/)、[asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (Dustin Yuchen Teng): 読み手が聞き返せない文章のためのルール

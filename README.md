@@ -26,7 +26,7 @@ Commit messages, PR descriptions, incident postmortems, design docs or RFCs, and
 
 ## Install
 
-kouetsu is a Claude plugin that contains one skill. It works in Claude Code and in the Claude app. It contains only Markdown and JSON, and nothing in it runs code.
+kouetsu is a Claude plugin that contains one skill. It works in Claude Code and in the Claude app, and the same files also install in OpenAI's Codex and ChatGPT, which read the same `SKILL.md` format. It contains only Markdown and JSON files and an icon image, and nothing in it runs code.
 
 ### Claude Code
 
@@ -48,6 +48,27 @@ This means Claude on the web and in the desktop app. Skills are available on the
 - Under Customize > Plugins > Add > Add marketplace, enter `https://github.com/prentice7725/kouetsu`. The app follows this repository, so you get updates.
 - Download the repository as a ZIP (Code > Download ZIP on GitHub) and upload it under Customize > Plugins > Add > Upload plugin. The app keeps that copy, so upload a new ZIP after this repository changes.
 
+### Codex
+
+Codex reads this repository's Claude plugin files as they are. Run these two commands in a terminal:
+
+```
+codex plugin marketplace add prentice7725/kouetsu
+codex plugin add kouetsu@prentice7725
+```
+
+To update, run `codex plugin marketplace upgrade prentice7725`, then start a new session. Tested with Codex CLI 0.177: both commands install the plugin, and Codex lists the skill as `kouetsu:kouetsu`. Codex is not Claude, but the skill's steps do not depend on the model. Where the skill says "subagent" for the separate review, Codex uses its own subagents if it has them, and otherwise hands you a reviewer prompt to paste.
+
+### ChatGPT
+
+ChatGPT accepts skills as uploaded ZIP files. Zip the `skills/kouetsu` folder so that the ZIP holds one `kouetsu` folder with `SKILL.md` inside, then upload it from the Skills section of the sidebar (Add or Create > Upload from your computer; OpenAI has renamed this menu before). In Business and Enterprise workspaces, an admin must allow skill uploads.
+
+```
+cd skills && zip -r kouetsu.zip kouetsu
+```
+
+ChatGPT keeps the uploaded copy, so upload a new ZIP after this repository changes. This path follows OpenAI's help articles and has not been tested here. Where ChatGPT cannot run commands, it counts patterns by reading, which is less reliable.
+
 ### Only the skill (Claude Code)
 
 To use the skill in Claude Code without the plugin system, copy the `skills/kouetsu` folder into `~/.claude/skills/kouetsu`. To update, copy it again.
@@ -66,7 +87,8 @@ kouetsu/
 │           ├── ko.md         # Korean patterns
 │           ├── ja.md         # Japanese patterns
 │           ├── en.md         # English patterns
-│           └── genres.md     # what each genre's reader needs
+│           ├── genres.md     # what each genre's reader needs
+│           └── sets.md       # checking documents against each other
 ├── README.md, README.ko.md, README.ja.md
 └── LICENSE
 ```
@@ -107,6 +129,8 @@ Ask Claude to revise existing text with kouetsu, for example "Revise this report
 
 After revising, Claude lists the numbers, names, links, quotations, negations, and hedges in both versions and checks that each one survived. It also counts whether removing one pattern added another, and it revises in one pass instead of polishing again and again. When it hands the text over, it reports what it restored and which patterns it left in place.
 
+For a document in a shared editor such as Google Docs, Notion, or Confluence, Claude returns its changes as suggestions or comments when the connector allows it, and overwrites the text only when you ask. Reading the document needs that service's connector; kouetsu does not add one.
+
 ### Diagnose
 
 Ask Claude to diagnose text with kouetsu, for example "Diagnose this spec with kouetsu." Claude does not rewrite anything. It numbers the sentences (`[S1]`, `[S2]`, …), tags each problem, reports the problems by layer, and gives the share of defective sentences.
@@ -145,7 +169,17 @@ Claude compares the restatement and answers with what it meant to say, and tags 
 - In Claude Code, Claude runs the second reader as a subagent.
 - Where Claude cannot start a subagent, which depends on the environment, it gives you a prompt to paste into a new conversation, and you bring the findings back. A new conversation cannot open the plugin's files, so the prompt contains the rules the reader needs, not file paths.
 
-After the fixes, a new reader who has not seen the earlier version checks the revised text. Each round costs one more pass over the text. Rounds stop when nothing is left that rewriting can fix, or after three, and Claude reports what the last round still found. A gap already marked `[needs confirmation: what]` does not keep the rounds going, because only the person who can answer it can close it. Claude brings those gaps to you without waiting for the rounds to end. If no separate review ran, Claude says so when it hands the text over.
+After the fixes, a new reader who has not seen the earlier version checks the revised text. Each round costs one more reading of the text and one more report. Rounds stop when nothing is left that rewriting can fix, or after three, and Claude reports what the last round still found. A gap already marked `[needs confirmation: what]` does not keep the rounds going, because only the person who can answer it can close it. Claude brings those gaps to you without waiting for the rounds to end. If no separate review ran, Claude says so when it hands the text over.
+
+### Checking documents against each other
+
+Ask Claude to check several documents together, for example "Check that the docs in this folder agree, with kouetsu," or name a document and its translations. A document can pass every check on its own and still contradict its neighbor, and the reader then cannot tell which one to follow.
+
+1. Claude asks which document is the authority for which facts, such as the spec for behavior or the original for its translations. Until you answer, it does not choose a side.
+2. It writes down, for each document, the terms, numbers, identifiers, statuses, decisions, owners, and links, each with its location. Commands such as `grep` and `diff` collect the mechanical items.
+3. It compares the documents item by item and reports each disagreement with every location and value: the same thing with different values or names, the same name for different things, a feature deprecated in one document and recommended in another, broken links and anchors, and gaps. For translations it also reads negations and conditions sentence by sentence, because a reversed meaning keeps every number and identifier.
+
+The report says where the documents disagree, not which one is right. If you ask for fixes, Claude changes the documents that disagree with the authority, one item in every document at once.
 
 ### Pattern counts
 
@@ -153,7 +187,7 @@ Models miscount when they count by eye. So Claude counts each pattern, bold labe
 
 ## Applying it all the time
 
-The skill loads only when Claude decides the task is writing or reviewing prose. To cover text that appears in every turn, such as Claude Code's work reports, put the core rules where Claude always reads them: `CLAUDE.md` in Claude Code, or a project's instructions in the Claude app.
+The skill loads only when Claude decides the task is writing or reviewing prose. To cover text that appears in every turn, such as Claude Code's work reports, put the core rules where the model always reads them: `CLAUDE.md` in Claude Code, a project's instructions in the Claude app, or `AGENTS.md` in Codex.
 
 ```markdown
 ## Writing

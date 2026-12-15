@@ -26,7 +26,7 @@ kouetsu는 남이 읽을 글을 위한 Claude 플러그인입니다. 이름은 �
 
 ## 설치
 
-kouetsu는 스킬 하나를 담은 Claude 플러그인입니다. Claude Code와 Claude 앱에서 동작합니다. Markdown과 JSON 파일로만 이루어져 있고, 코드를 실행하는 부분은 없습니다.
+kouetsu는 스킬 하나를 담은 Claude 플러그인입니다. Claude Code와 Claude 앱에서 동작하고, 같은 `SKILL.md` 형식을 읽는 OpenAI의 Codex와 ChatGPT에도 같은 파일로 설치할 수 있습니다. Markdown과 JSON 파일, 아이콘 이미지로만 이루어져 있고, 코드를 실행하는 부분은 없습니다.
 
 ### Claude Code
 
@@ -50,6 +50,27 @@ Claude Code에서 다음 두 명령을 실행합니다.
 
 메뉴 이름은 영어 화면 기준입니다.
 
+### Codex
+
+Codex는 이 저장소의 Claude 플러그인 파일을 그대로 읽습니다. 터미널에서 다음 두 명령을 실행합니다.
+
+```
+codex plugin marketplace add prentice7725/kouetsu
+codex plugin add kouetsu@prentice7725
+```
+
+업데이트하려면 `codex plugin marketplace upgrade prentice7725`를 실행하고 새 세션을 시작합니다. Codex CLI 0.177에서 두 명령으로 설치되고, 스킬이 `kouetsu:kouetsu`로 목록에 오르는 것을 확인했습니다. Codex는 Claude가 아니지만 스킬의 절차는 모델에 기대지 않습니다. 별도 검토에서 스킬이 말하는 서브에이전트는 Codex에 있으면 그것을 쓰고, 없으면 붙여 넣을 검토 프롬프트를 건넵니다.
+
+### ChatGPT
+
+ChatGPT는 스킬을 ZIP 파일로 올려 받습니다. ZIP 안에 `SKILL.md`가 든 `kouetsu` 폴더 하나만 있도록 `skills/kouetsu` 폴더를 압축해, 사이드바의 Skills에서 올립니다(Add 또는 Create > Upload from your computer. OpenAI가 이 메뉴 이름을 바꾼 적이 있습니다). Business와 Enterprise 워크스페이스에서는 관리자가 스킬 업로드를 허용해야 합니다.
+
+```
+cd skills && zip -r kouetsu.zip kouetsu
+```
+
+ChatGPT는 올린 사본을 보관하므로, 저장소가 바뀌면 새 ZIP을 다시 올려야 합니다. 이 방법은 OpenAI 도움말을 따른 것이고 직접 시험하지는 않았습니다. ChatGPT가 명령을 실행할 수 없는 환경에서는 패턴을 눈으로 세므로 정확도가 떨어집니다.
+
 ### 스킬만 쓰기 (Claude Code)
 
 Claude Code에서 플러그인 없이 스킬만 쓰려면 `skills/kouetsu` 폴더를 `~/.claude/skills/kouetsu`에 복사합니다. 업데이트하려면 다시 복사합니다.
@@ -68,7 +89,8 @@ kouetsu/
 │           ├── ko.md         # 한국어 패턴
 │           ├── ja.md         # 일본어 패턴
 │           ├── en.md         # 영어 패턴
-│           └── genres.md     # 장르별 점검표
+│           ├── genres.md     # 장르별 점검표
+│           └── sets.md       # 문서 묶음 교차 검수
 ├── README.md, README.ko.md, README.ja.md
 └── LICENSE
 ```
@@ -109,6 +131,8 @@ kouetsu는 커넥터를 추가하지 않고, 네트워크 요청을 하지 않�
 
 고친 뒤에는 원문과 고친 글에서 수치, 이름, 링크, 인용, 부정, 단서 표현을 뽑아 하나씩 남았는지 대조합니다. 패턴 하나를 지우다가 다른 패턴이 늘지 않았는지도 세고, 여러 번 다시 다듬지 않고 한 번에 끝냅니다. 넘겨줄 때는 되살린 항목과 그대로 둔 패턴을 알려 줍니다.
 
+Google Docs, Notion, Confluence처럼 여럿이 함께 편집하는 문서는 커넥터가 허용하면 제안이나 댓글로 고친 내용을 돌려주고, 사용자가 원할 때만 본문을 덮어씁니다. 문서를 읽으려면 그 서비스의 커넥터가 있어야 하고, kouetsu가 커넥터를 추가하지는 않습니다.
+
 ### 진단
 
 글을 kouetsu로 진단해 달라고 하면 됩니다. 예: "이 사양서 kouetsu로 진단해줘." Claude는 아무것도 고쳐 쓰지 않습니다. 문장에 번호(`[S1]`, `[S2]`, …)를 붙이고, 문제마다 태그를 달고, 층별로 보고하고, 결함 문장의 비율을 알려 줍니다.
@@ -128,7 +152,7 @@ kouetsu는 커넥터를 추가하지 않고, 네트워크 요청을 하지 않�
 
 줄인 예입니다. 입력:
 
-> 로그인 흐름에 대한 개선 작업이 진행되었습니다. 이는 단순한 버그 수정이 아니라 패러다임의 전환입니다. 일부 테스트에서 이슈가 있었으나 전반적으로 양호합니다.
+> 로그인 흐름에 대한 개선 작업이 진행되었습니다. 이는 단순한 버그 수정이 아니라 패러다임의 전환입니다. 일부 테스트에서 이슈가 있었으나 전반적으로 양호해 보입니다.
 
 진단:
 
@@ -149,13 +173,23 @@ Claude는 다시 적은 요지와 답을 자기가 뜻한 내용과 대조해, �
 
 고친 뒤에는 이전 판을 보지 않은 새 독자가 고친 글을 다시 점검합니다. 한 회차마다 글을 한 번 더 읽고 보고서를 쓰는 만큼의 비용이 듭니다. 고쳐 쓰기로 고칠 것이 남지 않거나 세 회차를 돌면 멈추고, 마지막 회차에서 남은 것을 알려 드립니다. 이미 `[확인 필요: 무엇]`으로 표시한 빈칸은 답할 수 있는 사람만 채울 수 있으므로, 이것 때문에 회차를 더 돌리지 않습니다. 이런 빈칸은 회차가 끝나기를 기다리지 않고 사용자에게 가져옵니다. 별도 검토를 하지 못했으면 Claude가 글을 넘길 때 그렇게 밝힙니다.
 
+### 문서 묶음 교차 검수
+
+여러 문서를 함께 점검해 달라고 하면 됩니다. 예: "이 폴더 문서들이 서로 맞는지 kouetsu로 교차 검수해줘." 원문과 번역본을 지정해도 됩니다. 문서 하나하나는 모든 점검을 통과해도 옆 문서와 다른 말을 할 수 있고, 그러면 독자는 어느 쪽을 따라야 할지 모릅니다.
+
+1. Claude는 어느 문서가 어떤 사실의 기준인지 묻습니다. 예를 들어 동작은 사양서, 번역은 원문이 기준입니다. 답을 받기 전에는 어느 쪽 편도 들지 않습니다.
+2. 문서마다 용어, 수치, 식별자, 상태, 결정, 담당자, 링크를 위치와 함께 적어 둡니다. 기계적으로 뽑을 수 있는 항목은 `grep`, `diff` 같은 명령으로 모읍니다.
+3. 항목별로 문서를 대조해, 어긋난 곳마다 모든 위치와 값을 적어 보고합니다. 같은 것인데 값이나 이름이 다른 경우, 같은 이름이 다른 것을 가리키는 경우, 한 문서는 지원 중단이라는데 다른 문서는 쓰라고 하는 경우, 깨진 링크와 앵커, 빠진 내용이 대상입니다. 번역본은 부정과 조건을 문장 단위로도 읽습니다. 뜻이 뒤집혀도 수치와 식별자는 그대로 남기 때문입니다.
+
+보고서는 문서들이 어디서 어긋나는지를 말할 뿐, 어느 쪽이 맞는지는 판정하지 않습니다. 고쳐 달라고 하면 기준과 다른 문서를 고치고, 한 항목을 모든 문서에서 한 번에 고칩니다.
+
 ### 패턴 세기
 
 모델은 눈으로 세면 자주 틀립니다. 그래서 Claude는 패턴, 굵은 글씨, 제목을 검색 도구로 하나씩 셉니다. Claude Code에서는 Grep, Claude 앱에서는 코드 실행 환경의 `grep` 같은 도구입니다. 코드, 인용, 패턴을 예로 든 부분은 세지 않고, 장르가 요구하는 형식처럼 패턴마다 적힌 예외도 뺍니다. 긴 글은 전체 개수보다 어디에 몰려 있는지를 봅니다. 많이 나왔다는 것은 살펴볼 이유이지 판정이 아닙니다.
 
 ## 항상 적용하려면
 
-스킬은 Claude가 글을 쓰거나 검토하는 작업이라고 판단할 때만 불려 옵니다. Claude Code의 작업 보고처럼 매번 나오는 글에도 적용하려면, Claude가 항상 읽는 곳에 핵심 규칙을 적어 둡니다. Claude Code에서는 `CLAUDE.md`, Claude 앱에서는 프로젝트 지침입니다.
+스킬은 Claude가 글을 쓰거나 검토하는 작업이라고 판단할 때만 불려 옵니다. Claude Code의 작업 보고처럼 매번 나오는 글에도 적용하려면, 모델이 항상 읽는 곳에 핵심 규칙을 적어 둡니다. Claude Code에서는 `CLAUDE.md`, Claude 앱에서는 프로젝트 지침, Codex에서는 `AGENTS.md`입니다.
 
 ```markdown
 ## Writing
@@ -165,7 +199,7 @@ Claude는 다시 적은 요지와 답을 자기가 뜻한 내용과 대조해, �
 - Delete sentences that carry no information.
 ```
 
-규칙이 영어여도 어느 언어의 출력에든 적용됩니다. 옮겨 적어도 됩니다.
+규칙이 영어여도 어느 언어의 출력에든 적용됩니다. 번역해서 적어도 됩니다.
 
 ## 한계
 
@@ -183,6 +217,6 @@ MIT. [LICENSE](LICENSE)를 보세요.
 - [No AI Slop: A Manifesto](https://www.slopmanifesto.com/) (AIE Code Summit 2026): 책임과 검토 비용
 - [How we use AI without making AI slop](https://ahrefs.com/blog/how-we-use-ai-without-making-ai-slop/) (Ahrefs): 쓰기 전에 정할 다섯 가지
 - [I'm becoming AI blind](https://cymerys.com/w/im-becoming-ai-blind) (cymerys): 독자가 글을 건너뛰게 되는 과정
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 징후는 문제 자체가 아니라는 관점
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 징후는 문제를 가리킬 뿐 문제 자체가 아니라는 관점
 - [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) (Anthropic): 맥락 없는 독자로 문서를 시험하는 방법
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/), [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (Dustin Yuchen Teng): 독자가 되물을 수 없는 글을 위한 규칙
