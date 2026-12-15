@@ -37,8 +37,9 @@ Leave a part blank when the document does not state it. Do not fill it in from a
 For the mechanical items, search with a tool that prints each match with its line number instead of reading, and read the hits in context. The patterns are extended regular expressions:
 
 - identifiers: text in backticks, pattern `` `[^`]+` ``
-- numbers: pattern `[0-9]+([.,][0-9]+)*`, then read the unit next to each hit. Japanese text may also use full-width digits, which this pattern misses. Search them as literal alternatives, `０|１|２|３|４|５|６|７|８|９`, because a range such as `[０-９]` can match every line depending on the locale.
+- numbers: pattern `[0-9]+([.,][0-9]+)*`, then read around each hit: the sign before it ("+1"), the unit after it, and a "per" word, which can come before the number (Korean "초당 4"). The pattern misses numbers written as words ("three retries", "중대 하나", "병사 한 명", 「二回」). Search the common forms as literal alternatives, and read each document for the rest: in English `two|three|four|five|six|seven|eight|nine|ten`, in Korean `하나|(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열) (명|개|번|가지|곳|차례|대|줄)`, in Japanese `(一|二|三|四|五|六|七|八|九|十)(つ|回|件|個|人|度|台|本)`. Japanese text may also use full-width digits, which this pattern misses. Search them as literal alternatives, `０|１|２|３|４|５|６|７|８|９`, because a range such as `[０-９]` can match every line depending on the locale.
 - links: the link targets in parentheses after a closing bracket. Check that each relative target exists after removing the `#anchor` part, and that each anchor matches a heading in the target: list the headings of the target, the lines that start with `#`. On GitHub, an anchor is the heading text in lowercase, with spaces turned into hyphens and punctuation removed; Korean and Japanese characters stay as they are (`## 재시도 규칙` → `#재시도-규칙`). Other renderers use other rules, so say which rule you assumed.
+- references written as plain text: a file name or a document title in a sentence or a table cell, with no link. The link pattern does not find these. Search each file name and title of the set as a literal string, and check that the target exists. For Markdown files, pattern `[A-Za-z0-9_.-]+\.md` finds the file names.
 
 For a large set, hand each subagent a few documents and the list above, and have it return the inventory with locations. A subagent's inventory is a draft: check a sample of its entries against the documents before you compare.
 
@@ -58,11 +59,19 @@ Before you tag a difference in a group, check that its entries describe the same
 - **Same thing, different name**: "replica" in the spec, "secondary" in the runbook. The reader cannot tell whether they are the same thing. Tag `[inconsistent]`.
 - **Same name, different thing**: "user" meaning an account in one document and a person in another. Tag `[inconsistent]`.
 - **Status drift**: one document marks a feature deprecated while another tells the reader to use it. Tag `[inconsistent]`.
-- **Broken reference**: a link to a file, section, or ID that does not exist, or whose target says something else. Tag `[inconsistent]` and name the link and the target.
-- **Gap**: something one document relies on that the document responsible for it does not cover, such as a runbook step that uses a setting the configuration guide never lists. Tag `[blindspot]` and name both documents.
+- **Broken reference**: a link or a plain-text reference to a file, section, or ID that does not exist, or whose target is about a different thing from what the reference says. Tag `[inconsistent]` and name the reference and the target.
+- **Gap**: something one document relies on that the document responsible for it does not cover, such as a runbook step that uses a setting the configuration guide never lists. Tag `[blindspot]` and name both documents. A reference whose target exists and is the right place, but lacks what the referring document relies on, is a gap, not a broken reference.
 - **Inside one document**: when building the inventory shows that a document disagrees with itself, report it the same way, with both locations.
 
-For translations, compare each pair with the list in "Revising existing text": numbers, names and identifiers, links, negations, and hedges and conditions. A section, step, sentence, or warning that exists in one language and not in another is a gap. A note that only a translation needs, such as "menu names follow the English screen", is a deliberate addition: report it only when the original would need it too.
+For translations, compare each translation with its original, item by item:
+
+- numbers, dates, versions, and units
+- names, identifiers, code, file paths, and links
+- quotations
+- negations
+- hedges and conditions
+
+A section, step, sentence, or warning that exists in one language and not in another is a gap: tag `[blindspot]`. A note that only a translation needs, such as "menu names follow the English screen", is a deliberate addition: report it only when the original would need it too.
 
 - Comparing the identifiers and numbers of two files as sorted lists without duplicates finds value changes mechanically. Expect deliberate differences, such as language links and localized examples, and read each one before you report it.
 - This comparison cannot see a reversed meaning: a translation that turns "is not retried" into "is retried" keeps every identifier and number. Compare negations, hedges, and conditions section by section, reading each sentence against its original. Counting negation words per section points to where to read: in Korean `않|아니|아닙|아닌|아닐|없|못`, in Japanese `ない|ません|ず`. These words also occur inside other words (「まず」), so a count is a pointer, not a finding.
@@ -79,12 +88,12 @@ Do not report deliberate repetition, such as the same command in a README and a 
 - Count `[blindspot]` findings and open `[needs confirmation]` questions separately. An item marked `[needs confirmation]` is compared and not inconsistent.
 - Reading a document is not comparing its items. Report the number of documents read and the number of items compared as separate figures. Name the documents you did not read. For each kind of item, say whether you compared all of it, part of it (which part), or none.
 - After the findings, list in one line each the differences you left untagged as different scope, different document status, or different quantity. The reader can then check those calls, and a near miss between two different quantities stays visible.
-- Each finding names its locations, so the reader can check it directly. The report is a list of findings, not long text: write it without an outline, and it does not need the separate reviewer of step 7.
+- Each finding names its locations, so the reader can check it directly. The report is a list of findings, not long text: do not show the user an outline first, and do not give the report to a separate reviewer, even though the main workflow (`SKILL.md`, "Writing new text", steps 3 and 7) asks for both on long text.
 
 ## 5. Fix only when asked
 
-- Change the documents that disagree with the authority, not the authority. When the authority is unknown, ask before you change either side.
+- Change the documents that disagree with the authority, not the authority. When the authority is unknown, ask before you change either side. When you cannot ask, change neither side, and report both values and the open authority question.
 - A value that may be a deliberate override is not settled by the authority: a runbook that sets a production value different from the spec's default may be right for production. Ask before you change it. When you cannot ask, leave it, and report both values and the question.
 - Fix one item in every document at once, so the set does not pass through a new inconsistent state.
-- Keep each document's register and voice. Change only the sentences that carry the item. Then rebuild the inventory for the items you changed, and check that every location now agrees. That check replaces the separate reviewer of step 7.
+- Keep each document's register and voice. Change only the sentences that carry the item. Then rebuild the inventory for the items you changed, and check that every location now agrees. That check replaces the separate reviewer that the main workflow (`SKILL.md`, "Writing new text", step 7) asks for.
 - A gap the documents cannot fill stays a gap. Do not invent the missing content. Report it in the hand-off with who can fill it, not as a mark inside a document that people will use as written.
