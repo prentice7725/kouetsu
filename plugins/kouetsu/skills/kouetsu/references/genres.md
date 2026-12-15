@@ -77,7 +77,7 @@ Covers runbooks, setup and migration steps, error messages, tool and function de
 - Keep hedges that describe real uncertainty. An error message that says "may have failed" because the system does not know must not become "failed".
 - An error message says what happened, the cause if it is known, and what the reader can do next.
 - A tool description or an instruction for an agent says what the tool or task does, what it needs, what it returns, and what it does not do. The reader has no context beyond the text.
-- Several actions in one step. Search the numbered steps only, one hit per step: `` grep -E '^ *[0-9]+\.' file | grep -c -E ', then | and then |after that|고,? |며,? | 뒤 | 뒤에 | 후 |하고 나서|그다음|し、|い、|たら|てから|た後|その後' ``. Korean and Japanese chain actions with a connective ending ("접속하고", "점검하며") or a verb's continuative form and a comma (「実行し、」「行い、」), which a word list cannot catch, so the pattern is broad and a hit is a reason to read the step, not a finding. A condition followed by one action ("완료되면 X를 실행합니다", 「完了したら X を実行します」) is one step.
+- Several actions in one step. Search the numbered steps only, the lines that match `^ *[0-9]+\.`, and count a step once however many hits it holds. Pattern: `, then | and then |after that|고,? |며,? | 뒤 | 뒤에 | 후 |하고 나서|그다음|し、|い、|たら|てから|た後|その後`. Korean and Japanese chain actions with a connective ending ("접속하고", "점검하며") or a verb's continuative form and a comma (「実行し、」「行い、」), which a word list cannot catch, so the pattern is broad and a hit is a reason to read the step, not a finding. A condition followed by one action ("완료되면 X를 실행합니다", 「完了したら X を実行します」) is one step.
 
 ## Sources
 
