@@ -26,7 +26,7 @@ Commit messages, PR descriptions, incident postmortems, design docs or RFCs, and
 
 ## Install
 
-kouetsu is a Claude plugin that contains one skill. It works in Claude Code and in the Claude app, and the same files also install in OpenAI's Codex and ChatGPT, which read the same `SKILL.md` format. It contains only Markdown and JSON, and nothing in it runs code.
+kouetsu is a Claude plugin that contains one skill. It works in Claude Code and in the Claude app, and the same files also install in OpenAI's Codex and ChatGPT, which read the same `SKILL.md` format. It contains only Markdown and JSON files and an icon image, and nothing in it runs code.
 
 ### Claude Code
 
@@ -169,7 +169,7 @@ Claude compares the restatement and answers with what it meant to say, and tags 
 - In Claude Code, Claude runs the second reader as a subagent.
 - Where Claude cannot start a subagent, which depends on the environment, it gives you a prompt to paste into a new conversation, and you bring the findings back. A new conversation cannot open the plugin's files, so the prompt contains the rules the reader needs, not file paths.
 
-After the fixes, a new reader who has not seen the earlier version checks the revised text. Each round costs one more pass over the text. Rounds stop when nothing is left that rewriting can fix, or after three, and Claude reports what the last round still found. A gap already marked `[needs confirmation: what]` does not keep the rounds going, because only the person who can answer it can close it. Claude brings those gaps to you without waiting for the rounds to end. If no separate review ran, Claude says so when it hands the text over.
+After the fixes, a new reader who has not seen the earlier version checks the revised text. Each round costs one more reading of the text and one more report. Rounds stop when nothing is left that rewriting can fix, or after three, and Claude reports what the last round still found. A gap already marked `[needs confirmation: what]` does not keep the rounds going, because only the person who can answer it can close it. Claude brings those gaps to you without waiting for the rounds to end. If no separate review ran, Claude says so when it hands the text over.
 
 ### Checking documents against each other
 

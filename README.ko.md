@@ -26,7 +26,7 @@ kouetsu는 남이 읽을 글을 위한 Claude 플러그인입니다. 이름은 �
 
 ## 설치
 
-kouetsu는 스킬 하나를 담은 Claude 플러그인입니다. Claude Code와 Claude 앱에서 동작하고, 같은 `SKILL.md` 형식을 읽는 OpenAI의 Codex와 ChatGPT에도 같은 파일로 설치할 수 있습니다. Markdown과 JSON 파일로만 이루어져 있고, 코드를 실행하는 부분은 없습니다.
+kouetsu는 스킬 하나를 담은 Claude 플러그인입니다. Claude Code와 Claude 앱에서 동작하고, 같은 `SKILL.md` 형식을 읽는 OpenAI의 Codex와 ChatGPT에도 같은 파일로 설치할 수 있습니다. Markdown과 JSON 파일, 아이콘 이미지로만 이루어져 있고, 코드를 실행하는 부분은 없습니다.
 
 ### Claude Code
 
@@ -152,7 +152,7 @@ Google Docs, Notion, Confluence처럼 여럿이 함께 편집하는 문서는 �
 
 줄인 예입니다. 입력:
 
-> 로그인 흐름에 대한 개선 작업이 진행되었습니다. 이는 단순한 버그 수정이 아니라 패러다임의 전환입니다. 일부 테스트에서 이슈가 있었으나 전반적으로 양호합니다.
+> 로그인 흐름에 대한 개선 작업이 진행되었습니다. 이는 단순한 버그 수정이 아니라 패러다임의 전환입니다. 일부 테스트에서 이슈가 있었으나 전반적으로 양호해 보입니다.
 
 진단:
 
@@ -189,7 +189,7 @@ Claude는 다시 적은 요지와 답을 자기가 뜻한 내용과 대조해, �
 
 ## 항상 적용하려면
 
-스킬은 Claude가 글을 쓰거나 검토하는 작업이라고 판단할 때만 불려 옵니다. Claude Code의 작업 보고처럼 매번 나오는 글에도 적용하려면, Claude가 항상 읽는 곳에 핵심 규칙을 적어 둡니다. Claude Code에서는 `CLAUDE.md`, Claude 앱에서는 프로젝트 지침, Codex에서는 `AGENTS.md`입니다.
+스킬은 Claude가 글을 쓰거나 검토하는 작업이라고 판단할 때만 불려 옵니다. Claude Code의 작업 보고처럼 매번 나오는 글에도 적용하려면, 모델이 항상 읽는 곳에 핵심 규칙을 적어 둡니다. Claude Code에서는 `CLAUDE.md`, Claude 앱에서는 프로젝트 지침, Codex에서는 `AGENTS.md`입니다.
 
 ```markdown
 ## Writing
@@ -199,7 +199,7 @@ Claude는 다시 적은 요지와 답을 자기가 뜻한 내용과 대조해, �
 - Delete sentences that carry no information.
 ```
 
-규칙이 영어여도 어느 언어의 출력에든 적용됩니다. 옮겨 적어도 됩니다.
+규칙이 영어여도 어느 언어의 출력에든 적용됩니다. 번역해서 적어도 됩니다.
 
 ## 한계
 
@@ -217,6 +217,6 @@ MIT. [LICENSE](LICENSE)를 보세요.
 - [No AI Slop: A Manifesto](https://www.slopmanifesto.com/) (AIE Code Summit 2026): 책임과 검토 비용
 - [How we use AI without making AI slop](https://ahrefs.com/blog/how-we-use-ai-without-making-ai-slop/) (Ahrefs): 쓰기 전에 정할 다섯 가지
 - [I'm becoming AI blind](https://cymerys.com/w/im-becoming-ai-blind) (cymerys): 독자가 글을 건너뛰게 되는 과정
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 징후는 문제 자체가 아니라는 관점
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 징후는 문제를 가리킬 뿐 문제 자체가 아니라는 관점
 - [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) (Anthropic): 맥락 없는 독자로 문서를 시험하는 방법
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/), [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (Dustin Yuchen Teng): 독자가 되물을 수 없는 글을 위한 규칙

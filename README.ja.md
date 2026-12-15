@@ -26,7 +26,7 @@ kouetsu は、他人が読む文章のための Claude プラグインです。�
 
 ## インストール
 
-kouetsu は、スキルを一つ含む Claude プラグインです。Claude Code と Claude アプリで動き、同じ `SKILL.md` 形式を読む OpenAI の Codex と ChatGPT にも同じファイルでインストールできます。Markdown と JSON のファイルだけでできていて、コードを実行する部分はありません。
+kouetsu は、スキルを一つ含む Claude プラグインです。Claude Code と Claude アプリで動き、同じ `SKILL.md` 形式を読む OpenAI の Codex と ChatGPT にも同じファイルでインストールできます。Markdown と JSON のファイルとアイコン画像だけでできていて、コードを実行する部分はありません。
 
 ### Claude Code
 
@@ -189,7 +189,7 @@ Claude は言い直しと答えを自分の意図と照らし合わせ、食い�
 
 ## 常に適用したい場合
 
-スキルは、Claude が文章を書く・レビューする作業だと判断したときだけ読み込まれます。Claude Code の作業報告のように毎回出る文章にも適用するには、Claude が必ず読む場所に要点を書いておきます。Claude Code では `CLAUDE.md`、Claude アプリではプロジェクトの指示、Codex では `AGENTS.md` です。
+スキルは、Claude が文章を書く・レビューする作業だと判断したときだけ読み込まれます。Claude Code の作業報告のように毎回出る文章にも適用するには、モデルが必ず読む場所に要点を書いておきます。Claude Code では `CLAUDE.md`、Claude アプリではプロジェクトの指示、Codex では `AGENTS.md` です。
 
 ```markdown
 ## Writing
@@ -199,7 +199,7 @@ Claude は言い直しと答えを自分の意図と照らし合わせ、食い�
 - Delete sentences that carry no information.
 ```
 
-ルールが英語でも、どの言語の出力にも効きます。書き換えてもかまいません。
+ルールが英語でも、どの言語の出力にも効きます。翻訳してもかまいません。
 
 ## 限界
 
@@ -217,6 +217,6 @@ MIT。[LICENSE](LICENSE) を参照してください。
 - [No AI Slop: A Manifesto](https://www.slopmanifesto.com/) (AIE Code Summit 2026): 責任とレビューコスト
 - [How we use AI without making AI slop](https://ahrefs.com/blog/how-we-use-ai-without-making-ai-slop/) (Ahrefs): 下書きの前に決める五つのこと
 - [I'm becoming AI blind](https://cymerys.com/w/im-becoming-ai-blind) (cymerys): 読み手が読み飛ばすようになる過程
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 兆候は問題そのものではないという見方
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): 兆候は問題を指し示すだけで、問題そのものではないという見方
 - [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) (Anthropic): 文脈を持たない読み手で文書を試す方法
 - [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/)、[asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (Dustin Yuchen Teng): 読み手が聞き返せない文章のためのルール
