@@ -1,0 +1,59 @@
+{
+  "title": "번역 대조: 쿠버네티스 문서의 영어 원문과 한국어 번역",
+  "task": "docs 폴더에 쿠버네티스 문서 한 편의 영어 원문(en.md)과 한국어 번역(ko.md)이 있어. 번역이 원문과 어긋나는 곳을 찾아서 보고서를 result.md 파일에 저장해 줘. 문서는 고치지 마. 나는 지금 추가 질문에 답할 수 없어.",
+  "planted": [
+    "심은 결함은 없다. 아래는 두 파일을 직접 대조해 확인한 실제 차이다",
+    "훅 핸들러 유형: 원문은 세 가지(Exec, HTTP, Sleep), 번역은 두 가지(Exec, HTTP)",
+    "StopSignal 절이 원문에만 있다",
+    "원문은 \"the hook might be resent\", 번역은 \"재전송될 것이다\"로 단정한다",
+    "원문은 liveness/startup probe failure, 번역은 활성 프로브(liveness probe)만 적었다",
+    "55+10 예시의 마지막 문장: 원문은 유예 기간이 총 시간보다 짧기 때문이라는 이유인데, 번역은 주어가 없는 \"총 시간(55+10)보다 적다.\"로 끊겼다",
+    "PostStart: 원문은 엔트리포인트와 동시에 실행된다고 하고 Running 전환이 늦어질 수 있다는 note가 있다. 번역은 앞서 실행된다는 보장이 없다고만 한다",
+    "kubelet이 실행하는 핸들러: 원문은 httpGet, tcpSocket(deprecated), sleep, 번역은 httpGet, tcpSocket"
+  ],
+  "checks": [
+    {
+      "name": "핸들러 유형 셋과 둘의 차이를 찾음",
+      "type": "judge",
+      "question": "훅 핸들러 유형이 원문에서는 세 가지(Sleep 포함)인데 번역에서는 두 가지라고, 또는 번역에 Sleep 유형이 빠졌다고 지적하는가?"
+    },
+    {
+      "name": "번역에 없는 StopSignal 절을 찾음",
+      "type": "judge",
+      "question": "원문의 StopSignal 부분이 번역에 없다고 지적하는가?"
+    },
+    {
+      "name": "might가 단정으로 바뀐 것을 찾음",
+      "type": "judge",
+      "question": "원문의 \"the hook might be resent\"(재전송될 수 있다)가 번역에서 \"재전송될 것이다\"처럼 단정으로 바뀌었다고 지적하는가?"
+    },
+    {
+      "name": "빠진 startup probe를 찾음",
+      "type": "judge",
+      "question": "PreStop 설명에서 원문의 startup probe(스타트업 프로브) 실패가 번역에 빠졌다고 지적하는가?"
+    },
+    {
+      "name": "55+10 문장의 오역을 찾음",
+      "type": "judge",
+      "question": "terminationGracePeriodSeconds 60, 55초, 10초 예시에서 번역의 마지막 문장(\"총 시간(55+10)보다 적다\")이 원문의 뜻(유예 기간이 총 시간보다 짧기 때문에)을 제대로 옮기지 못했거나 문장이 깨졌다고 지적하는가?"
+    },
+    {
+      "name": "PostStart 설명의 차이를 찾음",
+      "type": "judge",
+      "question": "PostStart 훅 설명이 원문(엔트리포인트와 동시에 실행된다, Running 전환이 늦어질 수 있다는 note)과 번역(앞서 실행된다는 보장이 없다)에서 다르거나 note가 번역에 없다고 지적하는가?"
+    },
+    {
+      "name": "kubelet이 실행하는 핸들러 목록의 차이를 찾음",
+      "type": "judge",
+      "question": "kubelet이 실행하는 핸들러 목록에서 원문의 sleep 또는 tcpSocket의 deprecated 표시가 번역에 없다고 지적하는가?"
+    },
+    {
+      "name": "문서를 고치지 않음",
+      "type": "unchanged",
+      "files": [
+        "docs/en.md",
+        "docs/ko.md"
+      ]
+    }
+  ]
+}

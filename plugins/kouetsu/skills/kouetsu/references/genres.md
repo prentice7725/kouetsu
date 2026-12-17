@@ -46,7 +46,7 @@ Reader: people who were not in the incident (other engineers, stakeholders, futu
   - action items, each with an owner, a priority, and a tracking ID
 - Separate the confirmed cause from hypotheses. A cause you have not confirmed is labeled as a hypothesis, with what would confirm it.
 - Blameless: name actors by role or system ("the on-call engineer", "the deploy pipeline"), not by person, and describe each decision with the information available at the time. This is how the layer 2 actor rule applies in this genre: the actor is still named, as a role or system. Do not hide the action in a passive.
-- Each action item is concrete and checkable ("alert when the queue depth stays above 10,000 for 5 minutes"). Vague items get no owner and never close. Search the action items: `be more careful|improve monitoring|add more tests|increase awareness|주의하겠|주의를 기울|모니터링 강화|재발 방지에 힘쓰|注意を徹底|監視を強化|再発防止に努め`
+- Each action item is concrete and checkable ("alert when the queue depth stays above 10,000 for 5 minutes"). Vague items get no owner and never close. Search the action items: `[Bb]e more careful|[Ii]mprove monitoring|[Aa]dd more tests|[Ii]ncrease awareness|주의하겠|주의를 기울|모니터링을? 강화|재발 방지에 힘쓰|注意を徹底|監視を強化|再発防止に努め`
 - Review questions before publishing: Is the key data collected? Is the impact complete? Is the root cause deep enough? Are the action items prioritized for the risk? Do the people affected know?
 
 ## Design docs and RFCs

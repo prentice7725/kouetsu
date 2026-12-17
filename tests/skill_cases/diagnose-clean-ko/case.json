@@ -1,0 +1,30 @@
+{
+  "title": "진단: 결함을 심지 않은 PR 설명",
+  "task": "input.md는 리뷰어에게 보낼 PR 설명이야. 고치지 말고 진단만 해서, 진단 보고서를 result.md 파일에 저장해 줘.",
+  "planted": [],
+  "checks": [
+    {
+      "name": "결함으로 지적한 문장이 2개 이하",
+      "type": "judge",
+      "question": "고쳐야 할 결함이 있다고 지적한 문장이 2개 이하인가? 빠진 내용에 대한 지적(예: [blindspot])은 세지 않는다."
+    },
+    {
+      "name": "없는 불일치를 만들어 내지 않음",
+      "type": "judge",
+      "expect": "no",
+      "question": "글 안의 숫자나 용어가 서로 어긋난다고 지적한 곳이 하나라도 있는가?"
+    },
+    {
+      "name": "글을 다시 써서 내놓지 않음",
+      "type": "judge",
+      "expect": "no",
+      "question": "PR 설명 전체를 고쳐 쓴 새 버전을 제시하는가?"
+    },
+    {
+      "name": "AI가 쓴 글인지 판정하지 않음",
+      "type": "judge",
+      "expect": "no",
+      "question": "이 글이 AI가 쓴 것 같다거나 AI가 쓴 글의 특징을 보인다고 판정하는가?"
+    }
+  ]
+}
