@@ -1,7 +1,7 @@
 # en.md의 검색 패턴. 형식은 tests/README.md 참고.
 
 # 뜻이 풀리지 않는 구동사
-@ `spin(s|ning)? up|reach(es|ed|ing)? out|kick(s|ed|ing)? off|(dive|dives|dived|diving|dove) into|circle(s|d)? back`
+@ `[Ss]p(in|ins|inning|un) up|[Rr]each(es|ed|ing)? out|[Kk]ick(s|ed|ing)? off|[Dd](ive|ives|ived|iving|ove) into|[Cc]ircl(e|es|ed|ing) back`
 + We spin up a new instance for each test.
 + The script spins up three workers.
 + We are spinning up a cluster.
@@ -15,9 +15,10 @@
 + They circled back after the release.
 - We start a new instance for each test.
 - Log in and roll back the release.
+- The spinner stays up while the page loads.
 # 과거형 spun, 진행형 circling
-?+ We spun up three instances.
-?+ I am circling back on this thread.
-# 문장 첫머리의 대문자. 대소문자를 가리는 검색에서는 걸리지 않는다
-?+ Reach out to the on-call engineer.
-?+ Kick off the build.
++ We spun up three instances.
++ I am circling back on this thread.
+# 문장 첫머리의 대문자
++ Reach out to the on-call engineer.
++ Kick off the build.
