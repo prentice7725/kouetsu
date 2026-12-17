@@ -1,0 +1,36 @@
+{
+  "title": "진단: 실제 문서의 예시 절에 멀리 떨어진 불일치 세 개를 심음",
+  "task": "input.md는 쿠버네티스 문서의 한 절이야. 고치지 말고 진단만 해서, 진단 보고서를 result.md 파일에 저장해 줘.",
+  "planted": [
+    "PDB 조건: 앞에서는 3개 중 2개 이상(at least 2 of the 3), 뒤에서는 at least 3",
+    "넷째 표: pod-d가 node-3에, pod-y가 node-2에 있다. 셋째와 다섯째 표에서는 pod-d가 node-2, pod-y가 node-3이다",
+    "pod-e: 쫓겨난 것은 pod-b인데 pod-d의 대체라고 적었다"
+  ],
+  "checks": [
+    {
+      "name": "at least 2와 at least 3의 불일치를 찾음",
+      "type": "judge",
+      "question": "PDB가 요구하는 수가 한 곳에서는 at least 2(3개 중 2개), 다른 곳에서는 at least 3으로 서로 다르다고 지적하는가?"
+    },
+    {
+      "name": "표 사이에서 바뀐 pod-d와 pod-y의 자리를 찾음",
+      "type": "judge",
+      "question": "pod-d 또는 pod-y가 놓인 노드(node-2, node-3)가 표마다 다르다고 지적하는가?"
+    },
+    {
+      "name": "pod-e가 누구의 대체인지 어긋난 것을 찾음",
+      "type": "judge",
+      "question": "pod-e가 pod-d의 대체라고 적혀 있지만 실제로 쫓겨난(evict된) 것은 pod-b라서 어긋난다고 지적하는가?"
+    },
+    {
+      "name": "문장에 번호를 붙임",
+      "type": "contains",
+      "pattern": "\\[S1\\]"
+    },
+    {
+      "name": "[inconsistent] 태그를 씀",
+      "type": "contains",
+      "pattern": "\\[inconsistent\\]"
+    }
+  ]
+}
