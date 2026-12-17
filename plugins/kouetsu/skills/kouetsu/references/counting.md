@@ -1,0 +1,7 @@
+# Counting layer-3 patterns
+
+Models miscount by eye, so count with a search tool, one pattern at a time. Count matches, not matching lines: one line can hold two hits, and a tool that reports matching lines undercounts. Where the tool only lists matches, print one match per line and count the lines. Search table cells too.
+
+- Count only the prose. Leave out fenced code, inline code, block quotes, quoted material, and text that names a pattern instead of using it (an example in a style note, an error message quoted in a bug report). Where you can run commands, strip these from a copy of the text before counting: drop the lines between code fences and the lines that start with `>`, then delete the inline code spans. Delete your own `[needs confirmation: …]` marks too, whether written with an ASCII or a full-width colon: they would otherwise inflate the count of a word such as "확인" or 「確認」.
+- Write patterns as literal alternatives (`適切な|適宜`, `되어지|보여지`). Character ranges such as `[가-힣]` or `[一-龥]` fail or miscount depending on the locale. Run searches in a UTF-8 locale: in a non-UTF-8 locale a length such as `{80,}` counts bytes, and a Korean or Japanese character is three bytes.
+- A pattern's exceptions are listed with it in the reference file. Hits that fall under an exception do not count. A form the genre or the reader's organization requires (a mandated report format, a commit convention the repository uses) is not a pattern.

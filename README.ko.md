@@ -88,12 +88,17 @@ kouetsu/
 │       │   └── icon.png
 │       ├── skills/
 │       │   └── kouetsu/
-│       │       ├── SKILL.md      # 세 층과 작업 순서
+│       │       ├── SKILL.md      # 세 층과 작업별로 읽을 파일
 │       │       └── references/
 │       │           ├── ko.md     # 한국어 패턴
 │       │           ├── ja.md     # 일본어 패턴
 │       │           ├── en.md     # 영어 패턴
 │       │           ├── genres.md # 장르별 점검표
+│       │           ├── write.md # 새 글을 쓰는 순서
+│       │           ├── revise.md # 있는 글을 다듬는 순서
+│       │           ├── diagnose.md # 고치지 않고 진단하는 순서
+│       │           ├── review.md # 별도 검토자에게 읽히는 법
+│       │           ├── counting.md # 검색 도구로 패턴을 세는 법
 │       │           └── sets.md   # 문서 묶음 교차 검수
 │       ├── README.md             # 설치 절차 없는 짧은 플러그인 소개
 │       └── LICENSE
