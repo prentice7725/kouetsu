@@ -1,5 +1,8 @@
 # genres.md의 검색 패턴. 형식은 tests/README.md 참고.
 
+# 패턴이 아니라 파일 경로
+! `references/counting.md`
+
 # 내용 없는 커밋 제목
 @ `^(Fix|Fixed) bug$|^Update$|^Updates$|^WIP$|^Changes$|^Misc|^Address review|^修正$|^수정$`
 + Fix bug

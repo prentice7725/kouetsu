@@ -4,7 +4,7 @@ Read only the section for the genre of the text. Each section lists what that ge
 
 A template or convention the repository or organization already uses takes precedence. Fill that template, and use this file only to check that the content is there. An item that does not apply can be left out; when the reader would expect it, say in one line why it does not apply.
 
-Patterns marked "search" are literal alternatives for step 6. Count them in the relevant part only (the subject line, the list of action items).
+Patterns marked "search" are literal alternatives for the pattern count (`references/counting.md`). Count them in the relevant part only (the subject line, the list of action items).
 
 ## Commit messages
 

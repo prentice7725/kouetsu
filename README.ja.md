@@ -88,12 +88,17 @@ kouetsu/
 │       │   └── icon.png
 │       ├── skills/
 │       │   └── kouetsu/
-│       │       ├── SKILL.md      # 三つの層と作業手順
+│       │       ├── SKILL.md      # 三つの層と、作業ごとに読むファイル
 │       │       └── references/
 │       │           ├── ko.md     # 韓国語のパターン
 │       │           ├── ja.md     # 日本語のパターン
 │       │           ├── en.md     # 英語のパターン
 │       │           ├── genres.md # ジャンル別チェックリスト
+│       │           ├── write.md # 新しく書くときの手順
+│       │           ├── revise.md # 既存の文章を直すときの手順
+│       │           ├── diagnose.md # 書き直さずに診断する手順
+│       │           ├── review.md # 別のレビュー担当に読ませる方法
+│       │           ├── counting.md # 検索ツールでパターンを数える方法
 │       │           └── sets.md   # 文書セットの相互チェック
 │       ├── README.md             # インストール手順を含まない短いプラグイン紹介
 │       └── LICENSE

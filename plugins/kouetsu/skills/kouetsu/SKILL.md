@@ -39,29 +39,20 @@ For commit messages, pull request descriptions, incident postmortems, design doc
 
 ### When an answer is missing
 
-Sort each gap first: is it yours to decide, or the reader's to answer?
-
-- **Decide it** when the answer follows from precedent (the source or earlier work already settled the same kind of question) or from common practice that a competent person in the field would not dispute. Write the decision and the reason, and label it as your decision so the reader can overrule it. In long text, collect the decisions in one place: in the text when you write it, in the hand-off when you revise someone else's text.
-- **Ask** when the answer depends on the reader's own business rules, money, people, or policy, or when two reasonable people would choose differently.
-- Test: would you be surprised if the owner chose the opposite? If yes, decide. If no, ask.
 - A decision is a choice you own. A fact must be true. Never decide a fact: do not fill a gap with a plausible example, anecdote, number, or source.
+- Do not invent the missing part. Mark it as `[needs confirmation: what]`, written in the language of the text (`[확인 필요: …]` in Korean, `[要確認: …]` in Japanese), and list the marks in one line at the end of your reply, outside the text. Text that will be used as written (a runbook, a commit message, a tool description) must not carry the list or your editor's notes: the reader would take them as part of it.
+- For every question or mark, say who can answer and what stays blocked until they do. Give a date only when the source has a schedule to derive it from.
+- Whether to decide a gap yourself or ask the reader, and whether to ask before writing, is in `references/write.md`.
 
 ### Long and short text
 
-The size of the text decides three things: whether you ask before writing, whether you show an outline first (new text only), and whether a separate reader tests the text (step 7).
+The size of the text decides three things: whether you ask before writing, whether you show an outline first (new text only), and whether a separate reader tests the text (`references/review.md`).
 
 - **Long text** has five or more blocks of prose (a paragraph, a list, or a table is one block; fenced code does not count), or two or more section headings below the title. Design docs, specs, proposals, and articles are usually long.
 - **Short text** is everything else. Messages, email, commit messages, short answers, and summaries are usually short.
 - Count the original when you revise, and the text you plan when you write. The title is the first heading and is not a block. A block quote is a block. A sentence that introduces a list or table belongs to that block. A paragraph that holds only a mark does not count. A list or table counts as one block for every ten items or rows, so a 30-step list is three blocks.
 - Count the blocks; do not decide by genre. A report of four paragraphs is short, and a commit message of six paragraphs is long. When the user says to treat a text as long or short, or to skip or add a step, do what the user says.
-- A procedure or instruction that a person or a model carries out without asking (a runbook, setup steps, a tool description, instructions for an agent) gets the separate reader of step 7 at any length, because a misread there causes a wrong action. In every other way it follows its size.
-
-How to ask depends on the size of the text.
-
-- **Long text**: ask the user before writing. One or two questions at a time, starting with the one that shapes the text most.
-- **Short text**: write without asking. Do not invent the missing part. Mark it as `[needs confirmation: what]`, written in the language of the text (`[확인 필요: …]` in Korean, `[要確認: …]` in Japanese), and list the marks in one line at the end of your reply, outside the text. Text that will be used as written (a runbook, a commit message, a tool description) must not carry the list or your editor's notes: the reader would take them as part of it. Put your decisions in the hand-off too.
-- **When no one can answer**, because the user said so, the task runs without them, or the person who knows the facts (the author, the owner) is away, handle long text like short text: write it, mark each gap, and give the marks in the hand-off. Say there that the questions were not asked.
-- For every question or mark, say who can answer and what stays blocked until they do. Give a date only when the source has a schedule to derive it from.
+- A procedure or instruction that a person or a model carries out without asking (a runbook, setup steps, a tool description, instructions for an agent) gets the separate reader of `references/review.md` at any length, because a misread there causes a wrong action. In every other way it follows its size.
 
 ### Rules
 
@@ -143,61 +134,19 @@ Text you hand off stays in docs, chat, and repos and becomes source material for
 
 ## Workflow
 
-**Writing new text**
+The layers say what to check. The steps for each job are in its own file: read that file before you start.
 
-1. Answer the five layer-1 questions. Handle gaps as described in "When an answer is missing".
-2. Write the point in one sentence. If you cannot, it is not time to write yet.
-3. For long text, show an outline first and get confirmation. Check that each section serves the promise.
-4. Write the draft.
-5. Check layer 2 sentence by sentence. Fix only the sentences that fail.
-6. For layer 3, check the all-languages table and the reference file for the language. Count the hits of each searchable pattern, and bold labels and headers. Models miscount by eye, so count with a search tool, one pattern at a time. Count matches, not matching lines: one line can hold two hits, and a tool that reports matching lines undercounts. Where the tool only lists matches, print one match per line and count the lines. Search table cells too. Check traits that regex cannot count reliably (such as uniform rhythm, pause commas, or register drift) by reading the draft directly, and verify them again during the final reread in step 8.
-   - Count only the prose. Leave out fenced code, inline code, block quotes, quoted material, and text that names a pattern instead of using it (an example in a style note, an error message quoted in a bug report). Where you can run commands, strip these from a copy of the text before counting: drop the lines between code fences and the lines that start with `>`, then delete the inline code spans. Delete your own `[needs confirmation: …]` marks too, whether written with an ASCII or a full-width colon: they would otherwise inflate the count of a word such as "확인" or 「確認」.
-   - Write patterns as literal alternatives (`適切な|適宜`, `되어지|보여지`). Character ranges such as `[가-힣]` or `[一-龥]` fail or miscount depending on the locale. Run searches in a UTF-8 locale: in a non-UTF-8 locale a length such as `{80,}` counts bytes, and a Korean or Japanese character is three bytes.
-   - A pattern's exceptions are listed with it in the reference file. Hits that fall under an exception do not count. A form the genre or the reader's organization requires (a mandated report format, a commit convention the repository uses) is not a pattern.
-   - Fix a pattern that appears more than twice, starting from the cause. In long text, judge by where hits cluster rather than by the total: fix a paragraph or section where they bunch up, and leave a single scattered hit alone unless it hides a layer 1 or 2 defect.
-7. Check consistency and test with a reader. Compare every decision, defined term, number, and list of people against the body. Each must say the same thing wherever it appears. For long text, and for a procedure or instruction of any length, do not rely on your own reread: writers miss their own contradictions, and they cannot see what the text leaves out because they already know it. Hand a separate reviewer the finished text and your one-line answer to the layer-1 Reader question, and nothing else about what you meant. Telling it how to review is fine: the genre, and that gaps already marked `[needs confirmation]` are known. The reviewer is a subagent. When your tools cannot start a subagent (opening a new session in the user's account does not count), give the user a ready-to-paste prompt that contains the reviewer instructions, the reader line, and the text, and ask them to run it in a new conversation and bring back the findings. The reviewer in a new conversation cannot open this skill's files, so paste the text of what it needs instead of file paths: the "Diagnosis only" section, the section of `references/genres.md` for the genre, layers 2 and 3, and the reference file for the language. Ask it to run "Diagnosis only" and report every `[inconsistent]` pair and every `[blindspot]`, together with its restatements and its answers to the reader's questions.
-   - Compare the restatements and answers with your layer-1 answers: the restated point with your Point, the next action with your Promise, and each answer with what you meant. Where they differ, tag the sentences the answer rests on `[misread]`. The reviewer is not wrong; the text allowed that reading. Tag it too when the reviewer reached your meaning but reports that a sentence on its own points the other way. An evaluation the reviewer drew from correct facts ("the response was slow") is not a misread; treat it as a question the text may need to answer. Rewrite misread sentences rather than adding an explanation somewhere else.
-   - Fix what it reports. Fixing between rounds is revising your own text: keep facts, certainty, and register, and compare the two versions as in "Revising existing text", in one pass per round. Restoring something the comparison caught is part of that pass. Unlike a revision of someone else's text, you may add a section, row, or sentence when a finding shows that content is missing, but only with facts from the source; a gap the source cannot fill gets a `[needs confirmation]` mark.
-   - Then give the revised text to a new reviewer, not the same one: the first has already read the earlier version and knows what you meant. Stop when a round finds nothing a rewrite can fix, or after three rounds, and list what remains in the hand-off. A gap already marked `[needs confirmation]` does not count: rewriting cannot close it, only the person who can answer it, so take the marked gaps to that person as soon as you have them instead of waiting for the rounds to end. A gap a reviewer raised that you left unmarked is fixable: mark it. Marks you add while fixing a round's findings do not by themselves call for another round.
-   - Keep a list of the sentences each round flagged. When a later round flags a place you already fixed, do not patch the sentence again. Two readers who had not seen each other's reports stopped at the same place, so the cause is how the sentence is built, not one of its words. Set the sentence aside and write it again from what it must tell the reader: the facts in the source and the layer-1 answer it serves. Rewriting usually means splitting the sentence, putting the condition before the action, or naming what a pointer stood for. Compare the new sentence with the source as in "Revising existing text". If the next round flags the place a third time, stop rewriting it: the gap is probably in the content, not in the sentence. Report it in the hand-off with the reading each reviewer gave.
-   - If no separate reviewer ran, say in the hand-off that only the writer checked consistency and gaps.
-8. Reread from the top: does a reader who stops after two sentences know the point?
+- **Writing new text**: `references/write.md`
+- **Revising existing text**: `references/revise.md`. Two rules come first:
+  - Do not change facts, certainty level, register or politeness level (e.g., `です・ます` vs `だ・である`, `~합니다` vs `~해요` vs `~이다`), or the author's voice. Turning "will discuss next week" into "agreed" or "unverified hypothesis" into "strongly suspected" is a factual error. Do not touch sentences that have no problem.
+  - Do not supply information the original lacks (actor, number, source). For long text, ask the author. For short text, or when the author cannot answer, mark `[needs confirmation]`.
+- **Diagnosis only**, when you review a text without rewriting it: `references/diagnose.md`
+- **Checking a set of documents**: `references/sets.md`. It builds an inventory of each document and compares the documents item by item, so the result says where they disagree, not which one is right.
 
-**Revising existing text**
+Two more files serve these jobs:
 
-- Do not change facts, certainty level, register or politeness level (e.g., `です・ます` vs `だ・である`, `~합니다` vs `~해요` vs `~이다`), or the author's voice. Turning "will discuss next week" into "agreed" or "unverified hypothesis" into "strongly suspected" is a factual error. Do not touch sentences that have no problem.
-- Do not supply information the original lacks (actor, number, source). For long text, ask the author. For short text, or when the author cannot answer, mark `[needs confirmation]`.
-- When the text needs a separate reviewer (see "Long and short text"), give your revision to one reviewer as in step 7, once. Fix only the sentences behind the misreads, inconsistencies, and gaps it reports; this does not count as a second pass over the whole text. Run more rounds only if the user asks. When a later round flags a place you already fixed, write that sentence again as in step 7, with the facts, certainty, and register of the original.
-- If layer 1 is empty (no point, no evidence), say so before polishing sentences.
-- Compare the two versions before handing off. Rewriting loses facts most often where it removes triplets, modifiers, bold, or hedges. List these items in the original and in the revision, with a search tool as in step 6, and check that each one survived:
-  - numbers, dates, versions, and units
-  - names, identifiers, code, file paths, and links
-  - quotations
-  - negations (not, 아니다, 않다, 없다, ない, ません, ず)
-  - hedges and conditions (may, if, unless, 것으로 보인다, かもしれない, 場合)
-
-  An item that disappeared, appeared, or changed is an error unless you changed it on purpose and can say why. Restore it. If you cannot tell whether a change alters the meaning, keep the original wording and report it in the hand-off.
-- Also count the step-6 patterns in both versions. A pattern that grew is one you introduced while removing another: removing dashes tends to add participle clauses, removing triplets tends to add pairs. Fix only the sentences you made worse.
-- When the document lives in a shared editor (Google Docs, Notion, Confluence) and the tool can add suggestions or comments, return changes that way instead of overwriting the text, unless the user asks you to overwrite it. Other people may be editing the same document, and the author keeps the decision.
-- Revise in one pass. After the comparison, fix only what it found. Do not run another rewriting pass over the whole text to remove leftover patterns: a second pass trades one pattern for another and drifts from the original's meaning. Report leftover patterns instead.
-
-**Checking a set of documents**
-
-- Follow `references/sets.md`. It builds an inventory of each document and compares the documents item by item, so the result says where they disagree, not which one is right.
-
-**Diagnosis only**
-
-- Number the sentences before tagging: `[S1]`, `[S2]`, and so on. Write the numbered text out before tagging. Refer to sentences by number, and take the total from the last number, not from an estimate.
-- Report by layer, layer 1 first. For a genre covered by `references/genres.md`, check its items and tag a missing one `[blindspot]`.
-- Tag sentences: `[actor]` `[vague]` `[empty]` `[buried]` `[pattern:name]`, and `[misread]` when the writer or author confirms that a restatement or answer is wrong. Use `[buried]` when a failure, risk, or request sits where the reader will miss it.
-- Tag mismatches between sections as `[inconsistent]` and name both places. Check five things: decisions against the body, defined terms against their uses, numbers against each other, lists of people against each other, and cross-references (section numbers, IDs) against their targets. For numbers, the same quantity under the same condition must have the same value wherever it appears. A value that differs because the condition differs is not a mismatch. When one place states a condition and another does not, so the reader cannot tell whether the two values should agree, tag `[blindspot]`.
-- Test the text as its reader. Take the reader the writer named, or infer one from the text.
-  - First restate, in your own words and without quoting: the point of the whole text in one sentence, the point of each section in one sentence for long text, and what the reader would do next after reading. Write what the text says, not what it should say.
-  - Then list 5 to 10 questions that reader would bring to the text, and answer each from the text alone, citing the sentence numbers the answer rests on. Write the answer you actually reached, even when you are unsure; do not bend it toward what the writer probably meant.
-  - Restatements and answers are how the writer finds `[misread]`: places where the text gives an answer, but the wrong one. Only someone who knows the intent can see that. When you are not the writer, report them as they are; when the author is present, show them and ask which ones are wrong.
-  - Tag `[blindspot]` wherever the answer is missing, or the reader would have to guess, or the text assumes knowledge the reader does not have. Say which question exposed it.
-- Report defective sentences over total sentences, using the numbering.
-- Do not judge whether the text "looks AI-written". This skill measures reader cost, not origin.
+- `references/review.md`: how a separate reviewer reads long text, and a procedure or instruction of any length.
+- `references/counting.md`: how to count layer-3 patterns with a search tool.
 
 ## Limits
 

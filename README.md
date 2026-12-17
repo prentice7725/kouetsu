@@ -86,12 +86,17 @@ kouetsu/
 │       │   └── icon.png
 │       ├── skills/
 │       │   └── kouetsu/
-│       │       ├── SKILL.md      # the three layers and the workflow
+│       │       ├── SKILL.md      # the three layers and which file each job reads
 │       │       └── references/
 │       │           ├── ko.md     # Korean patterns
 │       │           ├── ja.md     # Japanese patterns
 │       │           ├── en.md     # English patterns
 │       │           ├── genres.md # what each genre's reader needs
+│       │           ├── write.md # steps for writing new text
+│       │           ├── revise.md # steps for revising existing text
+│       │           ├── diagnose.md # steps for diagnosis without rewriting
+│       │           ├── review.md # testing with a separate reader
+│       │           ├── counting.md # counting patterns with a search tool
 │       │           └── sets.md   # checking documents against each other
 │       ├── README.md             # short plugin description without setup steps
 │       └── LICENSE
