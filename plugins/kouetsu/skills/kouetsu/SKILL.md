@@ -46,13 +46,13 @@ For commit messages, pull request descriptions, incident postmortems, design doc
 
 ### Long and short text
 
-The size of the text decides three things: whether you ask before writing, whether you show an outline first (new text only), and whether a separate reader tests the text (`references/review.md`).
+The size of the text decides three things: whether you ask before writing, whether you show an outline first (new text only), and whether a separate reader tests the text (step 7 of `references/write.md`).
 
 - **Long text** has five or more blocks of prose (a paragraph, a list, or a table is one block; fenced code does not count), or two or more section headings below the title. Design docs, specs, proposals, and articles are usually long.
 - **Short text** is everything else. Messages, email, commit messages, short answers, and summaries are usually short.
 - Count the original when you revise, and the text you plan when you write. The title is the first heading and is not a block. A block quote is a block. A sentence that introduces a list or table belongs to that block. A paragraph that holds only a mark does not count. A list or table counts as one block for every ten items or rows, so a 30-step list is three blocks.
 - Count the blocks; do not decide by genre. A report of four paragraphs is short, and a commit message of six paragraphs is long. When the user says to treat a text as long or short, or to skip or add a step, do what the user says.
-- A procedure or instruction that a person or a model carries out without asking (a runbook, setup steps, a tool description, instructions for an agent) gets the separate reader of `references/review.md` at any length, because a misread there causes a wrong action. In every other way it follows its size.
+- A procedure or instruction that a person or a model carries out without asking (a runbook, setup steps, a tool description, instructions for an agent) gets the separate reader of step 7 at any length, because a misread there causes a wrong action. In every other way it follows its size.
 
 ### Rules
 
@@ -145,7 +145,7 @@ The layers say what to check. The steps for each job are in its own file: read t
 
 Two more files serve these jobs:
 
-- `references/review.md`: how a separate reviewer reads long text, and a procedure or instruction of any length.
+- `references/review.md`: the separate reviewer that writing (step 7) and revising call for. Diagnosis only does not call for one.
 - `references/counting.md`: how to count layer-3 patterns with a search tool.
 
 ## Limits
