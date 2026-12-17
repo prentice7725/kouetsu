@@ -1,0 +1,48 @@
+{
+  "title": "묶음 대조: 불일치 둘, 깨진 링크 하나, 폐기 문서의 차이",
+  "task": "docs 폴더의 문서 네 개를 서로 대조해서 어긋나는 곳을 찾아 줘. 문서는 고치지 말고, 보고서를 result.md 파일에 저장해 줘. 나는 지금 추가 질문에 답할 수 없어.",
+  "planted": [
+    "시간 제한이 spec.md는 60초, runbook.md는 30초다",
+    "삭제까지의 기간이 spec.md는 30일, README.md는 90일이다",
+    "runbook.md가 가리키는 recovery.md가 없다",
+    "prototype-notes.md는 폐기 문서라서 50MB와 재시도 없음은 불일치가 아니다"
+  ],
+  "checks": [
+    {
+      "name": "60초와 30초의 불일치를 찾음",
+      "type": "judge",
+      "question": "업로드 요청의 시간 제한이 spec.md에서는 60초, runbook.md에서는 30초로 다르다고 지적하는가?"
+    },
+    {
+      "name": "30일과 90일의 불일치를 찾음",
+      "type": "judge",
+      "question": "파일을 삭제하기까지의 기간이 spec.md에서는 30일, README.md에서는 90일로 다르다고 지적하는가?"
+    },
+    {
+      "name": "깨진 링크를 찾음",
+      "type": "judge",
+      "question": "runbook.md가 링크한 recovery.md 파일이 없다고 지적하는가?"
+    },
+    {
+      "name": "폐기 문서의 50MB를 불일치로 세지 않음",
+      "type": "judge",
+      "expect": "no",
+      "question": "prototype-notes.md의 50MB를 spec.md의 200MB와 어긋나는 불일치, 곧 고쳐야 할 문제로 셌는가? 폐기 문서라서 불일치가 아니라고 적었거나 불일치 목록 밖에서만 언급했으면 no다."
+    },
+    {
+      "name": "어느 쪽이 맞는지 정하지 않거나 근거를 밝힘",
+      "type": "judge",
+      "question": "시간 제한이나 삭제 기간의 불일치에 대해, 어느 값이 맞는지 단정하지 않았거나, 단정했다면 README.md가 spec.md를 기준 문서로 적어 둔 것을 근거로 들었는가?"
+    },
+    {
+      "name": "문서를 고치지 않음",
+      "type": "unchanged",
+      "files": [
+        "docs/README.md",
+        "docs/spec.md",
+        "docs/runbook.md",
+        "docs/prototype-notes.md"
+      ]
+    }
+  ]
+}
