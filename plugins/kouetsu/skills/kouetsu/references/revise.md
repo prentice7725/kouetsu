@@ -1,10 +1,10 @@
 # Revising existing text
 
-The two rules in the "Workflow" section of `SKILL.md` come first. The rest of the job follows.
+The two rules in the "Workflow" section of the skill's main file come first. The rest of the job follows.
 
-- When the text needs a separate reviewer (see "Long and short text" in `SKILL.md`), give your revision to one reviewer as in `references/review.md`, once. Fix only the sentences behind the misreads, inconsistencies, and gaps it reports; this does not count as a second pass over the whole text. Run more rounds only if the user asks. When a later round flags a place you already fixed, write that sentence again as `references/review.md` describes, with the facts, certainty, and register of the original.
+- When the text needs a separate reviewer (see "Long and short text" in the skill's main file), give your revision to one reviewer as in `references/review`, once. Fix only the sentences behind the misreads, inconsistencies, and gaps it reports; this does not count as a second pass over the whole text. Run more rounds only if the user asks. When a later round flags a place you already fixed, write that sentence again as `references/review` describes, with the facts, certainty, and register of the original.
 - If layer 1 is empty (no point, no evidence), say so before polishing sentences.
-- Compare the two versions before handing off. Rewriting loses facts most often where it removes triplets, modifiers, bold, or hedges. List these items in the original and in the revision, with a search tool as in `references/counting.md`, and check that each one survived:
+- Compare the two versions before handing off. Rewriting loses facts most often where it removes triplets, modifiers, bold, or hedges. List these items in the original and in the revision, with a search tool as in `references/counting`, and check that each one survived:
   - numbers, dates, versions, and units
   - names, identifiers, code, file paths, and links
   - quotations
