@@ -42,11 +42,11 @@ For commit messages, pull request descriptions, incident postmortems, design doc
 - A decision is a choice you own. A fact must be true. Never decide a fact: do not fill a gap with a plausible example, anecdote, number, or source.
 - Do not invent the missing part. Mark it as `[needs confirmation: what]`, written in the language of the text (`[확인 필요: …]` in Korean, `[要確認: …]` in Japanese), and list the marks in one line at the end of your reply, outside the text. Text that will be used as written (a runbook, a commit message, a tool description) must not carry the list or your editor's notes: the reader would take them as part of it.
 - For every question or mark, say who can answer and what stays blocked until they do. Give a date only when the source has a schedule to derive it from.
-- Whether to decide a gap yourself or ask the reader, and whether to ask before writing, is in `references/write.md`.
+- Whether to decide a gap yourself or ask the reader, and whether to ask before writing, is in `references/write`.
 
 ### Long and short text
 
-The size of the text decides three things: whether you ask before writing, whether you show an outline first (new text only), and whether a separate reader tests the text (step 7 of `references/write.md`).
+The size of the text decides three things: whether you ask before writing, whether you show an outline first (new text only), and whether a separate reader tests the text (step 7 of `references/write`).
 
 - **Long text** has five or more blocks of prose (a paragraph, a list, or a table is one block; fenced code does not count), or two or more section headings below the title. Design docs, specs, proposals, and articles are usually long.
 - **Short text** is everything else. Messages, email, commit messages, short answers, and summaries are usually short.
@@ -134,19 +134,19 @@ Text you hand off stays in docs, chat, and repos and becomes source material for
 
 ## Workflow
 
-The layers say what to check. The steps for each job are in its own file: read that file before you start.
+The layers say what to check. The steps for each job are in its own file: read that file before you start. Where a file name in this skill has no extension, the file is still Markdown, like every file in `references/`.
 
-- **Writing new text**: `references/write.md`
-- **Revising existing text**: `references/revise.md`. Two rules come first:
+- **Writing new text**: `references/write`
+- **Revising existing text**: `references/revise`. Two rules come first:
   - Do not change facts, certainty level, register or politeness level (e.g., `です・ます` vs `だ・である`, `~합니다` vs `~해요` vs `~이다`), or the author's voice. Turning "will discuss next week" into "agreed" or "unverified hypothesis" into "strongly suspected" is a factual error. Do not touch sentences that have no problem.
   - Do not supply information the original lacks (actor, number, source). For long text, ask the author. For short text, or when the author cannot answer, mark `[needs confirmation]`.
-- **Diagnosis only**, when you review a text without rewriting it: `references/diagnose.md`
+- **Diagnosis only**, when you review a text without rewriting it: `references/diagnose`
 - **Checking a set of documents**: `references/sets.md`. It builds an inventory of each document and compares the documents item by item, so the result says where they disagree, not which one is right.
 
 Two more files serve these jobs:
 
-- `references/review.md`: the separate reviewer that writing (step 7) and revising call for. Diagnosis only does not call for one.
-- `references/counting.md`: how to count layer-3 patterns with a search tool.
+- `references/review`: the separate reviewer that writing (step 7) and revising call for. Diagnosis only does not call for one.
+- `references/counting`: how to count layer-3 patterns with a search tool.
 
 ## Limits
 

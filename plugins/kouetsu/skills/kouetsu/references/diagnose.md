@@ -1,6 +1,6 @@
 # Diagnosis only
 
-For reviewing a text without rewriting it. The tags refer to the layers in `SKILL.md`.
+For reviewing a text without rewriting it. The tags refer to the layers in the skill's main file.
 
 - Number the sentences before tagging: `[S1]`, `[S2]`, and so on. Write the numbered text out before tagging. Refer to sentences by number, and take the total from the last number, not from an estimate.
 - Report by layer, layer 1 first. For a genre covered by `references/genres.md`, check its items and tag a missing one `[blindspot]`.
