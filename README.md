@@ -118,7 +118,7 @@ Claude does not fill a gap in the material with a plausible example or number. I
 
 ### Revise
 
-Ask Claude to revise an existing text with kouetsu. Example: "Revise this report with kouetsu." Claude keeps the facts, the level of certainty, the register, and the author's voice, and changes only the sentences that fail a check. It does not supply an actor, a number, a source, or a promise the original lacks: it asks the author in its reply, and marks the gap inside the text only when the reader cannot act without it.
+Ask Claude to revise an existing text with kouetsu. Example: "Revise this report with kouetsu." Claude keeps what the original says: facts, numbers, negations, certainty, and commitments. It changes how the original says it when the reader gains: it splits the text under headings, turns items into a list, reorders, cuts a sentence that carries nothing, and adds a few words that say what a term means for a reader who may not know it. It does not supply an actor, a number, a source, a cause, a forecast, an evaluation, or a promise the original lacks: it asks the author in its reply, and marks the gap inside the text only when the reader cannot act without it.
 
 After revising, Claude compares the result with the original and checks that each number, name, identifier, quotation, negation, and hedge survived. It revises in one pass. When the text has no point or no evidence at all, Claude says so before polishing sentences.
 

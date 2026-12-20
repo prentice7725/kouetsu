@@ -7,7 +7,7 @@ kouetsu has Claude check prose that other people will read: content first, then 
 Ask in plain words, and name the skill when you want to be sure it runs:
 
 - Write: "Write the PR description for this branch."
-- Revise: "Revise this report with kouetsu." Claude keeps facts, certainty, register, and the author's voice, and compares the two versions before handing over.
+- Revise: "Revise this report with kouetsu." Claude keeps facts, numbers, negations, certainty, and commitments, restructures where the reader gains, and compares the two versions before handing over.
 - Diagnose: "Diagnose this spec with kouetsu." Claude rewrites nothing and reports the few problems that cost the reader most, the costliest first.
 - Check documents against each other: "Check that the docs in this folder agree." A second skill in this plugin, kouetsu-sets, reports where they disagree, not which one is right.
 

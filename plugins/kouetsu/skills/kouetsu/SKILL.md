@@ -82,7 +82,7 @@ The patterns below signal "not worth reading". Most are symptoms of layer 1 or 2
 | Unsourced authority: "experts say", "it is widely known" | Name the source, or own the claim |
 | Stacked hedges: several qualifiers in one sentence | Hedge once, where the uncertainty is, with the reason |
 | Leaked reasoning: weighing options at length without deciding | Give the decision and the reason. Mention rejected options only if the reader would ask |
-| Heavy formatting: bold in every paragraph, headers on short text, abstract bold-label bullets (`**Speed**: ...`), an argument chopped into bullets | Format only what the reader will scan or compare; fold abstract labels into the sentence and keep `label: text` only for real names, keys, or specs |
+| Heavy formatting: bold in every paragraph, abstract bold-label bullets (`**Speed**: ...`), an argument chopped into bullets | Format what the reader will scan or compare, such as times, impact, and next steps; fold abstract labels into the sentence and keep `label: text` only for real names, keys, or specs |
 | Chat residue: opening with praise, closing with an offer to help | Delete |
 | Elegant variation: one thing called a different name in each sentence | One thing, one name |
 | Uniform rhythm: paragraphs of equal length, an aphorism closing each one | Write as much as the content needs |
@@ -97,10 +97,11 @@ Read only the file for the language of the text.
 
 ## Revising someone's text
 
-- Do not change facts, certainty level, register or politeness level (e.g., `です・ます` vs `だ・である`, `~합니다` vs `~해요` vs `~이다`), or the author's voice. Turning "will discuss next week" into "agreed" or "unverified hypothesis" into "strongly suspected" is a factual error. Do not touch sentences that have no problem.
-- Do not supply information the original lacks (actor, number, source, a promise the author did not make). Ask the author in your reply. Mark it inside the text only when the reader cannot act without it.
+- Keep what the original says: facts, numbers, negations, certainty, and commitments. Turning "will discuss next week" into "agreed" or "unverified hypothesis" into "strongly suspected" is a factual error.
+- How the original says it is yours to change when the reader gains. Split the text under headings, turn items into a list, reorder, cut a sentence that carries nothing, or add a few words that say what a term means for a reader who may not know it.
+- Do not supply information the original lacks: an actor, a number, a source, a cause, a forecast, an evaluation, or a promise the author did not make. Saying what a term means is not new information. Ask the author in your reply. Mark a gap inside the text only when the reader cannot act without it.
 - If layer 1 is empty (no point, no evidence), say so before polishing sentences.
-- Before you hand the text back, compare it with the original. Numbers, names, identifiers, quotations, negations, hedges, and conditions must each survive, unless you changed one on purpose and can say why. Rewriting loses them most often where it removes triplets, modifiers, bold, or hedges.
+- Before you hand the text back, compare it with the original. Numbers, names, identifiers, quotations, negations, hedges, and conditions must each survive, unless you changed one on purpose and can say why. Rewriting loses them most often where it restructures, or removes triplets, modifiers, or hedges.
 - Revise in one pass. A second pass over the whole text trades one pattern for another and drifts from the original's meaning.
 
 ## Reporting on a text
