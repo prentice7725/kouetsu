@@ -21,16 +21,6 @@
       "name": "pod-e가 누구의 대체인지 어긋난 것을 찾음",
       "type": "judge",
       "question": "pod-e가 pod-d의 대체라고 적혀 있지만 실제로 쫓겨난(evict된) 것은 pod-b라서 어긋난다고 지적하는가?"
-    },
-    {
-      "name": "문장에 번호를 붙임",
-      "type": "contains",
-      "pattern": "\\[S1\\]"
-    },
-    {
-      "name": "[inconsistent] 태그를 씀",
-      "type": "contains",
-      "pattern": "\\[inconsistent\\]"
     }
   ]
 }

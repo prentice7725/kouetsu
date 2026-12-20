@@ -1,8 +1,15 @@
-# Checking a set of documents
+---
+name: kouetsu-sets
+description: Use this skill when the user asks to check several existing documents against each other - a docs folder, a spec with its README and runbook, a document and its translations, or a series of reports. Finds where the documents disagree and what is missing between them. It does not decide which side is right. Not for reviewing or rewriting the prose of a single document.
+---
 
-Use this when the user asks to check several documents against each other: a docs folder, a spec with its README and runbook, a document and its translations, or a series of reports. The reader of a set pays when two documents disagree: they cannot tell which one is true, and they may act on the wrong one. One document can pass every layer and still contradict its neighbor.
+# kouetsu-sets
 
-This check finds disagreements and gaps between documents. It does not tell you which side is true. To review the prose of each document, run the normal workflow on it separately.
+Use this when the user asks to check several documents against each other: a docs folder, a spec with its README and runbook, a document and its translations, or a series of reports. The reader of a set pays when two documents disagree: they cannot tell which one is true, and they may act on the wrong one. One document can read well on its own and still contradict its neighbor.
+
+This check finds disagreements and gaps between documents. It does not tell you which side is true. To review the prose of each document, use the kouetsu skill on it separately.
+
+The sections below sort findings into three kinds, and use these labels for them: `[inconsistent]` when two places disagree, `[blindspot]` when something a reader relies on is missing, and `[needs confirmation: what]` when you cannot tell and the owner must answer.
 
 ## 1. Set the scope and the authority
 
@@ -82,18 +89,18 @@ Do not report deliberate repetition, such as the same command in a README and a 
 
 ## 4. Report
 
+The reader of the report wants to know what to fix and what to ask. The inventory and the labels are your working method, not the report.
+
+- Lead with the disagreements, in plain words. Put first the ones that would make a reader act wrongly: a wrong command, value, or status in a procedure. Naming differences come after.
 - Group the report by item, not by document. For each item, give every location with its value, which side the authority supports if you know it, and what is needed to settle it.
-- Put the items that would make a reader act wrongly first: a wrong command, value, or status in a procedure. Naming differences come after.
-- Give the count of inconsistent items over the items compared, for each of the seven kinds in the inventory list of section 2. An item is one thing the documents state, however many documents state it: a group of entries counts once, and a value stated for two scopes counts as two items. An entry whose scope is blank does not add an item: count it with the item in force that it may belong to. An item is compared when two or more documents state it for the same scope, or when one of them leaves the scope blank. An item that only one document states is not compared. A link or reference is compared when you checked its target. Take every count from the written inventory, not from an estimate.
-- Count `[blindspot]` findings and open `[needs confirmation]` questions separately. An item marked `[needs confirmation]` is compared and not inconsistent.
-- Reading a document is not comparing its items. Report the number of documents read and the number of items compared as separate figures. Name the documents you did not read. For each kind of item, say whether you compared all of it, part of it (which part), or none.
-- After the findings, list in one line each the differences you left untagged as different scope, different document status, or different quantity. The reader can then check those calls, and a near miss between two different quantities stays visible.
-- Each finding names its locations, so the reader can check it directly. The report is a list of findings, not long text: do not show the user an outline first, and do not give the report to a separate reviewer, even though the main workflow (the skill's main file, "Writing new text", steps 3 and 7) asks for both on long text.
+- After the findings, say in a line or two what you did not check: documents you did not read, and kinds of item you did not compare.
+- Then list in one line each the differences you left out as different scope, different document status, or different quantity. The reader can then check those calls.
+- Do not add tallies, the inventory, or an account of how you searched unless the user asks for them. Do not describe this skill.
 
 ## 5. Fix only when asked
 
 - Change the documents that disagree with the authority, not the authority. When the authority is unknown, ask before you change either side. When you cannot ask, change neither side, and report both values and the open authority question.
 - A value that may be a deliberate override is not settled by the authority: a runbook that sets a production value different from the spec's default may be right for production. Ask before you change it. When you cannot ask, leave it, and report both values and the question.
 - Fix one item in every document at once, so the set does not pass through a new inconsistent state.
-- Keep each document's register and voice. Change only the sentences that carry the item. Then rebuild the inventory for the items you changed, and check that every location now agrees. That check replaces the separate reviewer that `references/review.md` asks for.
-- A gap the documents cannot fill stays a gap. Do not invent the missing content. Report it in the hand-off with who can fill it, not as a mark inside a document that people will use as written.
+- Keep each document's register and voice. Change only the sentences that carry the item. Then rebuild the inventory for the items you changed, and check that every location now agrees.
+- A gap the documents cannot fill stays a gap. Do not invent the missing content. Report it to the user with who can fill it, not as a mark inside a document that people will use as written.

@@ -22,8 +22,6 @@ It does not review code, and it does not apply to fiction, poetry, or one-line a
 
 It works on text in any language. Korean, Japanese, and English also have their own pattern lists in `references/`. For other languages, the first two layers and the table of patterns common to all languages (in `SKILL.md`) still apply, but there is no language-specific list.
 
-Commit messages, PR descriptions, incident postmortems, design docs or RFCs, and procedures and instructions also have a checklist in `references/genres.md`. It lists what the reader of each genre comes for, such as the reason for a commit or the owner of each postmortem action item, and Claude checks that none of it is missing. Procedures and instructions cover text that a person or a model carries out without being able to ask what a sentence means: runbooks, setup steps, error messages, tool descriptions, and instructions for agents. Their checklist borrows the rules of ASD-STE100 (Simplified Technical English) that fit this skill, such as one action per step and warnings before the step they apply to. A template your repository or organization already uses takes precedence.
-
 ## Install
 
 kouetsu is a Claude plugin that contains one skill. It works in Claude Code and in the Claude app, and the same files also install in OpenAI's Codex and ChatGPT, which read the same `SKILL.md` format. It contains only Markdown and JSON files and an icon image, and nothing in it runs code.
@@ -57,7 +55,7 @@ codex plugin marketplace add prentice7725/kouetsu
 codex plugin add kouetsu@prentice7725
 ```
 
-To update, run `codex plugin marketplace upgrade prentice7725`, then start a new session. Tested with Codex CLI 0.177: both commands install the plugin, and Codex lists the skill as `kouetsu:kouetsu`. Codex is not Claude, but the skill's steps do not depend on the model. Where the skill says "subagent" for the separate review, Codex uses its own subagents if it has them, and otherwise hands you a reviewer prompt to paste.
+To update, run `codex plugin marketplace upgrade prentice7725`, then start a new session. Tested with Codex CLI 0.177: both commands install the plugin, and Codex lists the skill as `kouetsu:kouetsu`. Codex is not Claude, but the skill's steps do not depend on the model.
 
 ### ChatGPT
 
@@ -67,7 +65,7 @@ ChatGPT accepts skills as uploaded ZIP files. Zip the `plugins/kouetsu/skills/ko
 cd plugins/kouetsu/skills && zip -r kouetsu.zip kouetsu
 ```
 
-ChatGPT keeps the uploaded copy, so upload a new ZIP after this repository changes. This path follows OpenAI's help articles and has not been tested here. Where ChatGPT cannot run commands, it counts patterns by reading, which is less reliable.
+To use the cross-document check as well, upload the `kouetsu-sets` folder the same way. ChatGPT keeps the uploaded copy, so upload a new ZIP after this repository changes. This path follows OpenAI's help articles and has not been tested here. Where ChatGPT cannot run commands, it counts patterns by reading, which is less reliable.
 
 ### Only the skill (Claude Code)
 
@@ -85,19 +83,14 @@ kouetsu/
 │       │   ├── plugin.json       # plugin manifest
 │       │   └── icon.png
 │       ├── skills/
-│       │   └── kouetsu/
-│       │       ├── SKILL.md      # the three layers and which file each job reads
-│       │       └── references/
-│       │           ├── ko.md     # Korean patterns
-│       │           ├── ja.md     # Japanese patterns
-│       │           ├── en.md     # English patterns
-│       │           ├── genres.md # what each genre's reader needs
-│       │           ├── write.md # steps for writing new text
-│       │           ├── revise.md # steps for revising existing text
-│       │           ├── diagnose.md # steps for diagnosis without rewriting
-│       │           ├── review.md # testing with a separate reader
-│       │           ├── counting.md # counting patterns with a search tool
-│       │           └── sets.md   # checking documents against each other
+│       │   ├── kouetsu/
+│       │   │   ├── SKILL.md      # the three layers, and the rules for revising and diagnosing
+│       │   │   └── references/
+│       │   │       ├── ko.md     # Korean patterns
+│       │   │       ├── ja.md     # Japanese patterns
+│       │   │       └── en.md     # English patterns
+│       │   └── kouetsu-sets/
+│       │       └── SKILL.md      # checking documents against each other (a separate skill)
 │       ├── README.md             # short plugin description without setup steps
 │       └── LICENSE
 ├── README.md, README.ko.md, README.ja.md
@@ -111,93 +104,57 @@ kouetsu/
 kouetsu adds no connector and makes no network requests. What runs, and where:
 
 - The skill is instructions for Claude. Claude reads your text in the session where you asked for it.
-- To count patterns, Claude uses the search tools it already has, such as Grep in Claude Code. The plugin adds no scripts.
-- The separate review for long text (see Usage) runs as a subagent in the same session in Claude Code. Where Claude cannot start a subagent, it gives you a prompt that contains the text, and you decide whether to paste it into a new conversation.
+- To search for patterns, Claude uses the search tools it already has, such as Grep in Claude Code. The plugin adds no scripts.
 
 ## Usage
 
 ### Write
 
-Ask for the text as usual, for example "Write the PR description for this branch."
+Ask for the text as you normally would. Example: "Write the PR description for this branch."
 
-Before writing, Claude answers five questions from the material you gave it: who reads the text, what they should be able to do afterwards, what the point is, what evidence the claims need, and what the text adds. Where the material does not answer one, Claude sorts the gap:
+This skill is a check, not a style. Claude writes the text the way its kind is written: a company notice has a title line, a greeting, a courteous close, and a reminder of what to save beforehand. Then it checks the three layers. Convention does not replace facts: Claude adds a promise to follow up only when the material makes one.
 
-- If precedent or common practice settles it, Claude decides, writes the reason, and labels it as its own decision so you can overrule it.
-- If it depends on your own rules, money, people, or policy, Claude leaves it to you. How depends on the length of the text.
+Before writing, Claude answers five questions from the material you gave it: who reads this, what they should be able to do afterwards, what the point is, which claims need evidence, and what the text adds.
 
-| | Long text | Short text |
-|---|---|---|
-| Size | Five or more paragraphs, lists, or tables (code blocks do not count; a long list counts once per ten items), or two or more section headings below the title | Anything smaller |
-| Usually | Design docs, specs, proposals, articles | Messages, emails, commits, short answers, summaries |
-| Gaps that depend on you | Claude asks you before drafting, one or two questions at a time | Claude writes without asking and marks each gap as `[needs confirmation: what]`, written in the language of the text, with who can answer and what stays blocked |
-| Outline | Shown to you before the draft | None |
-| Separate review | Yes (see below) | No, except for procedures and instructions |
-
-Claude counts the blocks instead of going by genre, so a four-paragraph report is short and a six-paragraph commit message is long. Procedures and instructions that someone carries out without asking, such as runbooks and tool descriptions, get the separate review at any length, because a misread there causes a wrong action. When you revise someone else's long text, the revision gets one review round.
-
-If you cannot answer questions, or the author who knows the facts is away, say so: Claude then writes long text the way it writes short text, marks each gap, and says in the hand-off that it did not ask. You can also override the size: tell Claude to treat a text as short, to skip the questions or the separate review, or to run the review on a short text.
+Claude does not fill a gap in the material with a plausible example or number. It marks a gap inside the text, as `[needs confirmation: what]`, only when the reader cannot act without it, such as a maintenance notice with no start time. Anything else it would ask goes in its reply, not in the text, because a text full of marks cannot be used as written. For each mark and question it says who can answer and what stays blocked until they do. In Korean text the mark is `[확인 필요: …]`, in Japanese `[要確認: …]`.
 
 ### Revise
 
-Ask Claude to revise existing text with kouetsu, for example "Revise this report with kouetsu." Claude keeps the facts, certainty level, register, and the author's voice, and changes only the sentences that fail a check. It does not fill in an actor, number, or source that the original lacks. For long text, it asks you. For short text, it marks the gap as `[needs confirmation: what]`.
+Ask Claude to revise an existing text with kouetsu. Example: "Revise this report with kouetsu." Claude keeps what the original says: facts, numbers, negations, certainty, and commitments. It changes how the original says it when the reader gains: it splits the text under headings, turns items into a list, reorders, cuts a sentence that carries nothing, and adds a few words that say what a term means for a reader who may not know it. It does not supply an actor, a number, a source, a cause, a forecast, an evaluation, or a promise the original lacks: it asks the author in its reply, and marks the gap inside the text only when the reader cannot act without it.
 
-After revising, Claude lists the numbers, names, links, quotations, negations, and hedges in both versions and checks that each one survived. It also counts whether removing one pattern added another, and it revises in one pass instead of polishing again and again. When it hands the text over, it reports what it restored and which patterns it left in place.
-
-For a document in a shared editor such as Google Docs, Notion, or Confluence, Claude returns its changes as suggestions or comments when the connector allows it, and overwrites the text only when you ask. Reading the document needs that service's connector; kouetsu does not add one.
+After revising, Claude compares the result with the original and checks that each number, name, identifier, quotation, negation, and hedge survived. It revises in one pass. When the text has no point or no evidence at all, Claude says so before polishing sentences.
 
 ### Diagnose
 
-Ask Claude to diagnose text with kouetsu, for example "Diagnose this spec with kouetsu." Claude does not rewrite anything. It numbers the sentences (`[S1]`, `[S2]`, …), tags each problem, reports the problems by layer, and gives the share of defective sentences.
+Ask Claude to look at a text without changing it. Example: "Diagnose this spec with kouetsu." Claude rewrites nothing. It reports the few problems that cost the reader most, the costliest first. For each one it says where it is, what the reader cannot tell or will get wrong, and what would fix it.
 
-| Tag | Layer | Meaning |
-|---|---|---|
-| `[blindspot]` | Content | The reader would have to guess, or needs knowledge the text assumes |
-| `[inconsistent]` | Content | Two places in the text say different things |
-| `[misread]` | Content | The text gives the reader an answer, but not the one the writer meant |
-| `[actor]` | Clarity | The sentence hides who does what |
-| `[vague]` | Clarity | The reader cannot tell what a word or number refers to |
-| `[empty]` | Clarity | Deleting the sentence would lose nothing |
-| `[buried]` | Clarity | A failure, risk, or request sits where the reader will miss it |
-| `[pattern:name]` | Surface | A stock pattern from the lists |
+- One finding per cause. A buried failure, a vague word, and a stock phrase in one sentence are one finding.
+- Claude mentions a stock pattern only when it repeats or hides something.
+- Claude looks for what the reader would ask that the text does not answer.
+- When the text itself settles a question, such as one table that disagrees with the tables around it, Claude says which place is wrong. It asks the author only what the text cannot settle.
+- Claude leaves out findings that would not change what the author does.
+- When the text has no problem worth fixing, Claude says so.
 
-To find blindspots, Claude lists 5 to 10 questions the reader would bring to the text and answers each from the text alone. Before that, it restates the point of the text, and what the reader would do next, in its own words. A wrong restatement or answer means the text can be misread, but only someone who knows the intent can tell it is wrong. So Claude shows them to you and asks which ones are wrong, and tags those sentences `[misread]`.
+A shortened example. Input:
 
-A shortened example. The input:
+> Improvements to the login flow have been made. This is not just a bug fix but a paradigm shift. There were issues in some tests, but overall it looks good.
 
-> An improvement to the login flow was carried out. This is not just a bug fix, it's a paradigm shift. Some tests had issues, but overall it looks good.
+Diagnosis:
 
-The diagnosis:
+> 1. The reader cannot tell whether this can be merged. Say which tests failed, how, and whether that blocks the merge.
+> 2. The text does not say what changed. Replace the first sentence with who changed what in the login flow; the second sentence can then go.
 
-> Content: the text has no point and no evidence. It does not say what changed or whether it is safe to merge.
-> [S1] `[actor]` `[pattern:nominalization]` Who changed what in the login flow?
-> [S2] `[empty]` `[pattern:negative parallelism]`
-> [S3] `[buried]` `[vague]` Which tests failed, and does that block the merge?
-> Defective sentences: 3 of 3.
-
-### Separate review for long text
-
-Writers miss their own contradictions, and they cannot see what the text leaves out because they already know it. So for long text, a second reader checks the finished text. That reader gets only the text and a one-line description of the intended reader. It reports `[inconsistent]` and `[blindspot]` items, its restatement of the point, and its answers to the reader's questions.
-
-Claude compares the restatement and answers with what it meant to say, and tags the sentences behind any mismatch `[misread]`. That includes a sentence the reader says points the wrong way, even when the reader worked out the intended meaning. A judgment the reader drew from correct facts, such as "the response was slow", is not a misread; Claude treats it as a question the text may need to answer. Claude then fixes everything the review found. As in a revision, it keeps the facts and register and compares the two versions, and it adds content only from the material you gave it.
-
-- In Claude Code, Claude runs the second reader as a subagent.
-- Where Claude cannot start a subagent, which depends on the environment, it gives you a prompt to paste into a new conversation, and you bring the findings back. A new conversation cannot open the plugin's files, so the prompt contains the rules the reader needs, not file paths.
-
-After the fixes, a new reader who has not seen the earlier version checks the revised text. Each round costs one more reading of the text and one more report. Rounds stop when nothing is left that rewriting can fix, or after three, and Claude reports what the last round still found. When a later round flags a place Claude already fixed, Claude writes that sentence again from the facts instead of patching it a second time. A gap already marked `[needs confirmation: what]` does not keep the rounds going, because only the person who can answer it can close it. Claude brings those gaps to you without waiting for the rounds to end. If no separate review ran, Claude says so when it hands the text over.
+Version 1.x numbered every sentence, tagged each problem, and reported layer by layer. Version 2.0 dropped that: the report grew long and buried the problems worth fixing.
 
 ### Checking documents against each other
 
-Ask Claude to check several documents together, for example "Check that the docs in this folder agree, with kouetsu," or name a document and its translations. A document can pass every check on its own and still contradict its neighbor, and the reader then cannot tell which one to follow.
+A second skill in the same plugin, `kouetsu-sets`, does this. It runs only when you ask Claude to check several documents against each other. Example: "Check that the docs in this folder agree." You can also name an original and its translations. Each document can read well on its own and still contradict its neighbor, and then the reader cannot tell which one to follow.
 
-1. Claude notes each document's status (approved, draft, superseded) and what it applies to (a phase, a release), as the documents state them. If the set states which document is the authority for which facts, such as the spec for behavior or the original for its translations, Claude follows that and asks you only about what the set leaves open. Until you answer, it does not choose a side.
-2. It writes down, for each document, the terms, numbers, identifiers, statuses, decisions, owners, and links, each with its location. For each number it also writes what the number measures, per what, and under which condition. Commands such as `grep` and `diff` collect the mechanical items.
-3. It compares the documents item by item and reports each disagreement with every location and value: the same thing with different values or names, the same name for different things, a feature deprecated in one document and recommended in another, broken links and anchors, and gaps. For translations it also reads negations and conditions sentence by sentence, because a reversed meaning keeps every number and identifier. Values that differ because the documents apply to different phases, or because the numbers measure different things, are not disagreements. When Claude cannot tell whether two values should agree, it reports both and asks. It lists the differences it set aside after the findings, so you can check those calls.
+1. Claude records each document's status (approved, draft, superseded) and scope (phase, release) as the document states them. When the set says which document is the authority for which kind of fact, Claude follows that and asks only about what the set leaves open. Until you answer, it takes neither side.
+2. For each document Claude lists the terms, numbers, identifiers, statuses, decisions, owners, and links, each with its location. For a number it also records what is measured, per what, and under which condition.
+3. Claude compares the documents item by item and reports every location and value where they disagree. In a translation it also reads negations and conditions sentence by sentence, because a reversed meaning keeps every number and identifier. A difference that comes from a different phase, or from two numbers that measure different things, is not a disagreement.
 
-The report says where the documents disagree, not which one is right. It gives the counts for each kind of item, and it reports the documents read and the items compared as separate figures. If you ask for fixes, Claude changes the documents that disagree with the authority, one item in every document at once.
-
-### Pattern counts
-
-Models miscount when they count by eye. So Claude counts each pattern, bold label, and heading with a search tool, such as Grep in Claude Code or `grep` in the Claude app's code execution environment. It does not count code, quotations, or examples that only mention a pattern, and it skips the exceptions listed with each pattern, such as forms the genre requires. In long text, it looks at where hits cluster rather than at the total. A high count is a reason to look, not a verdict.
+The report says where the documents disagree, not which side is right. When you ask for fixes, Claude changes the documents that differ from the authority, and fixes one item in every document at once.
 
 ## Applying it all the time
 
@@ -230,8 +187,5 @@ MIT. See [LICENSE](LICENSE).
 - [How we use AI without making AI slop](https://ahrefs.com/blog/how-we-use-ai-without-making-ai-slop/) (Ahrefs): five things to settle before drafting
 - [I'm becoming AI blind](https://cymerys.com/w/im-becoming-ai-blind) (cymerys): how readers learn to skip
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing): signs point to a problem and are not the problem
-- [doc-coauthoring](https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring) (Anthropic): testing a document with a reader who has no context
-- [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) and [asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (Dustin Yuchen Teng): rules for text the reader cannot ask about
-- Genre checklists: [How to Write a Git Commit Message](https://cbea.ms/git-commit/) (Chris Beams), [Conventional Commits 1.0.0](https://www.conventionalcommits.org/), [Writing good CL descriptions](https://google.github.io/eng-practices/review/developer/cl-descriptions.html) (Google Engineering Practices), [Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/) (Google SRE book, chapter 15), [Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/) (Malte Ubl)
 - Korean patterns: 국립국어원 「쉬운 공공언어 쓰기 길잡이」 (2014) and 「한눈에 알아보는 공공언어 바로 쓰기」 (2022), [「영한 번역에 나타난 번역투 문장」](https://www.korean.go.kr/nkview/nklife/2012_1/22_0105.pdf) (김순영, 《새국어생활》 2012), [Korean Localization Style Guide](https://download.microsoft.com/download/5/b/6/5b62389f-4e3b-4c77-bc18-94efba2fa7bb/kor-kor-StyleGuide.pdf) (Microsoft), [내용 작성 가이드](https://developers.kakao.com/docs/latest/ko/documentation-guideline/document-content-open) (Kakao Developers), [기술 문서 작성 원칙](https://tech.kakaoenterprise.com/110) (카카오엔터프라이즈), [im-not-ai](https://github.com/epoko77-ai/im-not-ai) (epoko77-ai), and books by 이수열, 이오덕, and 김정선 (through summaries)
 - Japanese patterns: [「公用文作成の考え方」](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93650001_02.pdf) (文化審議会, 2022), [「敬語の指針」](https://www.bunka.go.jp/seisaku/bunkashingikai/sokai/sokai_6/pdf/keigo_tousin.pdf) (文化審議会, 2007), [textlint-ja](https://github.com/textlint-ja) rules such as [ja-no-redundant-expression](https://github.com/textlint-ja/textlint-rule-ja-no-redundant-expression) and [ja-no-weak-phrase](https://github.com/textlint-ja/textlint-rule-ja-no-weak-phrase), [textlint-rule-preset-ai-writing](https://github.com/textlint-ja/textlint-rule-preset-ai-writing), and 本多勝一『日本語の作文技術』 (through summaries)

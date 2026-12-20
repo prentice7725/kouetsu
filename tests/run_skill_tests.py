@@ -20,16 +20,14 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILL_DIR = os.path.join(ROOT, "plugins", "kouetsu", "skills", "kouetsu")
+SKILLS_DIR = os.path.join(ROOT, "plugins", "kouetsu", "skills")
 CASES = os.path.join(ROOT, "tests", "skill_cases")
 
 # 스킬은 검색 도구로 세라고 하므로, 읽기만 하는 명령은 묻지 않고 쓰게 둔다
 READ_ONLY_COMMANDS = ["grep", "rg", "wc", "sort", "uniq", "cat", "head", "tail"]
 
-SKILL_PROMPT = (
-    "먼저 {skill} 파일을 읽고, 그 스킬의 지시에 따라 아래 일을 해 줘. "
-    "스킬이 읽으라고 하는 참조 파일은 같은 폴더의 references/ 아래에 있어.\n\n{task}"
-)
+SKILL_PROMPT = "먼저 {skill} 파일을 읽고, 그 스킬의 지시에 따라 아래 일을 해 줘.{references}\n\n{task}"
+REFERENCES_NOTE = " 스킬이 읽으라고 하는 참조 파일은 같은 폴더의 references/ 아래에 있어."
 
 JUDGE_PROMPT = """아래 <결과>는 어떤 글을 검토하거나 다듬은 결과물이다. 질문마다 <결과>에 적힌 내용만 보고 답하라.
 <결과>가 그 점을 분명히 적었을 때만 "yes"이고, 적지 않았거나 애매하면 "no"다.
@@ -117,8 +115,12 @@ def run_case(case, condition, run_dir, args):
     if args.model:
         options += ["--model", args.model]
     if condition == "skill":
-        prompt = SKILL_PROMPT.format(skill=os.path.join(SKILL_DIR, "SKILL.md"), task=task)
-        options += ["--add-dir", SKILL_DIR]
+        # 사례가 쓸 스킬. 적지 않으면 kouetsu다
+        skill_dir = os.path.join(SKILLS_DIR, case.get("skill", "kouetsu"))
+        # 참조 폴더가 없는 스킬에 그 폴더를 말하면, 결과물이 "폴더가 없었다"는 말을 싣는다
+        note = REFERENCES_NOTE if os.path.isdir(os.path.join(skill_dir, "references")) else ""
+        prompt = SKILL_PROMPT.format(skill=os.path.join(skill_dir, "SKILL.md"), references=note, task=task)
+        options += ["--add-dir", skill_dir]
     else:
         prompt = task
 
