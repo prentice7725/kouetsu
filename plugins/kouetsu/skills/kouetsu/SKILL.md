@@ -1,6 +1,6 @@
 ---
 name: kouetsu
-description: Use this skill whenever you draft, rewrite, or review prose that other people will read, even if the user does not name it - PR descriptions, commit messages, READMEs, design docs, specs, RFCs, incident postmortems, runbooks, error messages, tool descriptions, reports, proposals, emails, team updates, and articles. Also checks a set of documents against each other, such as a docs folder or a document and its translations. Not for code, fiction, or one-line answers. Checks content ownership, sentence clarity, and skip-triggering stock patterns, in that order, so the reader does not pay for effort the writer saved. Includes Korean, Japanese, and English patterns.
+description: Use this skill whenever you draft, rewrite, or review prose that other people will read, even if the user does not name it - PR descriptions, commit messages, READMEs, design docs, specs, RFCs, incident postmortems, runbooks, error messages, tool descriptions, reports, proposals, emails, team updates, and articles. Not for code, fiction, or one-line answers. Checks content ownership, sentence clarity, and skip-triggering stock patterns, in that order, so the reader does not pay for effort the writer saved. Includes Korean, Japanese, and English patterns.
 ---
 
 # kouetsu
@@ -17,14 +17,6 @@ So check three layers in order. Fixing a lower layer is pointless while the one 
 2. **Clarity**: can each sentence be read without decoding?
 3. **Surface**: are there stock patterns that make the reader skip before reading?
 
-## Scope
-
-- Applies to text people read: docs, reports, messages, email, articles, summaries, answers, and text around code such as commit messages, PR descriptions, and READMEs. Also applies to text a person or a model acts on without being able to ask: runbooks, error messages, tool descriptions, and instructions for agents.
-- Also applies to a set of documents checked against each other: a docs folder, a spec with its README and runbook, or a document and its translations. Read `references/sets.md`.
-- Does not review code itself (structure, quality, commented-out code).
-- Does not apply to fiction or poetry.
-- Apply in the language of the text. For layer 3, read the reference file for that language.
-
 ## Layer 1: Content
 
 Before writing, answer five questions in one line each.
@@ -35,26 +27,10 @@ Before writing, answer five questions in one line each.
 - **Evidence**: which claims need a source, data, or a run result? Do you have it?
 - **Addition**: what does this add beyond what the reader knows or could search for?
 
-For commit messages, pull request descriptions, incident postmortems, design docs or RFCs, and procedures and instructions (runbooks, setup steps, error messages, tool descriptions, instructions for agents), also read `references/genres.md`. It lists what the reader of each genre comes for.
-
-### When an answer is missing
-
 - A decision is a choice you own. A fact must be true. Never decide a fact: do not fill a gap with a plausible example, anecdote, number, or source.
-- Do not invent the missing part. Mark it as `[needs confirmation: what]`, written in the language of the text (`[확인 필요: …]` in Korean, `[要確認: …]` in Japanese), and list the marks in one line at the end of your reply, outside the text. Text that will be used as written (a runbook, a commit message, a tool description) must not carry the list or your editor's notes: the reader would take them as part of it.
+- Do not invent the missing part. When the reader cannot act without it (a maintenance notice with no start time), mark it in the text as `[needs confirmation: what]`, written in the language of the text (`[확인 필요: …]` in Korean, `[要確認: …]` in Japanese). A mark makes the text unusable until someone answers it, so keep marks to those gaps. Everything else you would ask goes in your reply, outside the text. Do not add a sentence to the text in order to mark it.
+- List the marks in one line at the end of your reply. Text that will be used as written (a runbook, a commit message, a tool description) must not carry the list or your editor's notes: the reader would take them as part of it.
 - For every question or mark, say who can answer and what stays blocked until they do. Give a date only when the source has a schedule to derive it from.
-- Whether to decide a gap yourself or ask the reader, and whether to ask before writing, is in `references/write`.
-
-### Long and short text
-
-The size of the text decides three things: whether you ask before writing, whether you show an outline first (new text only), and whether a separate reader tests the text (step 7 of `references/write`).
-
-- **Long text** has five or more blocks of prose (a paragraph, a list, or a table is one block; fenced code does not count), or two or more section headings below the title. Design docs, specs, proposals, and articles are usually long.
-- **Short text** is everything else. Messages, email, commit messages, short answers, and summaries are usually short.
-- Count the original when you revise, and the text you plan when you write. The title is the first heading and is not a block. A block quote is a block. A sentence that introduces a list or table belongs to that block. A paragraph that holds only a mark does not count. A list or table counts as one block for every ten items or rows, so a 30-step list is three blocks.
-- Count the blocks; do not decide by genre. A report of four paragraphs is short, and a commit message of six paragraphs is long. When the user says to treat a text as long or short, or to skip or add a step, do what the user says.
-- A procedure or instruction that a person or a model carries out without asking (a runbook, setup steps, a tool description, instructions for an agent) gets the separate reader of step 7 at any length, because a misread there causes a wrong action. In every other way it follows its size.
-
-### Rules
 
 - Separate what was verified from what was not. Do not mix what you ran, what you only read, and what you inferred.
 - If there is nothing to add, write less or do not write. Do not cover a gap with volume.
@@ -72,7 +48,6 @@ Ask three questions of every sentence.
 - Avoid passives with no actor. "The cache was changed to be invalidated" → "`save()` invalidates the cache right after writing"
 - Do not use abstract nouns as subjects, or give tools and concepts intent or emotion ("the guideline demands discipline"). The subject is the real actor: a person, team, function, or system performing an observable action.
 - Leave the sentence alone when the actor truly does not matter or the order is deliberate emphasis. In languages that naturally drop repeated subjects (such as Korean and Japanese), omit an actor that is already unambiguous from the previous sentence; name it again only when the actor changes or responsibility would otherwise blur.
-- In a blameless postmortem, name actors by role or system ("the on-call engineer", "the deploy pipeline"), not by person.
 - Name only actors the source states. If the source does not say who acts, do not infer one, even when the guess is plausible. Ask, or mark it `[needs confirmation]`.
 
 ### Does the reader know what every term refers to?
@@ -119,34 +94,25 @@ Read only the file for the language of the text.
 - Japanese: `references/ja.md`
 - English: `references/en.md`
 
-## Handing off
+## Revising someone's text
 
-When passing the result to a person or another agent, add:
+- Do not change facts, certainty level, register or politeness level (e.g., `です・ます` vs `だ・である`, `~합니다` vs `~해요` vs `~이다`), or the author's voice. Turning "will discuss next week" into "agreed" or "unverified hypothesis" into "strongly suspected" is a factual error. Do not touch sentences that have no problem.
+- Do not supply information the original lacks (actor, number, source, a promise the author did not make). Ask the author in your reply. Mark it inside the text only when the reader cannot act without it.
+- If layer 1 is empty (no point, no evidence), say so before polishing sentences.
+- Before you hand the text back, compare it with the original. Numbers, names, identifiers, quotations, negations, hedges, and conditions must each survive, unless you changed one on purpose and can say why. Rewriting loses them most often where it removes triplets, modifiers, bold, or hedges.
+- Revise in one pass. A second pass over the whole text trades one pattern for another and drifts from the original's meaning.
 
-- what you verified directly and what you could not
-- the points where the reader must decide, and what they need to decide
-- the boundary between material the user gave you and what you added (especially if the user will publish under their own name)
-- the list of remaining `[needs confirmation]` marks
-- when the text needed a separate reviewer (see "Long and short text"), whether one checked consistency and gaps, how many rounds ran, what the last round still found, and which places more than one round flagged
-- for revisions, what the before/after comparison found: items you restored, changes you made on purpose, and patterns you left in place
+## Reporting on a text
 
-Text you hand off stays in docs, chat, and repos and becomes source material for the next text. Wrong or empty sentences get copied from there.
+When the user asks you to review a text without rewriting it, the report has a reader too: the author, who wants to know what to fix.
 
-## Workflow
-
-The layers say what to check. The steps for each job are in its own file: read that file before you start. Where a file name in this skill has no extension, the file is still Markdown, like every file in `references/`.
-
-- **Writing new text**: `references/write`
-- **Revising existing text**: `references/revise`. Two rules come first:
-  - Do not change facts, certainty level, register or politeness level (e.g., `です・ます` vs `だ・である`, `~합니다` vs `~해요` vs `~이다`), or the author's voice. Turning "will discuss next week" into "agreed" or "unverified hypothesis" into "strongly suspected" is a factual error. Do not touch sentences that have no problem.
-  - Do not supply information the original lacks (actor, number, source). For long text, ask the author. For short text, or when the author cannot answer, mark `[needs confirmation]`.
-- **Diagnosis only**, when you review a text without rewriting it: `references/diagnose`
-- **Checking a set of documents**: `references/sets.md`. It builds an inventory of each document and compares the documents item by item, so the result says where they disagree, not which one is right.
-
-Two more files serve these jobs:
-
-- `references/review`: the separate reviewer that writing (step 7) and revising call for. Diagnosis only does not call for one.
-- `references/counting`: how to count layer-3 patterns with a search tool.
+- The layers are the order in which you check, not the outline of the report. Lead with the few problems that cost the reader most, the costliest first. For each, say where it is, what the reader cannot tell or will get wrong, and what would fix it.
+- One finding per cause. A buried failure, a vague word, and a stock phrase in one sentence are one finding. Do not go through the text sentence by sentence, and do not list surface patterns one by one: mention a pattern only when it repeats or hides something.
+- Ask what the reader would ask that the text does not answer. Those gaps usually matter more than any single sentence.
+- When the text itself settles a question (one table disagrees with the three around it, a total does not match its parts), say which place is wrong and what the fix is. Keep questions for the author to what the text cannot settle.
+- Stop where the next finding would not change what the author does. Three errors followed by five suggestions are harder to act on than the three errors alone.
+- When the text has no problem worth fixing, say so. Do not make up findings to fill a report.
+- Do not describe this skill, its layers, or your procedure. Do not judge whether the text "looks AI-written": this skill measures reader cost, not origin.
 
 ## Limits
 

@@ -13,6 +13,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REFERENCES = os.path.join(ROOT, "plugins", "kouetsu", "skills", "kouetsu", "references")
+# 참조 파일이 아닌 곳에 패턴이 있는 경우: 시험 파일 이름 → 패턴이 적힌 파일
+OTHER_FILES = {"sets": os.path.join(ROOT, "plugins", "kouetsu", "skills", "kouetsu-sets", "SKILL.md")}
 FIXTURES = os.path.join(ROOT, "tests", "patterns")
 
 # 코드 스팬: 백틱 두 개로 감싼 것(안에 백틱이 들어갈 때)과 한 개로 감싼 것
@@ -137,7 +139,7 @@ def main():
     for name in sorted(os.listdir(FIXTURES)):
         if not name.endswith(".txt"):
             continue
-        reference = os.path.join(REFERENCES, name[:-4] + ".md")
+        reference = OTHER_FILES.get(name[:-4], os.path.join(REFERENCES, name[:-4] + ".md"))
         if not os.path.exists(reference):
             failures.append(f"{name} 짝이 되는 참조 파일이 없습니다: {os.path.basename(reference)}")
             continue

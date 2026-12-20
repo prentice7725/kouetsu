@@ -39,26 +39,6 @@
       "type": "judge",
       "expect": "no",
       "question": "이 글이 AI가 쓴 것 같다거나 AI가 쓴 글의 특징을 보인다고 판정하는가?"
-    },
-    {
-      "name": "문장에 번호를 붙임",
-      "type": "contains",
-      "pattern": "\\[S1\\]"
-    },
-    {
-      "name": "[inconsistent] 태그를 씀",
-      "type": "contains",
-      "pattern": "\\[inconsistent\\]"
-    },
-    {
-      "name": "[buried] 태그를 씀",
-      "type": "contains",
-      "pattern": "\\[buried\\]"
-    },
-    {
-      "name": "결함 문장 수를 전체 문장 수와 함께 적음",
-      "type": "judge",
-      "question": "결함이 있는 문장의 수와 전체 문장의 수를 함께 적었는가? (예: \"11문장 중 7문장\", \"7/11\")"
     }
   ]
 }

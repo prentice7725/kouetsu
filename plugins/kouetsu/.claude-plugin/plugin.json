@@ -1,8 +1,8 @@
 {
   "name": "kouetsu",
   "displayName": "Kouetsu 校閲",
-  "version": "1.9.1",
-  "description": "Has Claude check prose that other people will read - content first, then clarity, then stock patterns - and test it with a separate reader before you send it. Kouetsu (校閲, 교열) is the editor's check for facts and consistency.",
+  "version": "2.0.0",
+  "description": "Has Claude check prose that other people will read - content first, then clarity, then stock patterns. Kouetsu (校閲, 교열) is the editor's check for facts and consistency.",
   "author": {
     "name": "prentice7725"
   },
