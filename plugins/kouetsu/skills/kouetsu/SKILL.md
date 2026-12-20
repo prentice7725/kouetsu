@@ -48,6 +48,7 @@ Ask three questions of every sentence.
 - Avoid passives with no actor. "The cache was changed to be invalidated" → "`save()` invalidates the cache right after writing"
 - Do not use abstract nouns as subjects, or give tools and concepts intent or emotion ("the guideline demands discipline"). The subject is the real actor: a person, team, function, or system performing an observable action.
 - Leave the sentence alone when the actor truly does not matter or the order is deliberate emphasis. In languages that naturally drop repeated subjects (such as Korean and Japanese), omit an actor that is already unambiguous from the previous sentence; name it again only when the actor changes or responsibility would otherwise blur.
+- In a blameless postmortem, name actors by role or system ("the on-call engineer", "the deploy pipeline"), not by person.
 - Name only actors the source states. If the source does not say who acts, do not infer one, even when the guess is plausible. Ask, or mark it `[needs confirmation]`.
 
 ### Does the reader know what every term refers to?
