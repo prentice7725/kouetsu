@@ -17,6 +17,8 @@ So check three layers in order. Fixing a lower layer is pointless while the one 
 2. **Clarity**: can each sentence be read without decoding?
 3. **Surface**: are there stock patterns that make the reader skip before reading?
 
+This skill is a check, not a style. Write or revise the text the way its kind is written: a company notice has a title line, a greeting, a courteous close, and the reminders its readers expect, such as what to save beforehand. Then check the three layers. What the readers of that kind of text expect does not cost them, so the checks leave it in place. Convention does not cover facts: a promise to follow up says what the author will do, so add one only when the source makes it.
+
 ## Layer 1: Content
 
 Before writing, answer five questions in one line each.
@@ -63,7 +65,7 @@ Ask three questions of every sentence.
 ### Would the reader lose anything if this were deleted?
 
 - Put the conclusion, result, or request in the first sentence. Background and process come after.
-- Delete sentences that carry no information: restating the question, announcing that something is important, a closing summary that repeats the body.
+- Delete sentences that carry no information: restating the question, announcing that something is important, a closing summary that repeats the body. A greeting, an apology, or a closing line that the kind of text conventionally carries is not such a sentence.
 - State what the reader must do (confirm, decide, run) in its own sentence, with who does what.
 - Do not bury failures or unfinished work among successes.
 

@@ -112,6 +112,8 @@ kouetsu adds no connector and makes no network requests. What runs, and where:
 
 Ask for the text as you normally would. Example: "Write the PR description for this branch."
 
+This skill is a check, not a style. Claude writes the text the way its kind is written: a company notice has a title line, a greeting, a courteous close, and a reminder of what to save beforehand. Then it checks the three layers. Convention does not replace facts: Claude adds a promise to follow up only when the material makes one.
+
 Before writing, Claude answers five questions from the material you gave it: who reads this, what they should be able to do afterwards, what the point is, which claims need evidence, and what the text adds.
 
 Claude does not fill a gap in the material with a plausible example or number. It marks a gap inside the text, as `[needs confirmation: what]`, only when the reader cannot act without it, such as a maintenance notice with no start time. Anything else it would ask goes in its reply, not in the text, because a text full of marks cannot be used as written. For each mark and question it says who can answer and what stays blocked until they do. In Korean text the mark is `[확인 필요: …]`, in Japanese `[要確認: …]`.
